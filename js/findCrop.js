@@ -426,7 +426,7 @@ async function initFindCropPage() {
           farm: recommendationResult.farm,
           allocations: chosenPlan.allocations.map((a) => ({ cropId: a.crop.id, acres: a.acres }))
         });
-        window.location.href = '/farming-plan.html?mode=combo';
+        window.location.href = './farming-plan.html?mode=combo';
       };
     }
   }

@@ -175,7 +175,7 @@ function initFarmQuestionnaire() {
     if (currentStep < totalSteps) {
       showStep(currentStep + 1);
     } else {
-      window.location.href = '/find-crop.html';
+      window.location.href = './find-crop.html';
     }
   });
 

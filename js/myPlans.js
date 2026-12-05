@@ -278,7 +278,7 @@ function initMyPlansPage() {
           if (found.farm) saveFarmData(found.farm);
           saveCurrentPlan(found);
         }
-        window.location.href = '/farming-plan.html';
+        window.location.href = './farming-plan.html';
       });
     });
 
