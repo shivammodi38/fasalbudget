@@ -22,10 +22,15 @@
         "mai": "धान",
         "mag": "धान"
       },
-      "image": "https://lh3.googleusercontent.com/aida/ALJJyrDfC9Cnc11Z_cvRoTBjMkQD-PHV86JYIi-697b-0XfyCGL5_mYYSfSjiNcljl3j_1XCzyyT0i2c9S0_kuMkgF_RjpWE12jHLeGt98PeV54tgwk3JHM7fSW4M-MwF0gHs4h5pnGMwSBrBjXLrNEEKrdVrObIiIyWvpwlTciAauHHL99vFJa5J_uKTtNUssrX1XOo5XknFmP3Q7djRj5vkH9JZ9PZjcSonsedw_308v0C5qVLo_A",
+      "image": "./images/hero-farm.svg",
       "imageAlt": "Paddy field",
-      "supportedSeasons": ["kharif"],
-      "compatibleSoils": ["clay", "loamy"],
+      "supportedSeasons": [
+        "kharif"
+      ],
+      "compatibleSoils": [
+        "clay",
+        "loamy"
+      ],
       "waterRequirement": "high",
       "waterRequirementLabel": "High water",
       "irrigationRequirement": {
@@ -64,7 +69,10 @@
       },
       "seasonProfiles": {
         "kharif": {
-          "durationDays": { "min": 120, "max": 150 },
+          "durationDays": {
+            "min": 120,
+            "max": 150
+          },
           "waterRequirement": "high",
           "notes": "Main Kharif (Aghani/Bhadai) crop in Bihar; tolerates moderate standing water except prolonged deep submergence at seedling stage."
         }
@@ -122,10 +130,15 @@
         "mai": "गहुँम",
         "mag": "गहुँम"
       },
-      "image": "https://lh3.googleusercontent.com/aida/ALJJyrAYHvf6b3-AcaXIBSHvrEsicKiwRU0QnmEd4ltZqJ3qlDSwkb6Ht3rkuWqdm_thEJyDiw0L59eXiayg6HtVHtCNhCgFrqCURwCiDPRgzZAzZ8U3S6ga_uWz-2wfNcBZbZIkvVdkduN9dUchIuWP3bFUWhKdEkvqWHRHCW2xvyLl5ZNkFNVnoejpUTbZAereyRst-tA-Byb1P0-MI59OK8UE8Rz9fmiMFH04Xqe-WM1hH06AblU",
+      "image": "./images/hero-farm.svg",
       "imageAlt": "Golden green wheat stalks",
-      "supportedSeasons": ["rabi"],
-      "compatibleSoils": ["loamy", "clay"],
+      "supportedSeasons": [
+        "rabi"
+      ],
+      "compatibleSoils": [
+        "loamy",
+        "clay"
+      ],
       "waterRequirement": "medium",
       "waterRequirementLabel": "Medium water",
       "irrigationRequirement": {
@@ -164,7 +177,10 @@
       },
       "seasonProfiles": {
         "rabi": {
-          "durationDays": { "min": 120, "max": 140 },
+          "durationDays": {
+            "min": 120,
+            "max": 140
+          },
           "waterRequirement": "medium",
           "notes": "Timely November sowing avoids terminal heat stress during grain filling."
         }
@@ -222,10 +238,17 @@
         "mai": "मक्का",
         "mag": "मकई"
       },
-      "image": "https://lh3.googleusercontent.com/aida/ALJJyrBF9vf4sYmm3PP21ZjaPpKXXYS8vp3fXGLrBwmUMSAxwuczFg81aqxRAqN-7RD1uK_qzfhIJSdCtVIeIbNwaXrT-6BftzO9QzzhCTay7YAxkcNpyPRUtO4sdAE5BirDg6GMxu7woR7miOqd6icMjWoV1z9IWc5YMmt3P-qbm6AJHEpbgTR6XUD_kDzMtLS4kWCez_fPJdGQIz4RH1yTGZphF7s8CQ-4fRuNLvoipZaD3cJV6yw",
+      "image": "./images/crops/moong.svg",
       "imageAlt": "Maize field",
-      "supportedSeasons": ["kharif", "rabi", "zaid"],
-      "compatibleSoils": ["loamy", "sandy"],
+      "supportedSeasons": [
+        "kharif",
+        "rabi",
+        "zaid"
+      ],
+      "compatibleSoils": [
+        "loamy",
+        "sandy"
+      ],
       "waterRequirement": "medium",
       "waterRequirementLabel": "Medium water",
       "irrigationRequirement": {
@@ -264,17 +287,26 @@
       },
       "seasonProfiles": {
         "kharif": {
-          "durationDays": { "min": 95, "max": 110 },
+          "durationDays": {
+            "min": 95,
+            "max": 110
+          },
           "waterRequirement": "medium",
           "notes": "Requires good field drainage during monsoon; waterlogging severely reduces yield."
         },
         "rabi": {
-          "durationDays": { "min": 120, "max": 135 },
+          "durationDays": {
+            "min": 120,
+            "max": 135
+          },
           "waterRequirement": "medium",
           "notes": "Major high-yielding winter maize belt in North Bihar (e.g. Begusarai, Khagaria, Purnia, Katihar); needs 4-5 irrigations."
         },
         "zaid": {
-          "durationDays": { "min": 90, "max": 105 },
+          "durationDays": {
+            "min": 90,
+            "max": 105
+          },
           "waterRequirement": "high",
           "notes": "Summer maize requires reliable frequent irrigation due to high evapotranspiration."
         }
@@ -332,10 +364,15 @@
         "mai": "तोरई / सरिसो",
         "mag": "सरसो"
       },
-      "image": "https://lh3.googleusercontent.com/aida/ALJJyrBodYUSk4vD-6APUXjFitdF5dVwB-1UraLIYwzTwHhf9tzkCebErPN1L4NzfW5QtqqTSZwVERQlCJdsLtto5zG-jmHdpirCC6WAitte1Jxsw9bZvUwsaANrYza0Htx_rsENPD3D1lRSyk2ZDdw_d3ARKegqXH63i7erZf0do5lrCrD71OvMx7Ksg57788eHGCamT8jGfxQg0dmLzMaCX0MhuZhCQKBqNFzOmAtGiiPovZifWXxcww",
+      "image": "./images/crops/chickpeas.svg",
       "imageAlt": "Yellow mustard crop field in bloom",
-      "supportedSeasons": ["rabi"],
-      "compatibleSoils": ["loamy", "sandy"],
+      "supportedSeasons": [
+        "rabi"
+      ],
+      "compatibleSoils": [
+        "loamy",
+        "sandy"
+      ],
       "waterRequirement": "low",
       "waterRequirementLabel": "Low water",
       "irrigationRequirement": {
@@ -374,7 +411,10 @@
       },
       "seasonProfiles": {
         "rabi": {
-          "durationDays": { "min": 105, "max": 125 },
+          "durationDays": {
+            "min": 105,
+            "max": 125
+          },
           "waterRequirement": "low",
           "notes": "Well-suited for residual moisture and low-irrigation Rabi fields."
         }
@@ -432,10 +472,15 @@
         "mai": "मसूरि",
         "mag": "मसूरी"
       },
-      "image": "https://lh3.googleusercontent.com/aida/ALJJyrDLwD3Kdb-D4PYEHhpm_NrHv_aqeU8rPoWW2ida7O6AVgHQj5MZ-5TCRCsOEC2fQCgUNsJxxYOFwLHNInjGZYs4u-XpFLhcl69f2eMTiM7dphtO_-3EZ-kIKo3KDuEWC2WlxOyG1Cl4YnFSFjnVd9dj3hAEVl1de1oR6Dp7tNnRdF9WKX_q4blQlaFnCx8x-mV3-utlaTIkpohctKAvHfBetVej-qni4sXDo0GBm0K9U8IK2hntkg",
+      "image": "./images/crops/chickpeas.svg",
       "imageAlt": "Green lentil crop plants",
-      "supportedSeasons": ["rabi"],
-      "compatibleSoils": ["loamy", "clay"],
+      "supportedSeasons": [
+        "rabi"
+      ],
+      "compatibleSoils": [
+        "loamy",
+        "clay"
+      ],
       "waterRequirement": "low",
       "waterRequirementLabel": "Low water",
       "irrigationRequirement": {
@@ -474,7 +519,10 @@
       },
       "seasonProfiles": {
         "rabi": {
-          "durationDays": { "min": 105, "max": 120 },
+          "durationDays": {
+            "min": 105,
+            "max": 120
+          },
           "waterRequirement": "low",
           "notes": "Commonly grown in Bihar Rabi pulse belts and Tal lands after floodwaters recede."
         }
@@ -534,8 +582,13 @@
       },
       "image": "./images/crops/chickpeas.svg",
       "imageAlt": "Chickpeas crop illustration",
-      "supportedSeasons": ["rabi"],
-      "compatibleSoils": ["loamy", "clay"],
+      "supportedSeasons": [
+        "rabi"
+      ],
+      "compatibleSoils": [
+        "loamy",
+        "clay"
+      ],
       "waterRequirement": "low",
       "waterRequirementLabel": "Low water",
       "irrigationRequirement": {
@@ -574,7 +627,10 @@
       },
       "seasonProfiles": {
         "rabi": {
-          "durationDays": { "min": 115, "max": 135 },
+          "durationDays": {
+            "min": 115,
+            "max": 135
+          },
           "waterRequirement": "low",
           "notes": "Sensitive to excess moisture and poor drainage; suited to well-drained loamy or Tal soils."
         }
@@ -632,10 +688,15 @@
         "mai": "आलू",
         "mag": "आलू"
       },
-      "image": "https://lh3.googleusercontent.com/aida/ALJJyrA4KZD2wmAWYc_sEYXrQnJ_iCCLhVzKctWUqye3VvFK3NHyD-M2mSS8xvJcy3hZ6K41S05GJijzA-AEQIn50QZ6RfWD0Q58k9VEOLILvvu5QyAir1jk_mBBtBqWUwAqgurcT0OD_kgfpwt00mpB3A7r2-JKoAoP7cFu6gVdxFjFwoAefcAoivj8ICkQdHgV_PTdzRFP7xAXm-1gT2eHPnFuyumQ7Y2mbiN3xKZlPCyZj7yNB1s",
+      "image": "./images/crops/moong.svg",
       "imageAlt": "Potato harvest",
-      "supportedSeasons": ["rabi"],
-      "compatibleSoils": ["sandy", "loamy"],
+      "supportedSeasons": [
+        "rabi"
+      ],
+      "compatibleSoils": [
+        "sandy",
+        "loamy"
+      ],
       "waterRequirement": "medium",
       "waterRequirementLabel": "Medium water",
       "irrigationRequirement": {
@@ -674,7 +735,10 @@
       },
       "seasonProfiles": {
         "rabi": {
-          "durationDays": { "min": 80, "max": 110 },
+          "durationDays": {
+            "min": 80,
+            "max": 110
+          },
           "waterRequirement": "medium",
           "notes": "High input cost and cold storage / market price volatility; requires well-drained sandy-loam soil."
         }
@@ -734,8 +798,14 @@
       },
       "image": "./images/crops/moong.svg",
       "imageAlt": "Moong green gram crop illustration",
-      "supportedSeasons": ["zaid", "kharif"],
-      "compatibleSoils": ["loamy", "sandy"],
+      "supportedSeasons": [
+        "zaid",
+        "kharif"
+      ],
+      "compatibleSoils": [
+        "loamy",
+        "sandy"
+      ],
       "waterRequirement": "low",
       "waterRequirementLabel": "Low-Medium water",
       "irrigationRequirement": {
@@ -774,12 +844,18 @@
       },
       "seasonProfiles": {
         "zaid": {
-          "durationDays": { "min": 60, "max": 70 },
+          "durationDays": {
+            "min": 60,
+            "max": 70
+          },
           "waterRequirement": "medium",
           "notes": "Short-duration summer crop grown in Bihar between wheat harvest and paddy transplanting."
         },
         "kharif": {
-          "durationDays": { "min": 65, "max": 75 },
+          "durationDays": {
+            "min": 65,
+            "max": 75
+          },
           "waterRequirement": "low",
           "notes": "Requires well-drained upland fields during monsoon."
         }

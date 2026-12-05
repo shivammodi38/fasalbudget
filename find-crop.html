@@ -13,6 +13,7 @@
     body { font-family: "Noto Sans", "Noto Sans Devanagari", sans-serif; }
     [hidden] { display: none !important; }
   </style>
+  <link rel="icon" href="./images/crops/moong.svg" type="image/svg+xml">
   <link rel="manifest" href="./manifest.webmanifest">
   <meta name="theme-color" content="#1B5E20">
 </head>
@@ -114,17 +115,17 @@
 
       <!-- Side-by-Side Comparison Table (toggled by Compare Crops) -->
       <section id="compare-section" class="bg-surface-card border border-outline-variant rounded-xl p-6 flex flex-col gap-4">
-        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Simple Crop Comparison</h2>
+        <h2 data-i18n="compare_heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Simple Crop Comparison</h2>
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse">
             <thead>
               <tr class="border-b-2 border-outline-variant">
-                <th class="py-3 pr-4 font-label text-label-lg text-on-surface-variant">Crop</th>
-                <th class="py-3 px-4 font-label text-label-lg text-on-surface-variant">Est. Expense / acre</th>
-                <th class="py-3 px-4 font-label text-label-lg text-on-surface-variant">Est. Yield / acre</th>
-                <th class="py-3 px-4 font-label text-label-lg text-on-surface-variant">Official MSP / qtl</th>
-                <th class="py-3 px-4 font-label text-label-lg text-on-surface-variant">Water needed</th>
-                <th class="py-3 pl-4 font-label text-label-lg text-on-surface-variant">Duration</th>
+                <th data-i18n="th_crop" class="py-3 pr-4 font-label text-label-lg text-on-surface-variant">Crop</th>
+                <th data-i18n="th_expense" class="py-3 px-4 font-label text-label-lg text-on-surface-variant">Est. Expense / acre</th>
+                <th data-i18n="th_yield" class="py-3 px-4 font-label text-label-lg text-on-surface-variant">Est. Yield / acre</th>
+                <th data-i18n="th_msp" class="py-3 px-4 font-label text-label-lg text-on-surface-variant">Official MSP / qtl</th>
+                <th data-i18n="th_water" class="py-3 px-4 font-label text-label-lg text-on-surface-variant">Water needed</th>
+                <th data-i18n="th_duration" class="py-3 pl-4 font-label text-label-lg text-on-surface-variant">Duration</th>
               </tr>
             </thead>
             <tbody id="compare-tbody" class="divide-y divide-outline-variant font-body text-body-md">

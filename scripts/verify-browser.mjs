@@ -23,7 +23,13 @@ try {
   const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
   const page = await context.newPage();
   const pageErrors = [];
+  const httpErrors = [];
   page.on('pageerror', (err) => pageErrors.push(err.message));
+  page.on('response', (resp) => {
+    if (resp.status() >= 400 && !resp.url().includes('open-meteo.com')) {
+      httpErrors.push(`${resp.status()} ${resp.url()}`);
+    }
+  });
 
   // 1. All 5 pages load + no horizontal overflow at 360px & 390px
   const pages = ['/index.html', '/farm-setup.html', '/find-crop.html', '/farming-plan.html', '/my-plans.html'];
@@ -244,26 +250,78 @@ try {
   }
   await context.setOffline(false);
 
-  // 6. Language persistence across all 5 pages
-  await page.goto(`${BASE_URL}/farming-plan.html`, { waitUntil: 'networkidle' });
-  await page.click('#lang-toggle-btn');
-  await page.click('button.lang-option[data-lang="hi"]');
-  await page.reload({ waitUntil: 'networkidle' });
-  const hiHeading = await page.textContent('h1[data-i18n="plan_heading"]');
-  await page.goto(`${BASE_URL}/my-plans.html`, { waitUntil: 'networkidle' });
-  const myPlansHi = await page.textContent('h1[data-i18n="saved_heading"]');
-  await page.goto(`${BASE_URL}/index.html`, { waitUntil: 'networkidle' });
-  const homeLang = await page.evaluate(() => localStorage.getItem('fasalbudget_lang'));
-  if (hiHeading && hiHeading.includes('खेती की योजना') && myPlansHi && myPlansHi.includes('सहेजी गई') && homeLang === 'hi') {
-    pass('Hindi language persistence across pages', `${hiHeading.trim()} / ${myPlansHi.trim()}`);
-  } else {
-    fail('Hindi language persistence across pages', `${hiHeading} / ${myPlansHi} / ${homeLang}`);
+  // 6. All 5 languages regression: mid-questionnaire switch, all 9 questions, identical financials, persistence across all 5 pages
+  const expectedHeadings = {
+    en: 'Crops recommended for your farm.',
+    hi: 'आपके खेत के लिए उपयुक्त फसलें।',
+    bho: 'रउआ खेत खातिर सही फसल।',
+    mai: 'अहाँक खेत लेल उपयुक्त फसल।',
+    mag: 'तोहर खेत ला सही फसल।'
+  };
+  const baselineFinancials = [];
+
+  for (const lang of ['en', 'hi', 'bho', 'mai', 'mag']) {
+    await page.goto(`${BASE_URL}/farm-setup.html`, { waitUntil: 'networkidle' });
+    await page.click('#lang-toggle-btn');
+    await page.click(`button.lang-option[data-lang="${lang}"]`);
+    await page.click('button[data-district="Nalanda"]');
+    await page.click('#next-btn'); // Q2
+    await page.fill('#land-input', '3');
+    await page.dispatchEvent('#land-input', 'input');
+    await page.click('#next-btn'); // Q3
+    await page.fill('#budget-input', '50000');
+    await page.dispatchEvent('#budget-input', 'input');
+
+    // Switch language mid-questionnaire if testing 'hi' and back to verify answers aren't cleared
+    if (lang === 'hi') {
+      await page.click('#lang-toggle-btn');
+      await page.click('button.lang-option[data-lang="en"]');
+      await page.click('#lang-toggle-btn');
+      await page.click('button.lang-option[data-lang="hi"]');
+    }
+
+    for (let i = 3; i <= 8; i++) await page.click('#next-btn');
+    await Promise.all([page.waitForURL('**/find-crop.html'), page.click('#next-btn')]);
+    await page.waitForSelector('#crops-reference-grid article');
+
+    const h1Text = (await page.textContent('h1[data-i18n="page_heading"]'))?.trim();
+    const cardCountLang = await page.locator('#crops-reference-grid article').count();
+    await Promise.all([page.waitForURL('**/farming-plan.html?crop=*'), page.locator('.select-crop-btn').first().click()]);
+    await page.waitForSelector('#scenarios-grid article');
+    const needed = (await page.textContent('#disp-needed-money'))?.trim();
+    const netProfit = (await page.textContent('#disp-net-profit'))?.trim();
+    baselineFinancials.push(`${needed}|${netProfit}`);
+
+    if (h1Text === expectedHeadings[lang] && cardCountLang === 3) {
+      pass(`5-Language E2E (${lang}): Q1->Q9->FindCrop->FarmingPlan`, `${h1Text} | ${needed} / ${netProfit}`);
+    } else {
+      fail(`5-Language E2E (${lang})`, `h1=${h1Text}, cards=${cardCountLang}`);
+    }
   }
 
-  if (pageErrors.length === 0) {
-    pass('Zero uncaught JS page errors');
+  const uniqueFin = new Set(baselineFinancials);
+  if (uniqueFin.size === 1) {
+    pass('Financial calculations identical across all 5 languages', [...uniqueFin][0]);
   } else {
-    fail('Uncaught JS page errors', pageErrors.join('; '));
+    fail('Financial calculations identical across all 5 languages', [...uniqueFin].join(' vs '));
+  }
+
+  // Persistence check across index & my-plans in Hindi
+  await page.goto(`${BASE_URL}/index.html`, { waitUntil: 'networkidle' });
+  await page.click('#lang-toggle-btn');
+  await page.click('button.lang-option[data-lang="hi"]');
+  await page.goto(`${BASE_URL}/my-plans.html`, { waitUntil: 'networkidle' });
+  const myPlansHi = await page.textContent('h1[data-i18n="saved_heading"]');
+  if (myPlansHi && myPlansHi.includes('सहेजी गई')) {
+    pass('Language persistence across all 5 pages', myPlansHi.trim());
+  } else {
+    fail('Language persistence across all 5 pages', myPlansHi);
+  }
+
+  if (pageErrors.length === 0 && httpErrors.length === 0) {
+    pass('Zero uncaught JS page errors & zero 404 HTTP errors');
+  } else {
+    fail('JS or HTTP errors detected', `js=${pageErrors.join('; ')} | http=${httpErrors.join('; ')}`);
   }
 } finally {
   await browser.close();

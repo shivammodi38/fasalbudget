@@ -13,6 +13,7 @@
     body { font-family: "Noto Sans", "Noto Sans Devanagari", sans-serif; }
     [hidden] { display: none !important; }
   </style>
+  <link rel="icon" href="./images/crops/moong.svg" type="image/svg+xml">
   <link rel="manifest" href="./manifest.webmanifest">
   <meta name="theme-color" content="#1B5E20">
 </head>
@@ -208,11 +209,11 @@
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
           <label class="flex flex-col gap-2">
-            <span class="font-label text-label-lg text-on-surface">Total available budget (₹)</span>
+            <span data-i18n="sim_budget_lbl" class="font-label text-label-lg text-on-surface">Total available budget (₹)</span>
             <input id="calc-money" type="number" min="0" value="50000" step="1000" class="min-h-12 px-4 py-2 rounded border-2 border-outline-variant bg-surface font-title text-title-lg tabular-nums">
           </label>
           <label class="flex flex-col gap-2">
-            <span class="font-label text-label-lg text-on-surface">Emergency reserve (10% to 15%)</span>
+            <span data-i18n="sim_reserve_lbl" class="font-label text-label-lg text-on-surface">Emergency reserve (10% to 15%)</span>
             <input id="calc-reserve-pct" type="number" min="10" max="15" value="15" step="1" class="min-h-12 px-4 py-2 rounded border-2 border-outline-variant bg-surface font-title text-title-lg tabular-nums">
           </label>
         </div>
@@ -233,8 +234,8 @@
         <div class="flex flex-wrap items-center justify-between gap-3">
           <p id="sim-status-msg" hidden class="font-body text-body-md text-primary font-semibold"></p>
           <div class="flex flex-wrap gap-3 ml-auto">
-            <button id="reset-sim-btn" type="button" class="inline-flex items-center justify-center min-h-12 px-5 py-2.5 rounded border-2 border-outline-variant bg-surface-card text-on-surface font-label text-label-lg hover:border-primary">Reset Values</button>
-            <button id="apply-sim-btn" type="button" class="inline-flex items-center justify-center min-h-12 px-6 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-dark">Apply Changes to My Plan</button>
+            <button id="reset-sim-btn" data-i18n="btn_reset" type="button" class="inline-flex items-center justify-center min-h-12 px-5 py-2.5 rounded border-2 border-outline-variant bg-surface-card text-on-surface font-label text-label-lg hover:border-primary">Reset Values</button>
+            <button id="apply-sim-btn" data-i18n="btn_apply" type="button" class="inline-flex items-center justify-center min-h-12 px-6 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-dark">Apply Changes to My Plan</button>
           </div>
         </div>
       </section>

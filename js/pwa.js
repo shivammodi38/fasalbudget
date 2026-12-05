@@ -1,22 +1,14 @@
 import { getSavedLanguage } from './storage.js';
+import { t } from './i18n.js';
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js').catch(() => {
+    navigator.serviceWorker.register('./sw.js').then((reg) => {
+      reg.update().catch(() => {});
+    }).catch(() => {
       // Service worker registration failed or unsupported; app still works online
     });
   });
-}
-
-function getConnectivityText(isOnline, lang) {
-  if (lang === 'hi') {
-    return isOnline
-      ? 'इंटरनेट जुड़ा है'
-      : 'इंटरनेट नहीं है — आपकी सहेजी योजनाएं और कैलकुलेटर अभी भी काम करते हैं।';
-  }
-  return isOnline
-    ? 'Internet connected'
-    : 'No internet — your saved plans and calculators still work.';
 }
 
 function initConnectivityIndicator() {
@@ -33,7 +25,8 @@ function initConnectivityIndicator() {
     const isOnline = navigator.onLine !== false;
     const lang = getSavedLanguage();
     const dotColor = isOnline ? 'bg-primary' : 'bg-harvest-yellow';
-    pill.innerHTML = `<span class="w-2.5 h-2.5 rounded-full ${dotColor} shrink-0"></span><span>${getConnectivityText(isOnline, lang)}</span>`;
+    const text = isOnline ? t('conn_online', lang) : t('conn_offline', lang);
+    pill.innerHTML = `<span class="w-2.5 h-2.5 rounded-full ${dotColor} shrink-0"></span><span>${text}</span>`;
   }
 
   window.addEventListener('online', update);

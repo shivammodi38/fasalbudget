@@ -4,9 +4,9 @@ import {
   getCurrentPlan,
   saveCurrentPlan,
   savePlanToSavedList,
-  getSavedLanguage,
-  saveLanguage
+  getSavedLanguage
 } from './storage.js';
+import { setupLanguageSwitcher, t } from './i18n.js';
 import { getCropById, getMarketPriceByCropId, getCropCalendar, getDatasetSources, getDistrictByNameOrId } from './dataService.js';
 import {
   DEFAULT_RESERVE_RATE,
@@ -22,72 +22,6 @@ import {
   roundMoney
 } from './budgetEngine.js';
 import { fetchDistrictWeather } from './weatherService.js';
-
-const TRANSLATIONS = {
-  en: {
-    tagline: 'Plan Smart. Grow Better.',
-    nav_home: 'Home',
-    nav_plan: 'Make a Farm Plan',
-    nav_my_plans: 'My Plans',
-    m_nav_home: 'Home',
-    m_nav_plan: 'Plan',
-    m_nav_saved: 'Saved Plans',
-    choose_lang: 'Choose your language',
-    plan_heading: 'Your farming plan is ready.',
-    btn_save: 'Save Plan Offline',
-    btn_print: 'Print My Plan',
-    sec_money: 'Section A — Your money',
-    sec_land: 'Section B — Your land',
-    sec_buy: 'Section C — What you need to buy',
-    sec_earn: 'Section D — How much could you earn?',
-    sec_change: 'Section E — What if something changes?',
-    sec_rain: 'Section F — Rainfall & waterlogging readiness',
-    sec_calendar: 'Section G — Sowing-to-harvest calendar',
-    lbl_total_money: 'Total money available',
-    lbl_money_needed: 'Money needed',
-    lbl_emergency: 'Money kept for emergencies',
-    lbl_remaining: 'Remaining money',
-    lbl_total_land: 'Total land',
-    lbl_affordable_land: 'Land you can afford to cultivate',
-    lbl_est_earnings: 'Estimated earnings (Normal)',
-    lbl_bad_season: 'Bad season',
-    lbl_normal_season: 'Normal season',
-    lbl_good_season: 'Good season'
-  },
-  hi: {
-    tagline: 'सही योजना, बेहतर खेती।',
-    nav_home: 'होम',
-    nav_plan: 'खेती की योजना बनाएं',
-    nav_my_plans: 'मेरी योजनाएं',
-    m_nav_home: 'होम',
-    m_nav_plan: 'योजना',
-    m_nav_saved: 'सहेजी योजनाएं',
-    choose_lang: 'अपनी भाषा चुनें',
-    plan_heading: 'आपकी खेती की योजना तैयार है।',
-    btn_save: 'योजना ऑफलाइन सहेजें',
-    btn_print: 'योजना प्रिंट करें',
-    sec_money: 'भाग क — आपका पैसा',
-    sec_land: 'भाग ख — आपकी जमीन',
-    sec_buy: 'भाग ग — आपको क्या खरीदना है',
-    sec_earn: 'भाग घ — आप कितना कमा सकते हैं?',
-    sec_change: 'भाग ङ — अगर कुछ बदल जाए तो?',
-    sec_rain: 'भाग च — बारिश और जलभराव की तैयारी',
-    sec_calendar: 'भाग छ — बुवाई से कटाई तक का कैलेंडर',
-    lbl_total_money: 'कुल उपलब्ध पैसा',
-    lbl_money_needed: 'खेती के लिए जरूरी पैसा',
-    lbl_emergency: 'आपातकाल के लिए सुरक्षित पैसा',
-    lbl_remaining: 'बचा हुआ पैसा',
-    lbl_total_land: 'कुल जमीन',
-    lbl_affordable_land: 'जितनी जमीन पर खेती संभव है',
-    lbl_est_earnings: 'अनुमानित कमाई (सामान्य मौसम)',
-    lbl_bad_season: 'खराब मौसम',
-    lbl_normal_season: 'सामान्य मौसम',
-    lbl_good_season: 'अच्छा मौसम'
-  },
-  bho: { tagline: 'सही योजना, बढ़िया खेती।', nav_home: 'घर', nav_plan: 'खेती के योजना बनाईं', nav_my_plans: 'हमर योजना', m_nav_home: 'घर', m_nav_plan: 'योजना', m_nav_saved: 'बचावल योजना', choose_lang: 'आपन भाषा चुनीं', plan_heading: 'रउआ खेती के योजना तैयार बा।', btn_save: 'ऑफलाइन खातिर सेव करीं', sec_money: 'भाग क — रउआ पइसा', sec_land: 'भाग ख — रउआ जमीन', sec_buy: 'भाग ग — का-का खरीदे के बा', sec_earn: 'भाग घ — केतना कमाई हो सकेला?', sec_change: 'भाग ङ — कुछ बदल जाव त का होई?', sec_rain: 'भाग च — बरखा आ पानी भरे के तैयारी', sec_calendar: 'भाग छ — बोआई से कटनी तक के कैलेंडर' },
-  mai: { tagline: 'सही योजना, नीक खेती।', nav_home: 'मुख्य पन्ना', nav_plan: 'खेतीक योजना बनाउ', nav_my_plans: 'हमर योजना', m_nav_home: 'मुख्य', m_nav_plan: 'योजना', m_nav_saved: 'सहेजल योजना', choose_lang: 'अपना भाषा चुनू', plan_heading: 'अहाँक खेतीक योजना तैयार अछि।', btn_save: 'योजना ऑफलाइन सहेजू', sec_money: 'भाग क — अहाँक टाका', sec_land: 'भाग ख — अहाँक जमीन', sec_buy: 'भाग ग — की-की कीनय पड़त', sec_earn: 'भाग घ — कतेक कमाई भऽ सकैत अछि?', sec_change: 'भाग ङ — यदि किछु बदलि जाय त?', sec_rain: 'भाग च — वर्षा आ पानि जमै के तैयारी', sec_calendar: 'भाग छ — रोपनी सँ कटनी तक कैलेंडर' },
-  mag: { tagline: 'सही योजना, बढ़िया खेती।', nav_home: 'घर', nav_plan: 'खेती के योजना बनावा', nav_my_plans: 'हमर योजना', m_nav_home: 'घर', m_nav_plan: 'योजना', m_nav_saved: 'राखल योजना', choose_lang: 'अपन भाषा चुना', plan_heading: 'तोहर खेती के योजना तैयार हई।', btn_save: 'ऑफलाइन ला सेव करा', sec_money: 'भाग क — तोहर पइसा', sec_land: 'भाग ख — तोहर जमीन', sec_buy: 'भाग ग — का-का खरीदे के हई', sec_earn: 'भाग घ — केतना कमाई हो सकत हे?', sec_change: 'भाग ङ — अगर कुछ बदल जाय त?', sec_rain: 'भाग च — बरसा आ पानी भरे के तैयारी', sec_calendar: 'भाग छ — बोआई से कटनी तक कैलेंडर' }
-};
 
 const fmtInr = (n) => {
   if (n === null || n === undefined || !Number.isFinite(Number(n))) return '—';
@@ -477,7 +411,7 @@ async function initFarmingPlan() {
       scenariosGridEl.innerHTML = `
         <article class="bg-error-container border-2 border-warning-red rounded-xl p-6 flex flex-col gap-2">
           <div class="flex items-center justify-between">
-            <span data-i18n="lbl_bad_season" class="font-title text-title-lg text-on-error-container">Bad season</span>
+            <span class="font-title text-title-lg text-on-error-container">${t('lbl_bad_season', lang)}</span>
             <span class="material-symbols-outlined text-on-error-container text-2xl" aria-hidden="true">thunderstorm</span>
           </div>
           <p class="font-headline text-headline-md text-on-error-container tabular-nums">${fmtSignedInr(bad.netProfit)}</p>
@@ -486,7 +420,7 @@ async function initFarmingPlan() {
         </article>
         <article class="bg-harvest-container border-2 border-harvest-yellow rounded-xl p-6 flex flex-col gap-2">
           <div class="flex items-center justify-between">
-            <span data-i18n="lbl_normal_season" class="font-title text-title-lg text-on-harvest-container">Normal season</span>
+            <span class="font-title text-title-lg text-on-harvest-container">${t('lbl_normal_season', lang)}</span>
             <span class="material-symbols-outlined text-on-harvest-container text-2xl" aria-hidden="true">wb_sunny</span>
           </div>
           <p class="font-headline text-headline-md text-on-harvest-container tabular-nums">${fmtSignedInr(norm.netProfit)}</p>
@@ -495,7 +429,7 @@ async function initFarmingPlan() {
         </article>
         <article class="bg-primary-container border-2 border-primary rounded-xl p-6 flex flex-col gap-2">
           <div class="flex items-center justify-between">
-            <span data-i18n="lbl_good_season" class="font-title text-title-lg text-on-primary-container">Good season</span>
+            <span class="font-title text-title-lg text-on-primary-container">${t('lbl_good_season', lang)}</span>
             <span class="material-symbols-outlined text-on-primary-container text-2xl" aria-hidden="true">verified</span>
           </div>
           <p class="font-headline text-headline-md text-on-primary-container tabular-nums">${fmtSignedInr(good.netProfit)}</p>
@@ -763,40 +697,11 @@ async function initFarmingPlan() {
     }
   }
 
-  // Language switcher
-  const toggleBtn = document.getElementById('lang-toggle-btn');
-  const langPanel = document.getElementById('lang-panel');
-  const currentLangLabel = document.getElementById('current-lang-label');
-  const langNames = { en: 'English', hi: 'हिन्दी', bho: 'भोजपुरी', mai: 'मैथिली', mag: 'मगही' };
-
-  function applyLanguage(lang) {
-    activeLang = TRANSLATIONS[lang] ? lang : 'en';
-    const dict = TRANSLATIONS[activeLang];
-    if (currentLangLabel) currentLangLabel.textContent = langNames[activeLang] || 'English';
+  setupLanguageSwitcher((lang) => {
+    activeLang = lang;
     renderSimulatorInputs();
-    renderPlan(activeLang);
-    document.querySelectorAll('[data-i18n]').forEach((el) => {
-      const key = el.getAttribute('data-i18n');
-      if (dict[key]) el.textContent = dict[key];
-    });
-    saveLanguage(activeLang);
-  }
-
-  toggleBtn?.addEventListener('click', () => {
-    const isHidden = langPanel.hasAttribute('hidden');
-    if (isHidden) { langPanel.removeAttribute('hidden'); toggleBtn.setAttribute('aria-expanded', 'true'); }
-    else { langPanel.setAttribute('hidden', ''); toggleBtn.setAttribute('aria-expanded', 'false'); }
+    renderPlan(lang);
   });
-
-  document.querySelectorAll('.lang-option').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      applyLanguage(btn.getAttribute('data-lang'));
-      langPanel.setAttribute('hidden', '');
-      toggleBtn.setAttribute('aria-expanded', 'false');
-    });
-  });
-
-  applyLanguage(activeLang);
 }
 
 initFarmingPlan();
