@@ -7,7 +7,9 @@ import {
   calculateCropExpenseBreakdown,
   aggregateExpenseBreakdowns,
   calculateBreakEvenPrice,
-  calculateScenarios
+  calculateScenarios,
+  reconcileOverBudgetPlan,
+  validateUnrealisticInputs
 } from '../js/budgetEngine.js';
 import { recommendCrops } from '../js/recommendationEngine.js';
 import { optimizeLandAllocation } from '../js/landOptimizer.js';
@@ -110,6 +112,30 @@ check('17. Bad < Normal < Good scenario net profits', scen.bad.netProfit < scen.
 // 20. Missing data handled gracefully
 const emptyOpt = optimizeLandAllocation({ farm: { landArea: null, budget: null }, compatibleRecommendations: [], marketPrices: prices });
 check('20. Missing farm data handled gracefully by optimizer', emptyOpt.feasible === false && emptyOpt.bestPlan === null);
+
+// 21. Exact ₹960 overspend regression test (₹50,000 budget, ₹7,500 reserve, ₹42,500 usable, ₹43,460 edited)
+const overspend = reconcileOverBudgetPlan({
+  availableLand: 3,
+  availableCultivationBudget: 42500,
+  totalEditedExpenses: 43460,
+  currentCultivatedAcres: 2.86
+});
+check('21. Exact ₹960 overspend detected & reconciled without touching ₹7,500 reserve',
+  overspend.overBudget === true &&
+  overspend.overspendAmount === 960 &&
+  overspend.adjustedTotalCost <= 42500 &&
+  overspend.adjustedAcres < 2.86 &&
+  overspend.acreageReduction > 0,
+  JSON.stringify(overspend)
+);
+
+// 22. Unrealistic selling price warning (e.g. ₹9,000/qtl on wheat/maize)
+const highPriceWarnings = validateUnrealisticInputs({
+  crop: mustard,
+  expectedYieldPerAcre: 7,
+  sellingPricePerQuintal: 16000
+});
+check('22. Unrealistic selling price triggers plain-language warning', highPriceWarnings.length > 0);
 
 console.log(`\nFinancial Engine Tests: ${passed}/${passed + failed} passed.`);
 if (failed > 0) process.exit(1);

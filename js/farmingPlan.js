@@ -7,7 +7,7 @@ import {
   getSavedLanguage,
   saveLanguage
 } from './storage.js';
-import { getCropById, getMarketPriceByCropId, getCropCalendar, getDatasetSources } from './dataService.js';
+import { getCropById, getMarketPriceByCropId, getCropCalendar, getDatasetSources, getDistrictByNameOrId } from './dataService.js';
 import {
   DEFAULT_RESERVE_RATE,
   calculateBudgetAllocation,
@@ -16,9 +16,12 @@ import {
   aggregateExpenseBreakdowns,
   calculateBreakEvenPrice,
   calculateScenarios,
+  reconcileOverBudgetPlan,
+  validateUnrealisticInputs,
   roundAcres,
   roundMoney
 } from './budgetEngine.js';
+import { fetchDistrictWeather } from './weatherService.js';
 
 const TRANSLATIONS = {
   en: {
@@ -397,12 +400,62 @@ async function initFarmingPlan() {
 
     setTxt('shopping-total', fmtInr(totalExpenses));
     const budgetWarnEl = document.getElementById('shopping-budget-warning');
+    const applyBtn = document.getElementById('apply-sim-btn');
+    const saveBtn = document.getElementById('save-offline-btn');
     if (budgetWarnEl) {
       if (plan.budgetExceeded) {
-        budgetWarnEl.textContent = `Warning: Total expenses (${fmtInr(totalExpenses)}) exceed your usable cultivation budget (${fmtInr(budgetAlloc.availableCultivationBudget)}). Reduce expenses or acreage so your ${fmtInr(budgetAlloc.emergencyReserve)} emergency reserve stays protected.`;
+        const rec = reconcileOverBudgetPlan({
+          availableLand: simState.totalLand,
+          availableCultivationBudget: budgetAlloc.availableCultivationBudget,
+          totalEditedExpenses: totalExpenses,
+          currentCultivatedAcres: totalCultivatedAcres
+        });
+        budgetWarnEl.innerHTML = `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <span><strong>Over usable budget by ${fmtInr(rec.overspendAmount)}:</strong> Total expenses (${fmtInr(totalExpenses)}) exceed your ${fmtInr(budgetAlloc.availableCultivationBudget)} cultivation budget. Your ${fmtInr(budgetAlloc.emergencyReserve)} emergency reserve cannot be consumed. Reduce expenses or adjust acreage to ${rec.adjustedAcres} acres.</span>
+            <button id="auto-adjust-acres-btn" type="button" class="inline-flex items-center justify-center min-h-10 px-4 py-2 rounded bg-primary text-on-primary font-label text-label-md shrink-0">Adjust Acreage (${rec.adjustedAcres} ac)</button>
+          </div>
+        `;
         budgetWarnEl.removeAttribute('hidden');
+        document.getElementById('auto-adjust-acres-btn')?.addEventListener('click', () => {
+          const factor = totalCultivatedAcres > 0 ? rec.adjustedAcres / totalCultivatedAcres : 0;
+          const totalBaseCost = allocated.reduce((s, a) => s + a.totalCost, 0);
+          const costScale = totalBaseCost > 0 ? totalExpenses / totalBaseCost : 1;
+          simState.crops.forEach((c, idx) => {
+            const curAcres = allocated[idx]?.acres || 0;
+            c.costPerAcre = Math.round(c.costPerAcre * costScale);
+            c.requestedAcres = roundAcres(curAcres * factor);
+          });
+          simState.customCategoryOverrides = null;
+          renderSimulatorInputs();
+          renderPlan(activeLang);
+        });
       } else {
         budgetWarnEl.setAttribute('hidden', '');
+        budgetWarnEl.innerHTML = '';
+      }
+    }
+    if (applyBtn) {
+      applyBtn.disabled = plan.budgetExceeded;
+      applyBtn.classList.toggle('opacity-50', plan.budgetExceeded);
+      applyBtn.classList.toggle('cursor-not-allowed', plan.budgetExceeded);
+    }
+    if (saveBtn) {
+      saveBtn.disabled = plan.budgetExceeded;
+      saveBtn.classList.toggle('opacity-50', plan.budgetExceeded);
+      saveBtn.classList.toggle('cursor-not-allowed', plan.budgetExceeded);
+    }
+
+    // Unrealistic value warnings (e.g. kg vs quintal price confusion)
+    const simWarnEl = document.getElementById('sim-validation-warnings');
+    if (simWarnEl) {
+      const allWarnings = simState.crops.flatMap((c) => validateUnrealisticInputs(c));
+      if (allWarnings.length > 0) {
+        simWarnEl.innerHTML = allWarnings.map((w) => `<p>${w}</p>`).join('');
+        simWarnEl.removeAttribute('hidden');
+      } else {
+        simWarnEl.setAttribute('hidden', '');
+        simWarnEl.innerHTML = '';
       }
     }
 
@@ -591,6 +644,7 @@ async function initFarmingPlan() {
   }
 
   document.getElementById('apply-sim-btn')?.addEventListener('click', async () => {
+    if (lastComputedPlan?.budgetExceeded) return;
     await persistCurrentPlanRecord(false);
     const statusEl = document.getElementById('sim-status-msg');
     if (statusEl) {
@@ -600,10 +654,71 @@ async function initFarmingPlan() {
   });
 
   document.getElementById('save-offline-btn')?.addEventListener('click', async () => {
+    if (lastComputedPlan?.budgetExceeded) return;
     await persistCurrentPlanRecord(true);
     const btnTxt = document.getElementById('save-btn-text');
     if (btnTxt) btnTxt.textContent = 'Saved for Offline Use';
   });
+
+  // Section F: Live Weather & Environmental Vulnerability
+  async function renderSectionF() {
+    const badgeEl = document.getElementById('weather-badge');
+    const summaryEl = document.getElementById('weather-summary-banner');
+    const envGridEl = document.getElementById('env-grid');
+    if (!envGridEl) return;
+
+    const districtRec = farm?.district ? await getDistrictByNameOrId(farm.district) : null;
+    const weather = farm?.district ? await fetchDistrictWeather(farm.district) : { available: false, reason: 'No district selected' };
+
+    if (badgeEl) {
+      if (weather.available) {
+        badgeEl.innerHTML = `<span class="material-symbols-outlined text-base" aria-hidden="true">${weather.isCached ? 'cloud_done' : 'partly_cloudy_day'}</span><span>${weather.isCached ? 'Cached 7-day forecast' : 'Live 7-day forecast'}</span>`;
+      } else {
+        badgeEl.innerHTML = `<span class="material-symbols-outlined text-base" aria-hidden="true">cloud_off</span><span>Weather unavailable</span>`;
+      }
+    }
+
+    if (summaryEl) {
+      if (weather.available) {
+        const ts = new Date(weather.updatedAt).toLocaleString('en-IN');
+        summaryEl.textContent = `${weather.districtName} (representative HQ: ${weather.resolvedLocation}): Next 7 days total rain ~${weather.totalRainMm} mm (peak ${weather.maxRainDayMm} mm/day), temperature ${weather.minTempC}–${weather.maxTempC}°C. Updated: ${ts} (${weather.source}).`;
+      } else {
+        summaryEl.textContent = `Live weather unavailable (${weather.reason}). Environmental notes below use your farm setup and Bihar district reference data.`;
+      }
+    }
+
+    const drainageNote = farm?.drainage === 'slow'
+      ? 'Water stays for several days on your field. Keep drainage channels open and avoid over-irrigation.'
+      : farm?.drainage === 'moderate'
+        ? 'Water drains moderately. Maintain shallow side bunds during heavy showers.'
+        : farm?.drainage === 'quick'
+          ? 'Water drains quickly on your field. Maintain light side channels.'
+          : 'Drainage condition is unknown — inspect field runoff during rain.';
+
+    const cropSens = resolvedItems.length > 0
+      ? resolvedItems.map((i) => `${i.crop.names?.en || i.crop.id}: ${i.crop.floodSensitivity} flood sensitivity`).join(' • ')
+      : 'Select a crop to check flood and waterlogging sensitivity.';
+
+    const fmiscStatus = districtRec?.floodVulnerability?.level === 'high'
+      ? `District-level FMISC reference notes recurring flood vulnerability in ${districtRec.nameEn} (this is a district indicator, not a guaranteed field-level flood prediction).`
+      : `District-level flood classification for ${districtRec?.nameEn || farm?.district || 'your district'} is ${districtRec?.floodVulnerability?.level || 'unknown'} — check local panchayat/KVK advisories.`;
+
+    envGridEl.innerHTML = `
+      <div class="bg-surface border border-outline-variant rounded-lg p-5 flex flex-col gap-2">
+        <p class="font-title text-title-md text-on-surface">Field drainage &amp; history</p>
+        <p class="font-body text-body-md text-on-surface-variant">${drainageNote}</p>
+      </div>
+      <div class="bg-surface border border-outline-variant rounded-lg p-5 flex flex-col gap-2">
+        <p class="font-title text-title-md text-on-surface">Crop tolerance</p>
+        <p class="font-body text-body-md text-on-surface-variant">${cropSens}</p>
+      </div>
+      <div class="bg-harvest-container border border-harvest-yellow rounded-lg p-5 flex flex-col gap-2">
+        <p class="font-title text-title-md text-on-harvest-container">District readiness</p>
+        <p class="font-body text-body-md text-on-harvest-container">${fmiscStatus}</p>
+      </div>
+    `;
+  }
+  renderSectionF();
 
   // Section G: Dynamic Crop Calendar for primary crop
   if (resolvedItems.length > 0) {
@@ -611,13 +726,14 @@ async function initFarmingPlan() {
     const season = farm?.season && farm.season !== 'unknown' ? farm.season : primary.supportedSeasons[0];
     const calEntries = await getCropCalendar(primary.id, season);
     const calGrid = document.getElementById('calendar-grid');
+    const calLim = document.getElementById('calendar-limitations');
     if (calGrid && calEntries.length > 0) {
       const cal = calEntries[0];
       calGrid.innerHTML = `
         <div class="bg-surface border border-outline-variant rounded-lg p-5 flex flex-col gap-2">
           <span class="inline-flex self-start px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-md">${cal.sowingWindow.windowLabel}</span>
-          <p class="font-title text-title-md text-on-surface">Land Prep &amp; Sowing</p>
-          <p class="font-body text-body-md text-on-surface-variant">${cal.landPreparation.guidance}</p>
+          <p class="font-title text-title-md text-on-surface">Seed &amp; Land Prep</p>
+          <p class="font-body text-body-md text-on-surface-variant">${cal.seedPurchasing.guidance} ${cal.landPreparation.guidance}</p>
         </div>
         <div class="bg-surface border border-outline-variant rounded-lg p-5 flex flex-col gap-2">
           <span class="inline-flex self-start px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-md">Irrigation</span>
@@ -626,7 +742,7 @@ async function initFarmingPlan() {
         </div>
         <div class="bg-surface border border-outline-variant rounded-lg p-5 flex flex-col gap-2">
           <span class="inline-flex self-start px-3 py-1 rounded-full bg-harvest-container text-on-harvest-container font-label text-label-md">${cal.cropMaintenance.relativeDays}</span>
-          <p class="font-title text-title-md text-on-surface">Crop Care</p>
+          <p class="font-title text-title-md text-on-surface">Crop Maintenance</p>
           <p class="font-body text-body-md text-on-surface-variant">${cal.cropMaintenance.guidance}</p>
         </div>
         <div class="bg-primary-container border border-primary rounded-lg p-5 flex flex-col gap-2">
@@ -635,6 +751,9 @@ async function initFarmingPlan() {
           <p class="font-body text-body-md text-on-primary-container">${cal.harvestPreparation.guidance}</p>
         </div>
       `;
+      if (calLim) {
+        calLim.textContent = 'Note: Calendar windows are general Bihar seasonal references (relative days from sowing/transplanting). Confirm exact dates and fertiliser doses with local KVK advisories.';
+      }
     }
   }
 

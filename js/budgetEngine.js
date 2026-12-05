@@ -285,3 +285,75 @@ export function calculateScenarios(allocations, emergencyReserve = 0, config = D
 
   return output;
 }
+
+/**
+ * Reconciles an over-budget plan (e.g. after shopping-list price increases)
+ * by computing the overspend and the reduced affordable acreage that preserves
+ * the protected emergency reserve.
+ */
+export function reconcileOverBudgetPlan({
+  availableLand,
+  availableCultivationBudget,
+  totalEditedExpenses,
+  currentCultivatedAcres,
+  acreIncrement = DEFAULT_ACRE_INCREMENT
+}) {
+  const safeBudget = Number.isFinite(availableCultivationBudget) && availableCultivationBudget > 0 ? availableCultivationBudget : 0;
+  const safeEdited = Number.isFinite(totalEditedExpenses) && totalEditedExpenses > 0 ? roundMoney(totalEditedExpenses) : 0;
+  const safeAcres = Number.isFinite(currentCultivatedAcres) && currentCultivatedAcres > 0 ? roundAcres(currentCultivatedAcres) : 0;
+  const safeLand = Number.isFinite(availableLand) && availableLand > 0 ? roundAcres(availableLand) : 0;
+
+  if (safeEdited <= safeBudget + 1e-6) {
+    return {
+      overBudget: false,
+      overspendAmount: 0,
+      effectiveCostPerAcre: safeAcres > 0 ? roundMoney(safeEdited / safeAcres) : 0,
+      adjustedAcres: Math.min(safeLand, safeAcres),
+      adjustedTotalCost: safeEdited,
+      acreageReduction: 0
+    };
+  }
+
+  const overspendAmount = roundMoney(safeEdited - safeBudget);
+  const effectiveCostPerAcre = safeAcres > 0 ? safeEdited / safeAcres : 0;
+  const rawAdjusted = effectiveCostPerAcre > 0 ? floorToIncrement(safeBudget / effectiveCostPerAcre, acreIncrement) : 0;
+  const adjustedAcres = roundAcres(Math.min(safeLand, rawAdjusted));
+  const adjustedTotalCost = roundMoney(adjustedAcres * effectiveCostPerAcre);
+  const acreageReduction = roundAcres(Math.max(0, safeAcres - adjustedAcres));
+
+  return {
+    overBudget: true,
+    overspendAmount,
+    effectiveCostPerAcre: roundMoney(effectiveCostPerAcre),
+    adjustedAcres,
+    adjustedTotalCost,
+    acreageReduction
+  };
+}
+
+/**
+ * Checks for unusually high selling price or yield inputs (e.g. kg vs quintal confusion)
+ * and returns plain-language warnings without silently altering user input.
+ */
+export function validateUnrealisticInputs({ crop, expectedYieldPerAcre, sellingPricePerQuintal, marketPrice }) {
+  const warnings = [];
+  const basePrice = Number(marketPrice?.estimatedSellingPricePerQuintal ?? crop?.estimatedSellingPricePerQuintal ?? 0);
+  const maxYield = Number(crop?.yieldQuintalsPerAcre?.max ?? 0);
+  const cropName = crop?.names?.en || crop?.id || 'this crop';
+
+  if (Number.isFinite(sellingPricePerQuintal) && sellingPricePerQuintal > 0) {
+    if ((basePrice > 0 && sellingPricePerQuintal > basePrice * 2) || sellingPricePerQuintal > 15000) {
+      warnings.push(
+        `Unusually high selling price entered for ${cropName} (₹${Math.round(sellingPricePerQuintal).toLocaleString('en-IN')}/quintal). Please check that this is the rate per quintal (100 kg), not total harvest earnings.`
+      );
+    }
+  }
+
+  if (Number.isFinite(expectedYieldPerAcre) && expectedYieldPerAcre > 0 && maxYield > 0 && expectedYieldPerAcre > maxYield * 1.5) {
+    warnings.push(
+      `Unusually high yield entered for ${cropName} (${expectedYieldPerAcre} quintals/acre vs typical max ${maxYield} quintals/acre).`
+    );
+  }
+
+  return warnings;
+}

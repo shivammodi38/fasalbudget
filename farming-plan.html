@@ -299,6 +299,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         <div id="sim-crop-controls" class="flex flex-col gap-4"></div>
 
+        <div id="sim-validation-warnings" hidden class="bg-harvest-container text-on-harvest-container border border-harvest-yellow rounded-lg p-4 font-body text-body-md"></div>
+
         <div class="bg-light-green border border-primary rounded-lg p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <p class="font-label text-label-md text-on-primary-container">Simulated Normal-Season Net Profit</p>
@@ -324,26 +326,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span class="w-11 h-11 rounded-lg bg-harvest-container text-on-harvest-container flex items-center justify-center"><span class="material-symbols-outlined text-2xl" aria-hidden="true">thunderstorm</span></span>
             <h2 data-i18n="sec_rain" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Section F — Rainfall &amp; waterlogging readiness</h2>
           </div>
-          <span class="inline-flex items-center gap-1.5 self-start px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-md">
-            <span class="material-symbols-outlined text-base" aria-hidden="true">check_circle</span>
-            <span>Low flood risk (Rabi winter)</span>
+          <span id="weather-badge" class="inline-flex items-center gap-1.5 self-start px-3.5 py-1.5 rounded-full bg-light-green text-on-primary-container font-label text-label-md">
+            <span class="material-symbols-outlined text-base" aria-hidden="true">cloud_sync</span>
+            <span>Checking weather…</span>
           </span>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div class="bg-surface border border-outline-variant rounded-lg p-5 flex flex-col gap-2">
-            <p class="font-title text-title-md text-on-surface">Field drainage check</p>
-            <p class="font-body text-body-md text-on-surface-variant">Water drains quickly on your field. Keep shallow side channels clear before winter showers.</p>
-          </div>
-          <div class="bg-surface border border-outline-variant rounded-lg p-5 flex flex-col gap-2">
-            <p class="font-title text-title-md text-on-surface">Crop tolerance</p>
-            <p class="font-body text-body-md text-on-surface-variant">Mustard and Lentils prefer light moisture and should not sit in standing water for more than 24 hours.</p>
-          </div>
-          <div class="bg-harvest-container border border-harvest-yellow rounded-lg p-5 flex flex-col gap-2">
-            <p class="font-title text-title-md text-on-harvest-container">If heavy rain comes</p>
-            <p class="font-body text-body-md text-on-harvest-container">Open field bunds within 12 hours and use part of your ₹7,500 emergency fund for quick drainage labour.</p>
-          </div>
-        </div>
+        <div id="weather-summary-banner" class="bg-surface border border-outline-variant rounded-lg p-4 font-body text-body-md text-on-surface-variant">Loading district weather forecast…</div>
+
+        <div id="env-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
       </section>
 
       <!-- SECTION G — Sowing-to-Harvest Calendar -->
@@ -353,28 +344,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <h2 data-i18n="sec_calendar" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Section G — Sowing-to-harvest calendar</h2>
         </div>
 
-        <div id="calendar-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div class="bg-surface border border-outline-variant rounded-lg p-5 flex flex-col gap-2">
-            <span class="inline-flex self-start px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-md">November</span>
-            <p class="font-title text-title-md text-on-surface">Land Prep &amp; Sowing</p>
-            <p class="font-body text-body-md text-on-surface-variant">Plough field twice, apply basal DAP, and sow Mustard (1.5 ac) and Lentils (1 ac).</p>
-          </div>
-          <div class="bg-surface border border-outline-variant rounded-lg p-5 flex flex-col gap-2">
-            <span class="inline-flex self-start px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-md">December</span>
-            <p class="font-title text-title-md text-on-surface">First Irrigation &amp; Weeding</p>
-            <p class="font-body text-body-md text-on-surface-variant">Give light irrigation 25–30 days after sowing and remove weeds early.</p>
-          </div>
-          <div class="bg-surface border border-outline-variant rounded-lg p-5 flex flex-col gap-2">
-            <span class="inline-flex self-start px-3 py-1 rounded-full bg-harvest-container text-on-harvest-container font-label text-label-md">January – February</span>
-            <p class="font-title text-title-md text-on-surface">Flowering &amp; Pod Care</p>
-            <p class="font-body text-body-md text-on-surface-variant">Check leaves for aphids during flowering; give second light irrigation if soil is dry.</p>
-          </div>
-          <div class="bg-primary-container border border-primary rounded-lg p-5 flex flex-col gap-2">
-            <span class="inline-flex self-start px-3 py-1 rounded-full bg-primary text-on-primary font-label text-label-md">Late Feb – March</span>
-            <p class="font-title text-title-md text-on-primary-container">Harvest &amp; Mandi Sale</p>
-            <p class="font-body text-body-md text-on-primary-container">Harvest when pods turn golden yellow, dry in sun for 3 days, and sell at mandi.</p>
-          </div>
-        </div>
+        <div id="calendar-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+        <p id="calendar-limitations" class="font-body text-body-md text-on-surface-variant"></p>
       </section>
     </main>
 

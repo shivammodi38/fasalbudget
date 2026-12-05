@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "validate:data": "node scripts/validate-datasets.mjs",
     "test:ml": "node scripts/test-recommendation-engine.mjs",
-    "test:budget": "node scripts/test-budget-engine.mjs"
+    "test:budget": "node scripts/test-budget-engine.mjs",
+    "test:weather": "node scripts/test-weather-service.mjs"
   },
   "devDependencies": {
     "playwright-core": "^1.65.2",

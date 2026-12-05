@@ -86,17 +86,40 @@ try {
     fail('Farming Plan Sections A-D rendered', `scenarios=${scenarioCount}, shop=${shopInputsCount}, be=${breakEvenCount}`);
   }
 
-  // 4. Edit shopping list cost -> updates total & Section A money needed
+  // 4. Edit shopping list cost -> triggers ₹960 overspend guard, blocks Apply/Save, and Auto-adjusts acreage
   const beforeNeeded = await page.textContent('#disp-needed-money');
   const firstShop = page.locator('#shopping-list input.shop-cost').first();
   const origSeedVal = Number(await firstShop.inputValue());
   await firstShop.fill(String(origSeedVal + 1000));
   await firstShop.dispatchEvent('input');
   const afterNeeded = await page.textContent('#disp-needed-money');
-  if (beforeNeeded !== afterNeeded) {
-    pass('Shopping cost edit updates Section A & total', `${beforeNeeded} -> ${afterNeeded}`);
+  const warnText = await page.textContent('#shopping-budget-warning');
+  const applyDisabled = await page.isDisabled('#apply-sim-btn');
+  const saveDisabled = await page.isDisabled('#save-offline-btn');
+  if (beforeNeeded !== afterNeeded && warnText.includes('Over usable budget by ₹960') && applyDisabled && saveDisabled) {
+    pass('Overspend guard blocks Apply/Save on ₹960 overspend', `${beforeNeeded} -> ${afterNeeded}`);
   } else {
-    fail('Shopping cost edit updates Section A & total', `${beforeNeeded} === ${afterNeeded}`);
+    fail('Overspend guard blocks Apply/Save on ₹960 overspend', `warn=${warnText}, applyDis=${applyDisabled}, saveDis=${saveDisabled}`);
+  }
+
+  await page.click('#auto-adjust-acres-btn');
+  const applyReenabled = !(await page.isDisabled('#apply-sim-btn'));
+  if (applyReenabled) {
+    pass('Auto-adjust acreage protects emergency reserve & re-enables Apply/Save');
+  } else {
+    fail('Auto-adjust acreage protects emergency reserve');
+  }
+
+  // 4b. Verify Section F (weather/environmental) & Section G (calendar)
+  await page.waitForSelector('#env-grid > div');
+  await page.waitForSelector('#calendar-grid > div');
+  const envCount = await page.locator('#env-grid > div').count();
+  const calCount = await page.locator('#calendar-grid > div').count();
+  const weatherBanner = await page.textContent('#weather-summary-banner');
+  if (envCount === 3 && calCount === 4 && weatherBanner && weatherBanner.length > 20) {
+    pass('Section F environmental & Section G calendar rendered', `env=${envCount}, cal=${calCount}`);
+  } else {
+    fail('Section F environmental & Section G calendar rendered', `env=${envCount}, cal=${calCount}`);
   }
 
   // 5. Simulator: edit budget & selling price, Apply, Reset, and Save Offline
@@ -111,13 +134,14 @@ try {
 
   const priceInput = page.locator('#sim-crop-controls input[data-sim-field="sellingPricePerQuintal"]').first();
   const beforeProfit = await page.textContent('#calc-result');
-  await priceInput.fill('9000');
+  await priceInput.fill('16000');
   await priceInput.dispatchEvent('input');
   const afterProfit = await page.textContent('#calc-result');
-  if (beforeProfit !== afterProfit) {
-    pass('Simulator selling price edit updates profit', `${beforeProfit} -> ${afterProfit}`);
+  const simWarnVisible = await page.isVisible('#sim-validation-warnings');
+  if (beforeProfit !== afterProfit && simWarnVisible) {
+    pass('Simulator selling price edit updates profit & triggers high-price warning', `${beforeProfit} -> ${afterProfit}`);
   } else {
-    fail('Simulator selling price edit updates profit', `${beforeProfit} === ${afterProfit}`);
+    fail('Simulator selling price edit updates profit & triggers warning', `${beforeProfit} === ${afterProfit}, warn=${simWarnVisible}`);
   }
 
   await page.click('#apply-sim-btn');

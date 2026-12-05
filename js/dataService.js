@@ -1,7 +1,7 @@
-import cropsDataset from '../data/crops.json';
-import districtsDataset from '../data/districts.json';
-import marketPricesDataset from '../data/marketPrices.json';
-import cropCalendarDataset from '../data/cropCalendar.json';
+import cropsDataset from '../data/crops.json' with { type: 'json' };
+import districtsDataset from '../data/districts.json' with { type: 'json' };
+import marketPricesDataset from '../data/marketPrices.json' with { type: 'json' };
+import cropCalendarDataset from '../data/cropCalendar.json' with { type: 'json' };
 
 function clone(data) {
   return JSON.parse(JSON.stringify(data));
