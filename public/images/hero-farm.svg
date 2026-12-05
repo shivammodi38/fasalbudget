@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Green agricultural fields in Bihar under a warm sunrise">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFF8E1"/>
+      <stop offset="100%" stop-color="#E7F0DF"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#sky)"/>
+  <circle cx="650" cy="110" r="52" fill="#E8B84B" opacity="0.9"/>
+  <path d="M0 300 Q200 250 420 290 T800 270 L800 500 L0 500 Z" fill="#C8E6C9"/>
+  <path d="M0 340 Q240 300 480 335 T800 320 L800 500 L0 500 Z" fill="#81C784"/>
+  <path d="M0 390 Q260 360 520 395 T800 375 L800 500 L0 500 Z" fill="#28633B"/>
+  <g stroke="#18482B" stroke-width="5" stroke-linecap="round" fill="none">
+    <path d="M120 430 Q125 350 140 280"/>
+    <path d="M210 440 Q215 355 225 290"/>
+    <path d="M300 435 Q300 360 310 295"/>
+    <path d="M520 435 Q515 355 505 285"/>
+    <path d="M620 440 Q615 360 605 295"/>
+  </g>
+  <g fill="#E8B84B">
+    <ellipse cx="140" cy="275" rx="10" ry="18" transform="rotate(-10 140 275)"/>
+    <ellipse cx="225" cy="285" rx="10" ry="18" transform="rotate(-8 225 285)"/>
+    <ellipse cx="310" cy="290" rx="10" ry="18" transform="rotate(-5 310 290)"/>
+    <ellipse cx="505" cy="280" rx="10" ry="18" transform="rotate(8 505 280)"/>
+    <ellipse cx="605" cy="290" rx="10" ry="18" transform="rotate(10 605 290)"/>
+  </g>
+  <rect x="370" y="290" width="90" height="65" rx="6" fill="#FAF8EE" stroke="#28633B" stroke-width="3"/>
+  <polygon points="360,295 415,250 470,295" fill="#E8B84B" stroke="#28633B" stroke-width="3"/>
+</svg>
