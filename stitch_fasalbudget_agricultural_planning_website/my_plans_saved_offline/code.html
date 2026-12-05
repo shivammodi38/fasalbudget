@@ -1,0 +1,302 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Plans (Saved Offline) — FasalBudget</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#28633B',
+        'on-primary': '#FFFFFF',
+        'primary-dark': '#18482B',
+        'on-primary-dark': '#FFFFFF',
+        'primary-container': '#E7F0DF',
+        'on-primary-container': '#14512B',
+        'light-green': '#E7F0DF',
+        'warm-cream': '#FAF8EE',
+        'harvest-yellow': '#E8B84B',
+        'on-harvest-yellow': '#261A00',
+        'harvest-container': '#FFEFD4',
+        'on-harvest-container': '#402D00',
+        'warning-red': '#C94F45',
+        'error': '#A8372F',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#670407',
+        'surface': '#FAF8EE',
+        'on-surface': '#202820',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#202820',
+        'surface-muted': '#E7F0DF',
+        'on-surface-muted': '#202820',
+        'on-surface-variant': '#414940',
+        'outline': '#8A9388',
+        'outline-variant': '#C0C9BD',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Noto Sans"', 'sans-serif'],
+        'headline': ['"Noto Sans"', 'sans-serif'],
+        'title': ['"Noto Sans"', 'sans-serif'],
+        'body': ['"Noto Sans"', 'sans-serif'],
+        'label': ['"Noto Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'devanagari-headline': ['28px', { lineHeight: '38px', letterSpacing: '0px', fontWeight: '700' }],
+        'devanagari-body': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&amp;family=Noto+Sans+Devanagari:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    body { font-family: "Noto Sans", "Noto Sans Devanagari", sans-serif; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col pb-24 md:pb-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top Header Navigation (shared shell) -->
+    <header class="sticky top-0 z-30 bg-surface-card border-b border-outline-variant">
+      <div class="max-w-6xl mx-auto px-4 md:px-6 h-20 flex items-center justify-between gap-4">
+        <a href="../home/Home.html" class="flex items-center gap-3 shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded">
+          <span class="w-11 h-11 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-2xl" aria-hidden="true">agriculture</span>
+          </span>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-lg" class="font-title text-title-lg text-primary leading-tight">FasalBudget</span>
+            <span data-i18n="tagline" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Plan Smart. Grow Better.</span>
+          </div>
+        </a>
+
+        <nav aria-label="Main navigation" class="hidden md:flex items-center gap-2">
+          <a href="../home/Home.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded text-on-surface hover:bg-primary-container hover:text-on-primary-container font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">home</span>
+            <span data-i18n="nav_home" data-design-text-token="label-lg">Home</span>
+          </a>
+          <a href="../farm-setup/TellUsAboutYourFarm.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded text-on-surface hover:bg-primary-container hover:text-on-primary-container font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">edit_note</span>
+            <span data-i18n="nav_plan" data-design-text-token="label-lg">Make a Farm Plan</span>
+          </a>
+          <a href="../my-plans/MyPlans.html" aria-current="page" class="inline-flex items-center gap-2 px-4 py-2.5 rounded bg-primary-container text-on-primary-container font-label text-label-lg">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">folder_open</span>
+            <span data-i18n="nav_my_plans" data-design-text-token="label-lg">My Plans</span>
+          </a>
+        </nav>
+
+        <div class="relative">
+          <button id="lang-toggle-btn" type="button" aria-expanded="false" aria-controls="lang-panel" class="inline-flex items-center gap-2 min-h-[48px] px-4 py-2 rounded border-2 border-primary bg-surface-card text-primary hover:bg-primary-container font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">translate</span>
+            <span id="current-lang-label" data-design-text-token="label-lg">English</span>
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">expand_more</span>
+          </button>
+
+          <div id="lang-panel" hidden role="region" aria-label="Choose language" class="absolute right-0 mt-2 w-64 bg-surface-card border-2 border-primary rounded-lg p-3 z-40 flex flex-col gap-1.5">
+            <p data-i18n="choose_lang" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant px-2 py-1">Choose your language</p>
+            <button type="button" data-lang="en" class="lang-option w-full text-left px-3 py-3 rounded flex items-center justify-between bg-primary-container text-on-primary-container font-label text-label-lg"><span>English</span><span class="text-label-md">Default</span></button>
+            <button type="button" data-lang="hi" class="lang-option w-full text-left px-3 py-3 rounded flex items-center justify-between hover:bg-primary-container text-on-surface font-label text-label-lg"><span>हिन्दी</span><span class="text-label-md text-on-surface-variant">Hindi</span></button>
+            <button type="button" data-lang="bho" class="lang-option w-full text-left px-3 py-3 rounded flex items-center justify-between hover:bg-primary-container text-on-surface font-label text-label-lg"><span>भोजपुरी</span><span class="text-label-md text-on-surface-variant">Bhojpuri</span></button>
+            <button type="button" data-lang="mai" class="lang-option w-full text-left px-3 py-3 rounded flex items-center justify-between hover:bg-primary-container text-on-surface font-label text-label-lg"><span>मैथिली</span><span class="text-label-md text-on-surface-variant">Maithili</span></button>
+            <button type="button" data-lang="mag" class="lang-option w-full text-left px-3 py-3 rounded flex items-center justify-between hover:bg-primary-container text-on-surface font-label text-label-lg"><span>मगही</span><span class="text-label-md text-on-surface-variant">Magahi</span></button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 md:px-6 py-8 md:py-10 flex flex-col gap-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="flex flex-col gap-2">
+          <span class="inline-flex items-center gap-2 self-start px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-md">
+            <span class="material-symbols-outlined text-base" aria-hidden="true">offline_pin</span>
+            <span data-i18n="offline_badge">Available without internet • Saved on this device</span>
+          </span>
+          <h1 data-i18n="saved_heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">
+            My Saved Farming Plans
+          </h1>
+        </div>
+
+        <a href="../farm-setup/TellUsAboutYourFarm.html" class="inline-flex items-center justify-center gap-2 min-h-14 px-6 py-3 rounded bg-primary text-on-primary hover:bg-primary-dark font-label text-label-lg shrink-0">
+          <span class="material-symbols-outlined text-xl" aria-hidden="true">add</span>
+          <span data-i18n="btn_new_plan" data-design-text-token="label-lg">Make a New Plan</span>
+        </a>
+      </div>
+
+      <!-- Saved Plans Grid -->
+      <section id="plans-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+        <article class="bg-surface-card border-2 border-primary rounded-xl p-6 flex flex-col gap-4 h-full">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-md mb-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-primary"></span>
+                Saved Offline
+              </span>
+              <h2 class="font-headline text-headline-md text-on-surface">Rabi Plan — Nalanda (3 acres)</h2>
+              <p class="font-body text-body-md text-on-surface-variant">Mustard (1.5 ac) + Lentils (1 ac)</p>
+            </div>
+            <span class="material-symbols-outlined text-primary text-3xl" aria-hidden="true">eco</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 bg-surface rounded-lg p-4 border border-outline-variant">
+            <div>
+              <p class="font-label text-label-md text-on-surface-variant">Total Budget</p>
+              <p class="font-title text-title-lg text-on-surface tabular-nums">₹50,000</p>
+            </div>
+            <div>
+              <p class="font-label text-label-md text-on-surface-variant">Emergency Reserve</p>
+              <p class="font-title text-title-lg text-primary tabular-nums">₹7,500</p>
+            </div>
+          </div>
+
+          <footer class="mt-auto pt-2 flex gap-3">
+            <a href="../farming-plan/YourFarmingPlan.html" class="flex-1 inline-flex items-center justify-center min-h-12 px-4 py-2.5 rounded bg-primary text-on-primary hover:bg-primary-dark font-label text-label-lg">
+              <span data-i18n="btn_open">Open Plan</span>
+            </a>
+          </footer>
+        </article>
+
+        <article class="bg-surface-card border border-outline-variant rounded-xl p-6 flex flex-col gap-4 h-full">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-md mb-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-primary"></span>
+                Saved Offline
+              </span>
+              <h2 class="font-headline text-headline-md text-on-surface">Kharif Plan — Patna (2 acres)</h2>
+              <p class="font-body text-body-md text-on-surface-variant">Paddy (2 ac) • Flood-safe drainage</p>
+            </div>
+            <span class="material-symbols-outlined text-primary text-3xl" aria-hidden="true">water_drop</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 bg-surface rounded-lg p-4 border border-outline-variant">
+            <div>
+              <p class="font-label text-label-md text-on-surface-variant">Total Budget</p>
+              <p class="font-title text-title-lg text-on-surface tabular-nums">₹40,000</p>
+            </div>
+            <div>
+              <p class="font-label text-label-md text-on-surface-variant">Emergency Reserve</p>
+              <p class="font-title text-title-lg text-primary tabular-nums">₹6,000</p>
+            </div>
+          </div>
+
+          <footer class="mt-auto pt-2 flex gap-3">
+            <a href="../farming-plan/YourFarmingPlan.html" class="flex-1 inline-flex items-center justify-center min-h-12 px-4 py-2.5 rounded bg-primary text-on-primary hover:bg-primary-dark font-label text-label-lg">
+              <span data-i18n="btn_open">Open Plan</span>
+            </a>
+          </footer>
+        </article>
+      </section>
+    </main>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav aria-label="Mobile navigation" class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-surface-card border-t-2 border-outline-variant grid grid-cols-3 h-20">
+      <a href="../home/Home.html" class="flex flex-col items-center justify-center gap-1 text-on-surface-variant hover:text-primary font-label text-label-md">
+        <span class="material-symbols-outlined text-2xl" aria-hidden="true">home</span>
+        <span data-i18n="m_nav_home" data-design-text-token="label-md">Home</span>
+      </a>
+      <a href="../farm-setup/TellUsAboutYourFarm.html" class="flex flex-col items-center justify-center gap-1 text-on-surface-variant hover:text-primary font-label text-label-md">
+        <span class="material-symbols-outlined text-2xl" aria-hidden="true">edit_note</span>
+        <span data-i18n="m_nav_plan" data-design-text-token="label-md">Plan</span>
+      </a>
+      <a href="../my-plans/MyPlans.html" aria-current="page" class="flex flex-col items-center justify-center gap-1 text-primary bg-primary-container font-label text-label-md">
+        <span class="material-symbols-outlined text-2xl" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">folder_open</span>
+        <span data-i18n="m_nav_saved" data-design-text-token="label-md">Saved Plans</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      const TRANSLATIONS = {
+        en: { tagline: "Plan Smart. Grow Better.", nav_home: "Home", nav_plan: "Make a Farm Plan", nav_my_plans: "My Plans", m_nav_home: "Home", m_nav_plan: "Plan", m_nav_saved: "Saved Plans", choose_lang: "Choose your language", offline_badge: "Available without internet • Saved on this device", saved_heading: "My Saved Farming Plans", btn_new_plan: "Make a New Plan", btn_open: "Open Plan" },
+        hi: { tagline: "सही योजना, बेहतर खेती।", nav_home: "होम", nav_plan: "खेती की योजना बनाएं", nav_my_plans: "मेरी योजनाएं", m_nav_home: "होम", m_nav_plan: "योजना", m_nav_saved: "सहेजी योजनाएं", choose_lang: "अपनी भाषा चुनें", offline_badge: "बिना इंटरनेट उपलब्ध • इस फोन में सहेजा गया", saved_heading: "मेरी सहेजी गई खेती की योजनाएं", btn_new_plan: "नई योजना बनाएं", btn_open: "योजना खोलें" },
+        bho: { tagline: "सही योजना, बढ़िया खेती।", nav_home: "घर", nav_plan: "खेती के योजना बनाईं", nav_my_plans: "हमर योजना", m_nav_home: "घर", m_nav_plan: "योजना", m_nav_saved: "बचावल योजना", choose_lang: "आपन भाषा चुनीं", offline_badge: "बिना नेट के चलेला • फोन में सेव बा", saved_heading: "हमर बचावल खेती के योजना", btn_new_plan: "नया योजना बनाईं", btn_open: "योजना खोलीं" },
+        mai: { tagline: "सही योजना, नीक खेती।", nav_home: "मुख्य पन्ना", nav_plan: "खेतीक योजना बनाउ", nav_my_plans: "हमर योजना", m_nav_home: "मुख्य", m_nav_plan: "योजना", m_nav_saved: "सहेजल योजना", choose_lang: "अपना भाषा चुनू", offline_badge: "बिना इंटरनेट उपलब्ध • फोन में सहेजल अछि", saved_heading: "हमर सहेजल खेतीक योजना", btn_new_plan: "नव योजना बनाउ", btn_open: "योजना खोलू" },
+        mag: { tagline: "सही योजना, बढ़िया खेती।", nav_home: "घर", nav_plan: "खेती के योजना बनावा", nav_my_plans: "हमर योजना", m_nav_home: "घर", m_nav_plan: "योजना", m_nav_saved: "राखल योजना", choose_lang: "अपन भाषा चुना", offline_badge: "बिना नेट के उपलब्ध • फोन में राखल हई", saved_heading: "हमर राखल खेती के योजना", btn_new_plan: "नया योजना बनावा", btn_open: "योजना खोला" }
+      };
+
+      const toggleBtn = document.getElementById("lang-toggle-btn");
+      const langPanel = document.getElementById("lang-panel");
+      const currentLangLabel = document.getElementById("current-lang-label");
+      const langNames = { en: "English", hi: "हिन्दी", bho: "भोजपुरी", mai: "मैथिली", mag: "मगही" };
+
+      function applyLanguage(lang) {
+        const dict = TRANSLATIONS[lang] || TRANSLATIONS.en;
+        currentLangLabel.textContent = langNames[lang] || "English";
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const key = el.getAttribute("data-i18n");
+          if (dict[key]) el.textContent = dict[key];
+        });
+        try { localStorage.setItem("fasalbudget_lang", lang); } catch (e) {}
+      }
+
+      toggleBtn.addEventListener("click", () => {
+        const isHidden = langPanel.hasAttribute("hidden");
+        if (isHidden) { langPanel.removeAttribute("hidden"); toggleBtn.setAttribute("aria-expanded", "true"); }
+        else { langPanel.setAttribute("hidden", ""); toggleBtn.setAttribute("aria-expanded", "false"); }
+      });
+      document.querySelectorAll(".lang-option").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          applyLanguage(btn.getAttribute("data-lang"));
+          langPanel.setAttribute("hidden", "");
+          toggleBtn.setAttribute("aria-expanded", "false");
+        });
+      });
+      try {
+        const savedLang = localStorage.getItem("fasalbudget_lang");
+        if (savedLang && TRANSLATIONS[savedLang]) applyLanguage(savedLang);
+      } catch (e) {}
+    })();
+  </script>
+
+
+</body></html>

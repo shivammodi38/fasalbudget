@@ -1,0 +1,501 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Find Your Crop — FasalBudget</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#28633B',
+        'on-primary': '#FFFFFF',
+        'primary-dark': '#18482B',
+        'on-primary-dark': '#FFFFFF',
+        'primary-container': '#E7F0DF',
+        'on-primary-container': '#14512B',
+        'light-green': '#E7F0DF',
+        'warm-cream': '#FAF8EE',
+        'harvest-yellow': '#E8B84B',
+        'on-harvest-yellow': '#261A00',
+        'harvest-container': '#FFEFD4',
+        'on-harvest-container': '#402D00',
+        'warning-red': '#C94F45',
+        'error': '#A8372F',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#670407',
+        'surface': '#FAF8EE',
+        'on-surface': '#202820',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#202820',
+        'surface-muted': '#E7F0DF',
+        'on-surface-muted': '#202820',
+        'on-surface-variant': '#414940',
+        'outline': '#8A9388',
+        'outline-variant': '#C0C9BD',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Noto Sans"', 'sans-serif'],
+        'headline': ['"Noto Sans"', 'sans-serif'],
+        'title': ['"Noto Sans"', 'sans-serif'],
+        'body': ['"Noto Sans"', 'sans-serif'],
+        'label': ['"Noto Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'devanagari-headline': ['28px', { lineHeight: '38px', letterSpacing: '0px', fontWeight: '700' }],
+        'devanagari-body': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&amp;family=Noto+Sans+Devanagari:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    body { font-family: "Noto Sans", "Noto Sans Devanagari", sans-serif; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col pb-24 md:pb-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top Header Navigation (shared shell) -->
+    <header class="sticky top-0 z-30 bg-surface-card border-b border-outline-variant">
+      <div class="max-w-6xl mx-auto px-4 md:px-6 h-20 flex items-center justify-between gap-4">
+        <a href="../home/Home.html" class="flex items-center gap-3 shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded">
+          <span class="w-11 h-11 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-2xl" aria-hidden="true">agriculture</span>
+          </span>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-lg" class="font-title text-title-lg text-primary leading-tight">FasalBudget</span>
+            <span data-i18n="tagline" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Plan Smart. Grow Better.</span>
+          </div>
+        </a>
+
+        <nav aria-label="Main navigation" class="hidden md:flex items-center gap-2">
+          <a href="../home/Home.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded text-on-surface hover:bg-primary-container hover:text-on-primary-container font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">home</span>
+            <span data-i18n="nav_home" data-design-text-token="label-lg">Home</span>
+          </a>
+          <a href="../farm-setup/TellUsAboutYourFarm.html" aria-current="page" class="inline-flex items-center gap-2 px-4 py-2.5 rounded bg-primary-container text-on-primary-container font-label text-label-lg">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">edit_note</span>
+            <span data-i18n="nav_plan" data-design-text-token="label-lg">Make a Farm Plan</span>
+          </a>
+          <a href="../my-plans/MyPlans.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded text-on-surface hover:bg-primary-container hover:text-on-primary-container font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">folder_open</span>
+            <span data-i18n="nav_my_plans" data-design-text-token="label-lg">My Plans</span>
+          </a>
+        </nav>
+
+        <div class="relative">
+          <button id="lang-toggle-btn" type="button" aria-expanded="false" aria-controls="lang-panel" class="inline-flex items-center gap-2 min-h-[48px] px-4 py-2 rounded border-2 border-primary bg-surface-card text-primary hover:bg-primary-container font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">translate</span>
+            <span id="current-lang-label" data-design-text-token="label-lg">English</span>
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">expand_more</span>
+          </button>
+
+          <div id="lang-panel" hidden role="region" aria-label="Choose language" class="absolute right-0 mt-2 w-64 bg-surface-card border-2 border-primary rounded-lg p-3 z-40 flex flex-col gap-1.5">
+            <p data-i18n="choose_lang" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant px-2 py-1">Choose your language</p>
+            <button type="button" data-lang="en" class="lang-option w-full text-left px-3 py-3 rounded flex items-center justify-between bg-primary-container text-on-primary-container font-label text-label-lg"><span>English</span><span class="text-label-md">Default</span></button>
+            <button type="button" data-lang="hi" class="lang-option w-full text-left px-3 py-3 rounded flex items-center justify-between hover:bg-primary-container text-on-surface font-label text-label-lg"><span>हिन्दी</span><span class="text-label-md text-on-surface-variant">Hindi</span></button>
+            <button type="button" data-lang="bho" class="lang-option w-full text-left px-3 py-3 rounded flex items-center justify-between hover:bg-primary-container text-on-surface font-label text-label-lg"><span>भोजपुरी</span><span class="text-label-md text-on-surface-variant">Bhojpuri</span></button>
+            <button type="button" data-lang="mai" class="lang-option w-full text-left px-3 py-3 rounded flex items-center justify-between hover:bg-primary-container text-on-surface font-label text-label-lg"><span>मैथिली</span><span class="text-label-md text-on-surface-variant">Maithili</span></button>
+            <button type="button" data-lang="mag" class="lang-option w-full text-left px-3 py-3 rounded flex items-center justify-between hover:bg-primary-container text-on-surface font-label text-label-lg"><span>मगही</span><span class="text-label-md text-on-surface-variant">Magahi</span></button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 md:px-6 py-8 md:py-10 flex flex-col gap-8">
+      <!-- Page Heading & Farm Summary -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div class="flex flex-col gap-2">
+          <div class="inline-flex items-center gap-2 self-start px-3.5 py-1.5 rounded-full bg-light-green text-on-primary-container">
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">location_on</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Nalanda • 3 Acres • ₹50,000 Budget • Rabi Season</span>
+          </div>
+          <h1 data-i18n="page_heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">
+            These crops may suit your farm.
+          </h1>
+          <p data-i18n="page_subheading" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant">
+            Showing the top 3 matching crops for your budget, water, and season.
+          </p>
+        </div>
+
+        <button id="combo-toggle-btn" type="button" class="inline-flex items-center justify-center gap-2 min-h-14 px-6 py-3 rounded bg-harvest-yellow text-on-harvest-yellow hover:bg-harvest-container border-2 border-harvest-yellow font-label text-label-lg shrink-0">
+          <span class="material-symbols-outlined text-xl" aria-hidden="true">grid_view</span>
+          <span data-i18n="btn_combo" data-design-text-token="label-lg">Show Me a Combination of Crops</span>
+        </button>
+      </div>
+
+      <!-- Multi-Crop Combination Callout (toggled) -->
+      <section id="combo-panel" hidden class="bg-light-green border-2 border-primary rounded-xl p-6 flex flex-col gap-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-primary-container">Recommended Multi-Crop Mix (2.5 of 3 Acres)</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Growing two crops reduces weather risk and keeps ₹7,500 safe for emergencies.</p>
+          </div>
+          <a href="../farming-plan/YourFarmingPlan.html" class="inline-flex items-center justify-center gap-2 min-h-[52px] px-6 py-3 rounded bg-primary text-on-primary hover:bg-primary-dark font-label text-label-lg shrink-0">
+            <span data-design-text-token="label-lg">View Plan for This Mix</span>
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="bg-surface-card border border-outline-variant rounded-lg p-4 flex items-center gap-3">
+            <span class="w-4 h-12 rounded bg-harvest-yellow shrink-0"></span>
+            <div>
+              <p class="font-title text-title-md text-on-surface">Mustard — 1.5 acres</p>
+              <p class="font-body text-body-md text-on-surface-variant tabular-nums">Expense: ₹22,500</p>
+            </div>
+          </div>
+          <div class="bg-surface-card border border-outline-variant rounded-lg p-4 flex items-center gap-3">
+            <span class="w-4 h-12 rounded bg-primary shrink-0"></span>
+            <div>
+              <p class="font-title text-title-md text-on-surface">Lentils — 1.0 acre</p>
+              <p class="font-body text-body-md text-on-surface-variant tabular-nums">Expense: ₹12,000</p>
+            </div>
+          </div>
+          <div class="bg-surface-card border border-outline-variant rounded-lg p-4 flex items-center gap-3">
+            <span class="w-4 h-12 rounded bg-outline-variant shrink-0"></span>
+            <div>
+              <p class="font-title text-title-md text-on-surface">Kept Unplanted — 0.5 acre</p>
+              <p class="font-body text-body-md text-on-surface-variant">Protects your ₹7,500 emergency fund</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Top 3 Recommended Crop Cards -->
+      <section class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+        <!-- Crop 1: Mustard -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-card border-2 border-primary rounded-xl overflow-hidden flex flex-col h-full">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBodYUSk4vD-6APUXjFitdF5dVwB-1UraLIYwzTwHhf9tzkCebErPN1L4NzfW5QtqqTSZwVERQlCJdsLtto5zG-jmHdpirCC6WAitte1Jxsw9bZvUwsaANrYza0Htx_rsENPD3D1lRSyk2ZDdw_d3ARKegqXH63i7erZf0do5lrCrD71OvMx7Ksg57788eHGCamT8jGfxQg0dmLzMaCX0MhuZhCQKBqNFzOmAtGiiPovZifWXxcww" alt="Yellow mustard crop field in bloom" class="w-full h-48 object-cover">
+          <div class="p-6 flex flex-col gap-4 flex-1">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h2 data-crop="mustard" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface-card">Mustard</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">110–120 days • Low water</p>
+              </div>
+              <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-md shrink-0">
+                <span class="material-symbols-outlined text-base" aria-hidden="true">check_circle</span>
+                <span data-i18n="suit_good" data-design-text-token="label-md">Good choice</span>
+              </span>
+            </div>
+
+            <div class="bg-surface rounded-lg p-4 border border-outline-variant flex flex-col gap-2">
+              <div class="flex justify-between gap-2">
+                <span class="font-body text-body-md text-on-surface-variant">Estimated expense</span>
+                <span class="font-title text-title-md text-on-surface tabular-nums">₹15,000 / acre</span>
+              </div>
+              <div class="flex justify-between gap-2">
+                <span class="font-body text-body-md text-on-surface-variant">Potential earnings</span>
+                <span class="font-title text-title-md text-primary tabular-nums">₹36,000 / acre</span>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <p class="font-label text-label-lg text-on-surface">Why this crop?</p>
+              <ul class="flex flex-col gap-1 font-body text-body-md text-on-surface-variant">
+                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-lg" aria-hidden="true">check</span>Suitable for Rabi winter season.</li>
+                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-lg" aria-hidden="true">check</span>Fits comfortably within your budget.</li>
+                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-lg" aria-hidden="true">check</span>Needs very little irrigation water.</li>
+              </ul>
+            </div>
+
+            <footer class="pt-2 mt-auto flex flex-col gap-2.5">
+              <a href="../farming-plan/YourFarmingPlan.html" class="inline-flex items-center justify-center min-h-[52px] px-4 py-3 rounded bg-primary text-on-primary hover:bg-primary-dark font-label text-label-lg">
+                <span data-i18n="btn_choose" data-design-text-token="label-lg">Choose This Crop</span>
+              </a>
+              <button type="button" class="compare-btn inline-flex items-center justify-center min-h-[48px] px-4 py-2 rounded border-2 border-primary bg-surface-card text-primary hover:bg-primary-container font-label text-label-lg">
+                <span data-i18n="btn_compare" data-design-text-token="label-lg">Compare Crops</span>
+              </button>
+            </footer>
+          </div>
+        </article>
+
+        <!-- Crop 2: Lentils -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-card border border-outline-variant rounded-xl overflow-hidden flex flex-col h-full">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDLwD3Kdb-D4PYEHhpm_NrHv_aqeU8rPoWW2ida7O6AVgHQj5MZ-5TCRCsOEC2fQCgUNsJxxYOFwLHNInjGZYs4u-XpFLhcl69f2eMTiM7dphtO_-3EZ-kIKo3KDuEWC2WlxOyG1Cl4YnFSFjnVd9dj3hAEVl1de1oR6Dp7tNnRdF9WKX_q4blQlaFnCx8x-mV3-utlaTIkpohctKAvHfBetVej-qni4sXDo0GBm0K9U8IK2hntkg" alt="Green lentil crop plants" class="w-full h-48 object-cover">
+          <div class="p-6 flex flex-col gap-4 flex-1">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h2 data-crop="lentils" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface-card">Lentils</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">105–115 days • Low water</p>
+              </div>
+              <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-md shrink-0">
+                <span class="material-symbols-outlined text-base" aria-hidden="true">check_circle</span>
+                <span data-i18n="suit_good" data-design-text-token="label-md">Good choice</span>
+              </span>
+            </div>
+
+            <div class="bg-surface rounded-lg p-4 border border-outline-variant flex flex-col gap-2">
+              <div class="flex justify-between gap-2">
+                <span class="font-body text-body-md text-on-surface-variant">Estimated expense</span>
+                <span class="font-title text-title-md text-on-surface tabular-nums">₹12,000 / acre</span>
+              </div>
+              <div class="flex justify-between gap-2">
+                <span class="font-body text-body-md text-on-surface-variant">Potential earnings</span>
+                <span class="font-title text-title-md text-primary tabular-nums">₹30,000 / acre</span>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <p class="font-label text-label-lg text-on-surface">Why this crop?</p>
+              <ul class="flex flex-col gap-1 font-body text-body-md text-on-surface-variant">
+                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-lg" aria-hidden="true">check</span>Lowest cultivation cost per acre.</li>
+                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-lg" aria-hidden="true">check</span>Improves soil strength naturally.</li>
+                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-lg" aria-hidden="true">check</span>Good demand in Bihar mandis.</li>
+              </ul>
+            </div>
+
+            <footer class="pt-2 mt-auto flex flex-col gap-2.5">
+              <a href="../farming-plan/YourFarmingPlan.html" class="inline-flex items-center justify-center min-h-[52px] px-4 py-3 rounded bg-primary text-on-primary hover:bg-primary-dark font-label text-label-lg">
+                <span data-i18n="btn_choose" data-design-text-token="label-lg">Choose This Crop</span>
+              </a>
+              <button type="button" class="compare-btn inline-flex items-center justify-center min-h-[48px] px-4 py-2 rounded border-2 border-primary bg-surface-card text-primary hover:bg-primary-container font-label text-label-lg">
+                <span data-i18n="btn_compare" data-design-text-token="label-lg">Compare Crops</span>
+              </button>
+            </footer>
+          </div>
+        </article>
+
+        <!-- Crop 3: Wheat -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-card border border-outline-variant rounded-xl overflow-hidden flex flex-col h-full">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAYHvf6b3-AcaXIBSHvrEsicKiwRU0QnmEd4ltZqJ3qlDSwkb6Ht3rkuWqdm_thEJyDiw0L59eXiayg6HtVHtCNhCgFrqCURwCiDPRgzZAzZ8U3S6ga_uWz-2wfNcBZbZIkvVdkduN9dUchIuWP3bFUWhKdEkvqWHRHCW2xvyLl5ZNkFNVnoejpUTbZAereyRst-tA-Byb1P0-MI59OK8UE8Rz9fmiMFH04Xqe-WM1hH06AblU" alt="Golden green wheat stalks" class="w-full h-48 object-cover">
+          <div class="p-6 flex flex-col gap-4 flex-1">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h2 data-crop="wheat" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface-card">Wheat</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">125–135 days • Medium water</p>
+              </div>
+              <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-harvest-container text-on-harvest-container font-label text-label-md shrink-0">
+                <span class="material-symbols-outlined text-base" aria-hidden="true">warning</span>
+                <span data-i18n="suit_care" data-design-text-token="label-md">Needs extra care</span>
+              </span>
+            </div>
+
+            <div class="bg-surface rounded-lg p-4 border border-outline-variant flex flex-col gap-2">
+              <div class="flex justify-between gap-2">
+                <span class="font-body text-body-md text-on-surface-variant">Estimated expense</span>
+                <span class="font-title text-title-md text-on-surface tabular-nums">₹21,000 / acre</span>
+              </div>
+              <div class="flex justify-between gap-2">
+                <span class="font-body text-body-md text-on-surface-variant">Potential earnings</span>
+                <span class="font-title text-title-md text-primary tabular-nums">₹42,000 / acre</span>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <p class="font-label text-label-lg text-on-surface">Why this crop?</p>
+              <ul class="flex flex-col gap-1 font-body text-body-md text-on-surface-variant">
+                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-lg" aria-hidden="true">check</span>Suitable for winter season.</li>
+                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-on-harvest-container text-lg" aria-hidden="true">info</span>Needs 3–4 timely irrigations.</li>
+                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-on-harvest-container text-lg" aria-hidden="true">info</span>Best grown on 2 acres within budget.</li>
+              </ul>
+            </div>
+
+            <footer class="pt-2 mt-auto flex flex-col gap-2.5">
+              <a href="../farming-plan/YourFarmingPlan.html" class="inline-flex items-center justify-center min-h-[52px] px-4 py-3 rounded bg-primary text-on-primary hover:bg-primary-dark font-label text-label-lg">
+                <span data-i18n="btn_choose" data-design-text-token="label-lg">Choose This Crop</span>
+              </a>
+              <button type="button" class="compare-btn inline-flex items-center justify-center min-h-[48px] px-4 py-2 rounded border-2 border-primary bg-surface-card text-primary hover:bg-primary-container font-label text-label-lg">
+                <span data-i18n="btn_compare" data-design-text-token="label-lg">Compare Crops</span>
+              </button>
+            </footer>
+          </div>
+        </article>
+      </section>
+
+      <!-- Side-by-Side Comparison Table (toggled by Compare Crops) -->
+      <section id="compare-section" class="bg-surface-card border border-outline-variant rounded-xl p-6 flex flex-col gap-4">
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Simple Crop Comparison</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b-2 border-outline-variant">
+                <th class="py-3 pr-4 font-label text-label-lg text-on-surface-variant">Crop</th>
+                <th class="py-3 px-4 font-label text-label-lg text-on-surface-variant">Expense / acre</th>
+                <th class="py-3 px-4 font-label text-label-lg text-on-surface-variant">Earnings / acre</th>
+                <th class="py-3 px-4 font-label text-label-lg text-on-surface-variant">Water needed</th>
+                <th class="py-3 pl-4 font-label text-label-lg text-on-surface-variant">Duration</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant font-body text-body-md">
+              <tr><td class="py-3 pr-4 font-title text-title-md">Mustard (सरसों)</td><td class="py-3 px-4 tabular-nums">₹15,000</td><td class="py-3 px-4 text-primary font-semibold tabular-nums">₹36,000</td><td class="py-3 px-4">Low</td><td class="py-3 pl-4">110–120 days</td></tr>
+              <tr><td class="py-3 pr-4 font-title text-title-md">Lentils (मसूर)</td><td class="py-3 px-4 tabular-nums">₹12,000</td><td class="py-3 px-4 text-primary font-semibold tabular-nums">₹30,000</td><td class="py-3 px-4">Low</td><td class="py-3 pl-4">105–115 days</td></tr>
+              <tr><td class="py-3 pr-4 font-title text-title-md">Wheat (गेहूँ)</td><td class="py-3 px-4 tabular-nums">₹21,000</td><td class="py-3 px-4 text-primary font-semibold tabular-nums">₹42,000</td><td class="py-3 px-4">Medium</td><td class="py-3 pl-4">125–135 days</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Other Supported Crops Reference -->
+      <section class="flex flex-col gap-4">
+        <div class="flex items-center justify-between gap-4">
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Other Bihar Crops (Seasonal &amp; Risk Notes)</h2>
+          <button id="show-all-btn" type="button" class="text-primary font-label text-label-lg underline">Show all 8 supported crops</button>
+        </div>
+        <div id="other-crops-grid" hidden class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div class="bg-surface-card border border-outline-variant rounded-lg p-4 flex items-center gap-4">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDfC9Cnc11Z_cvRoTBjMkQD-PHV86JYIi-697b-0XfyCGL5_mYYSfSjiNcljl3j_1XCzyyT0i2c9S0_kuMkgF_RjpWE12jHLeGt98PeV54tgwk3JHM7fSW4M-MwF0gHs4h5pnGMwSBrBjXLrNEEKrdVrObIiIyWvpwlTciAauHHL99vFJa5J_uKTtNUssrX1XOo5XknFmP3Q7djRj5vkH9JZ9PZjcSonsedw_308v0C5qVLo_A" alt="Paddy field" class="w-16 h-16 rounded object-cover shrink-0">
+            <div><p class="font-title text-title-md">Paddy (धान)</p><p class="font-body text-body-md text-on-error-container">Not recommended for Rabi • High water</p></div>
+          </div>
+          <div class="bg-surface-card border border-outline-variant rounded-lg p-4 flex items-center gap-4">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBF9vf4sYmm3PP21ZjaPpKXXYS8vp3fXGLrBwmUMSAxwuczFg81aqxRAqN-7RD1uK_qzfhIJSdCtVIeIbNwaXrT-6BftzO9QzzhCTay7YAxkcNpyPRUtO4sdAE5BirDg6GMxu7woR7miOqd6icMjWoV1z9IWc5YMmt3P-qbm6AJHEpbgTR6XUD_kDzMtLS4kWCez_fPJdGQIz4RH1yTGZphF7s8CQ-4fRuNLvoipZaD3cJV6yw" alt="Maize field" class="w-16 h-16 rounded object-cover shrink-0">
+            <div><p class="font-title text-title-md">Maize (मक्का)</p><p class="font-body text-body-md text-on-harvest-container">Needs extra care • ₹19,000 / acre</p></div>
+          </div>
+          <div class="bg-surface-card border border-outline-variant rounded-lg p-4 flex items-center gap-4">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrA4KZD2wmAWYc_sEYXrQnJ_iCCLhVzKctWUqye3VvFK3NHyD-M2mSS8xvJcy3hZ6K41S05GJijzA-AEQIn50QZ6RfWD0Q58k9VEOLILvvu5QyAir1jk_mBBtBqWUwAqgurcT0OD_kgfpwt00mpB3A7r2-JKoAoP7cFu6gVdxFjFwoAefcAoivj8ICkQdHgV_PTdzRFP7xAXm-1gT2eHPnFuyumQ7Y2mbiN3xKZlPCyZj7yNB1s" alt="Potato harvest" class="w-16 h-16 rounded object-cover shrink-0">
+            <div><p class="font-title text-title-md">Potato (आलू)</p><p class="font-body text-body-md text-on-error-container">Not recommended • High seed cost (₹35,000 / acre)</p></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav aria-label="Mobile navigation" class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-surface-card border-t-2 border-outline-variant grid grid-cols-3 h-20">
+      <a href="../home/Home.html" class="flex flex-col items-center justify-center gap-1 text-on-surface-variant hover:text-primary font-label text-label-md">
+        <span class="material-symbols-outlined text-2xl" aria-hidden="true">home</span>
+        <span data-i18n="m_nav_home" data-design-text-token="label-md">Home</span>
+      </a>
+      <a href="../farm-setup/TellUsAboutYourFarm.html" aria-current="page" class="flex flex-col items-center justify-center gap-1 text-primary bg-primary-container font-label text-label-md">
+        <span class="material-symbols-outlined text-2xl" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">edit_note</span>
+        <span data-i18n="m_nav_plan" data-design-text-token="label-md">Plan</span>
+      </a>
+      <a href="../my-plans/MyPlans.html" class="flex flex-col items-center justify-center gap-1 text-on-surface-variant hover:text-primary font-label text-label-md">
+        <span class="material-symbols-outlined text-2xl" aria-hidden="true">folder_open</span>
+        <span data-i18n="m_nav_saved" data-design-text-token="label-md">Saved Plans</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      const comboBtn = document.getElementById("combo-toggle-btn");
+      const comboPanel = document.getElementById("combo-panel");
+      comboBtn.addEventListener("click", () => {
+        if (comboPanel.hasAttribute("hidden")) comboPanel.removeAttribute("hidden");
+        else comboPanel.setAttribute("hidden", "");
+      });
+
+      document.querySelectorAll(".compare-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.getElementById("compare-section").scrollIntoView({ behavior: "smooth" });
+        });
+      });
+
+      const showAllBtn = document.getElementById("show-all-btn");
+      const otherGrid = document.getElementById("other-crops-grid");
+      showAllBtn.addEventListener("click", () => {
+        if (otherGrid.hasAttribute("hidden")) {
+          otherGrid.removeAttribute("hidden");
+          showAllBtn.textContent = "Hide extra crops";
+        } else {
+          otherGrid.setAttribute("hidden", "");
+          showAllBtn.textContent = "Show all 8 supported crops";
+        }
+      });
+
+      const CROP_NAMES = {
+        en: { mustard: "Mustard", lentils: "Lentils", wheat: "Wheat" },
+        hi: { mustard: "सरसों", lentils: "मसूर", wheat: "गेहूँ" },
+        bho: { mustard: "सरसो", lentils: "मसूर", wheat: "गेहूँ" },
+        mai: { mustard: "तोरई / सरिसो", lentils: "मसूरि", wheat: "गहुँम" },
+        mag: { mustard: "सरसो", lentils: "मसूरी", wheat: "गहुँम" }
+      };
+      const TRANSLATIONS = {
+        en: { tagline: "Plan Smart. Grow Better.", nav_home: "Home", nav_plan: "Make a Farm Plan", nav_my_plans: "My Plans", m_nav_home: "Home", m_nav_plan: "Plan", m_nav_saved: "Saved Plans", choose_lang: "Choose your language", page_heading: "These crops may suit your farm.", page_subheading: "Showing the top 3 matching crops for your budget, water, and season.", btn_combo: "Show Me a Combination of Crops", suit_good: "Good choice", suit_care: "Needs extra care", btn_choose: "Choose This Crop", btn_compare: "Compare Crops" },
+        hi: { tagline: "सही योजना, बेहतर खेती।", nav_home: "होम", nav_plan: "खेती की योजना बनाएं", nav_my_plans: "मेरी योजनाएं", m_nav_home: "होम", m_nav_plan: "योजना", m_nav_saved: "सहेजी योजनाएं", choose_lang: "अपनी भाषा चुनें", page_heading: "आपके खेत के लिए उपयुक्त फसलें।", page_subheading: "आपके बजट, पानी और मौसम के अनुसार 3 सबसे अच्छी फसलें।", btn_combo: "फसलों का मिला-जुला विकल्प दिखाएं", suit_good: "अच्छा विकल्प", suit_care: "अतिरिक्त देखभाल जरूरी", btn_choose: "यह फसल चुनें", btn_compare: "फसलों की तुलना करें" },
+        bho: { tagline: "सही योजना, बढ़िया खेती।", nav_home: "घर", nav_plan: "खेती के योजना बनाईं", nav_my_plans: "हमर योजना", m_nav_home: "घर", m_nav_plan: "योजना", m_nav_saved: "बचावल योजना", choose_lang: "आपन भाषा चुनीं", page_heading: "रउआ खेत खातिर सही फसल।", page_subheading: "बजट, पानी आ मौसम के हिसाब से 3 सबसे बढ़िया फसल।", btn_combo: "मिला के खेती के उपाय देखीं", suit_good: "बढ़िया विकल्प", suit_care: "खास ध्यान चाहीं", btn_choose: "ई फसल चुनीं", btn_compare: "फसल के मिलान करीं" },
+        mai: { tagline: "सही योजना, नीक खेती।", nav_home: "मुख्य पन्ना", nav_plan: "खेतीक योजना बनाउ", nav_my_plans: "हमर योजना", m_nav_home: "मुख्य", m_nav_plan: "योजना", m_nav_saved: "सहेजल योजना", choose_lang: "अपना भाषा चुनू", page_heading: "अहाँक खेत लेल उपयुक्त फसल।", page_subheading: "अहाँक बजट, पानि आ मौसमक अनुसार 3 नीक फसल।", btn_combo: "मिलल-जुलल खेतीक विकल्प देखू", suit_good: "नीक विकल्प", suit_care: "अधिक देखभाल चाही", btn_choose: "ई फसल चुनू", btn_compare: "फसलक तुलना करू" },
+        mag: { tagline: "सही योजना, बढ़िया खेती।", nav_home: "घर", nav_plan: "खेती के योजना बनावा", nav_my_plans: "हमर योजना", m_nav_home: "घर", m_nav_plan: "योजना", m_nav_saved: "राखल योजना", choose_lang: "अपन भाषा चुना", page_heading: "तोहर खेत ला सही फसल।", page_subheading: "तोहर बजट, पानी आ मौसम के हिसाब से 3 बढ़िया फसल।", btn_combo: "मिला के खेती के विकल्प देखा", suit_good: "बढ़िया विकल्प", suit_care: "बेसी ध्यान चाही", btn_choose: "ई फसल चुना", btn_compare: "फसल के तुलना करा" }
+      };
+
+      const toggleBtn = document.getElementById("lang-toggle-btn");
+      const langPanel = document.getElementById("lang-panel");
+      const currentLangLabel = document.getElementById("current-lang-label");
+      const langNames = { en: "English", hi: "हिन्दी", bho: "भोजपुरी", mai: "मैथिली", mag: "मगही" };
+
+      function applyLanguage(lang) {
+        const dict = TRANSLATIONS[lang] || TRANSLATIONS.en;
+        const crops = CROP_NAMES[lang] || CROP_NAMES.en;
+        currentLangLabel.textContent = langNames[lang] || "English";
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const key = el.getAttribute("data-i18n");
+          if (dict[key]) el.textContent = dict[key];
+        });
+        document.querySelectorAll("[data-crop]").forEach((el) => {
+          const key = el.getAttribute("data-crop");
+          if (crops[key]) el.textContent = crops[key];
+        });
+        try { localStorage.setItem("fasalbudget_lang", lang); } catch (e) {}
+      }
+
+      toggleBtn.addEventListener("click", () => {
+        const isHidden = langPanel.hasAttribute("hidden");
+        if (isHidden) { langPanel.removeAttribute("hidden"); toggleBtn.setAttribute("aria-expanded", "true"); }
+        else { langPanel.setAttribute("hidden", ""); toggleBtn.setAttribute("aria-expanded", "false"); }
+      });
+      document.querySelectorAll(".lang-option").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          applyLanguage(btn.getAttribute("data-lang"));
+          langPanel.setAttribute("hidden", "");
+          toggleBtn.setAttribute("aria-expanded", "false");
+        });
+      });
+      try {
+        const savedLang = localStorage.getItem("fasalbudget_lang");
+        if (savedLang && TRANSLATIONS[savedLang]) applyLanguage(savedLang);
+      } catch (e) {}
+    })();
+  </script>
+
+
+</body></html>
