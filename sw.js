@@ -1,4 +1,4 @@
-const CACHE_NAME = 'fasalbudget-offline-v2';
+const CACHE_NAME = 'fasalbudget-offline-v3';
 
 const APP_SHELL = [
   './',
@@ -37,8 +37,10 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  // Same-origin: network-first for HTML and /assets/ so deployments update immediately
+  // while falling back to cached assets when offline.
   if (url.origin === self.location.origin) {
-    if (url.pathname.includes('/assets/') || url.pathname.includes('/images/')) {
+    if (url.pathname.includes('/images/')) {
       event.respondWith(
         caches.match(req).then((cached) => {
           if (cached) return cached;
