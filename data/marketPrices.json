@@ -1,0 +1,243 @@
+{
+  "schemaVersion": "1.0.0",
+  "region": "Bihar, India",
+  "currency": "INR",
+  "priceUnit": "INR per quintal",
+  "isLiveMarketPrice": false,
+  "disclaimer": "Estimated selling prices are static illustrative reference assumptions and NOT live AGMARKNET/e-NAM mandi prices. Farmers can edit these assumptions later. Official MSP values apply only where declared by the Government of India and are kept separate from local selling prices.",
+  "units": {
+    "quintalToKg": 100,
+    "hectareToAcres": 2.471,
+    "areaUnit": "acre"
+  },
+  "prices": [
+    {
+      "cropId": "paddy",
+      "estimatedSellingPricePerQuintal": 2150,
+      "editable": true,
+      "unit": "INR per quintal",
+      "officialMsp": {
+        "applicable": true,
+        "amountPerQuintal": 2369,
+        "gradeAPerQuintal": 2389,
+        "marketingSeason": "KMS 2025-26"
+      },
+      "priceSource": {
+        "estimatedSellingPrice": "FasalBudget illustrative local mandi assumption (pending AGMARKNET Bihar verification)",
+        "officialMsp": "Press Information Bureau (PIB), CCEA approval May 2025 (https://pib.gov.in/)"
+      },
+      "lastVerifiedDate": "2025-05-28",
+      "dataReliabilityStatus": "mixed_verified_msp_illustrative_local_price",
+      "productionCostAssumptionsPerAcre": {
+        "editable": true,
+        "seed": 1500,
+        "fertiliser": 4500,
+        "labour": 9500,
+        "machinery": 4000,
+        "irrigation": 3500,
+        "transportation": 1200,
+        "other": 800,
+        "total": 25000
+      }
+    },
+    {
+      "cropId": "wheat",
+      "estimatedSellingPricePerQuintal": 2400,
+      "editable": true,
+      "unit": "INR per quintal",
+      "officialMsp": {
+        "applicable": true,
+        "amountPerQuintal": 2585,
+        "marketingSeason": "RMS 2026-27"
+      },
+      "priceSource": {
+        "estimatedSellingPrice": "FasalBudget illustrative local mandi assumption (pending AGMARKNET Bihar verification)",
+        "officialMsp": "Press Information Bureau (PIB), CCEA approval October 1, 2025 (https://pib.gov.in/)"
+      },
+      "lastVerifiedDate": "2025-10-01",
+      "dataReliabilityStatus": "mixed_verified_msp_illustrative_local_price",
+      "productionCostAssumptionsPerAcre": {
+        "editable": true,
+        "seed": 2200,
+        "fertiliser": 4200,
+        "labour": 5500,
+        "machinery": 4200,
+        "irrigation": 2800,
+        "transportation": 1100,
+        "other": 1000,
+        "total": 21000
+      }
+    },
+    {
+      "cropId": "maize",
+      "estimatedSellingPricePerQuintal": 2200,
+      "editable": true,
+      "unit": "INR per quintal",
+      "officialMsp": {
+        "applicable": true,
+        "amountPerQuintal": 2400,
+        "marketingSeason": "KMS 2025-26"
+      },
+      "priceSource": {
+        "estimatedSellingPrice": "FasalBudget illustrative local mandi assumption (pending AGMARKNET Bihar verification)",
+        "officialMsp": "Press Information Bureau (PIB), CCEA approval May 2025 (https://pib.gov.in/)"
+      },
+      "lastVerifiedDate": "2025-05-28",
+      "dataReliabilityStatus": "mixed_verified_msp_illustrative_local_price",
+      "productionCostAssumptionsPerAcre": {
+        "editable": true,
+        "seed": 2400,
+        "fertiliser": 4000,
+        "labour": 5200,
+        "machinery": 3200,
+        "irrigation": 2200,
+        "transportation": 1100,
+        "other": 900,
+        "total": 19000
+      }
+    },
+    {
+      "cropId": "mustard",
+      "estimatedSellingPricePerQuintal": 5600,
+      "editable": true,
+      "unit": "INR per quintal",
+      "officialMsp": {
+        "applicable": true,
+        "amountPerQuintal": 6200,
+        "variant": "Rapeseed & Mustard",
+        "marketingSeason": "RMS 2026-27"
+      },
+      "priceSource": {
+        "estimatedSellingPrice": "FasalBudget illustrative local mandi assumption (pending AGMARKNET Bihar verification)",
+        "officialMsp": "Press Information Bureau (PIB), CCEA approval October 1, 2025 (https://pib.gov.in/)"
+      },
+      "lastVerifiedDate": "2025-10-01",
+      "dataReliabilityStatus": "mixed_verified_msp_illustrative_local_price",
+      "productionCostAssumptionsPerAcre": {
+        "editable": true,
+        "seed": 800,
+        "fertiliser": 2800,
+        "labour": 4500,
+        "machinery": 3200,
+        "irrigation": 1500,
+        "transportation": 1200,
+        "other": 1000,
+        "total": 15000
+      }
+    },
+    {
+      "cropId": "lentils",
+      "estimatedSellingPricePerQuintal": 6200,
+      "editable": true,
+      "unit": "INR per quintal",
+      "officialMsp": {
+        "applicable": true,
+        "amountPerQuintal": 7000,
+        "variant": "Lentil (Masur)",
+        "marketingSeason": "RMS 2026-27"
+      },
+      "priceSource": {
+        "estimatedSellingPrice": "FasalBudget illustrative local mandi assumption (pending AGMARKNET Bihar verification)",
+        "officialMsp": "Press Information Bureau (PIB), CCEA approval October 1, 2025 (https://pib.gov.in/)"
+      },
+      "lastVerifiedDate": "2025-10-01",
+      "dataReliabilityStatus": "mixed_verified_msp_illustrative_local_price",
+      "productionCostAssumptionsPerAcre": {
+        "editable": true,
+        "seed": 1800,
+        "fertiliser": 1800,
+        "labour": 4000,
+        "machinery": 2200,
+        "irrigation": 800,
+        "transportation": 800,
+        "other": 600,
+        "total": 12000
+      }
+    },
+    {
+      "cropId": "chickpeas",
+      "estimatedSellingPricePerQuintal": 5400,
+      "editable": true,
+      "unit": "INR per quintal",
+      "officialMsp": {
+        "applicable": true,
+        "amountPerQuintal": 5875,
+        "variant": "Gram",
+        "marketingSeason": "RMS 2026-27"
+      },
+      "priceSource": {
+        "estimatedSellingPrice": "FasalBudget illustrative local mandi assumption (pending AGMARKNET Bihar verification)",
+        "officialMsp": "Press Information Bureau (PIB), CCEA approval October 1, 2025 (https://pib.gov.in/)"
+      },
+      "lastVerifiedDate": "2025-10-01",
+      "dataReliabilityStatus": "mixed_verified_msp_illustrative_local_price",
+      "productionCostAssumptionsPerAcre": {
+        "editable": true,
+        "seed": 2500,
+        "fertiliser": 2000,
+        "labour": 4200,
+        "machinery": 2400,
+        "irrigation": 1000,
+        "transportation": 900,
+        "other": 1000,
+        "total": 14000
+      }
+    },
+    {
+      "cropId": "potato",
+      "estimatedSellingPricePerQuintal": 1100,
+      "editable": true,
+      "unit": "INR per quintal",
+      "officialMsp": {
+        "applicable": false,
+        "amountPerQuintal": null,
+        "marketingSeason": null
+      },
+      "priceSource": {
+        "estimatedSellingPrice": "FasalBudget illustrative local mandi assumption (pending AGMARKNET Bihar verification)",
+        "officialMsp": "Not applicable — Central Government MSP is not declared for Potato"
+      },
+      "lastVerifiedDate": "2025-10-01",
+      "dataReliabilityStatus": "illustrative_local_price_no_msp",
+      "productionCostAssumptionsPerAcre": {
+        "editable": true,
+        "seed": 14000,
+        "fertiliser": 5500,
+        "labour": 7500,
+        "machinery": 3000,
+        "irrigation": 2500,
+        "transportation": 1500,
+        "other": 1000,
+        "total": 35000
+      }
+    },
+    {
+      "cropId": "moong",
+      "estimatedSellingPricePerQuintal": 7500,
+      "editable": true,
+      "unit": "INR per quintal",
+      "officialMsp": {
+        "applicable": true,
+        "amountPerQuintal": 8768,
+        "marketingSeason": "KMS 2025-26"
+      },
+      "priceSource": {
+        "estimatedSellingPrice": "FasalBudget illustrative local mandi assumption (pending AGMARKNET Bihar verification)",
+        "officialMsp": "Press Information Bureau (PIB), CCEA approval May 2025 (https://pib.gov.in/)"
+      },
+      "lastVerifiedDate": "2025-05-28",
+      "dataReliabilityStatus": "mixed_verified_msp_illustrative_local_price",
+      "productionCostAssumptionsPerAcre": {
+        "editable": true,
+        "seed": 1800,
+        "fertiliser": 1600,
+        "labour": 3800,
+        "machinery": 2000,
+        "irrigation": 1800,
+        "transportation": 800,
+        "other": 700,
+        "total": 12500
+      }
+    }
+  ]
+}

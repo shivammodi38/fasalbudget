@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Chickpeas crop illustration">
+  <rect width="640" height="360" fill="#F1F8E9"/>
+  <rect y="250" width="640" height="110" fill="#DCEDC8"/>
+  <path d="M0 270 Q160 245 320 265 T640 255 L640 360 L0 360 Z" fill="#C5E1A5"/>
+  <g stroke="#2E7D32" stroke-width="6" fill="none" stroke-linecap="round">
+    <path d="M180 285 Q185 210 210 140"/>
+    <path d="M320 290 Q320 205 320 120"/>
+    <path d="M460 285 Q455 210 430 140"/>
+  </g>
+  <g fill="#558B2F">
+    <ellipse cx="190" cy="195" rx="16" ry="9" transform="rotate(-25 190 195)"/>
+    <ellipse cx="220" cy="170" rx="15" ry="9" transform="rotate(20 220 170)"/>
+    <ellipse cx="300" cy="185" rx="16" ry="9" transform="rotate(-20 300 185)"/>
+    <ellipse cx="342" cy="160" rx="16" ry="9" transform="rotate(20 342 160)"/>
+    <ellipse cx="445" cy="195" rx="16" ry="9" transform="rotate(25 445 195)"/>
+    <ellipse cx="415" cy="170" rx="15" ry="9" transform="rotate(-20 415 170)"/>
+  </g>
+  <g fill="#F9A825" stroke="#8D6E63" stroke-width="2">
+    <circle cx="205" cy="150" r="14"/>
+    <circle cx="235" cy="195" r="13"/>
+    <circle cx="318" cy="135" r="15"/>
+    <circle cx="348" cy="195" r="14"/>
+    <circle cx="430" cy="150" r="14"/>
+    <circle cx="400" cy="195" r="13"/>
+  </g>
+</svg>

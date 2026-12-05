@@ -1,0 +1,325 @@
+{
+  "schemaVersion": "1.0.0",
+  "state": "Bihar",
+  "country": "India",
+  "totalDistricts": 38,
+  "notes": {
+    "coordinates": "Coordinates are intended as representative district headquarters locations, not exact farm locations. Values marked null require verified Census/LGDirectory lookup.",
+    "floodVulnerability": "Only districts explicitly confirmed in FMISC Phase I documentation retrieved in this session are marked 'high'; remaining districts are marked 'unknown' pending direct verification against the full FMISC/BSDMA 28-district flood-prone classification."
+  },
+  "sources": [
+    {
+      "sourceName": "Flood Management Information System Cell (FMISC), Water Resources Dept, Bihar",
+      "sourceUrl": "https://fmiscwrdbihar.gov.in/",
+      "region": "Bihar",
+      "seasonOrYear": "FMIS Phase I / State Classification (28 of 38 districts flood-prone)",
+      "reliabilityStatus": "verified_for_cited_phase1_districts"
+    }
+  ],
+  "districts": [
+    {
+      "id": "araria",
+      "nameEn": "Araria",
+      "nameHi": "अररिया",
+      "aliases": ["Araria"],
+      "coordinates": { "latitude": null, "longitude": null, "locationType": "representative_district_hq", "status": "unavailable" },
+      "floodVulnerability": { "level": "unknown", "status": "unavailable", "source": "FMISC full 28-district table verification pending" }
+    },
+    {
+      "id": "arwal",
+      "nameEn": "Arwal",
+      "nameHi": "अरवल",
+      "aliases": ["Arwal"],
+      "coordinates": { "latitude": null, "longitude": null, "locationType": "representative_district_hq", "status": "unavailable" },
+      "floodVulnerability": { "level": "unknown", "status": "unavailable", "source": "FMISC/BSDMA verification pending" }
+    },
+    {
+      "id": "aurangabad",
+      "nameEn": "Aurangabad",
+      "nameHi": "औरंगाबाद",
+      "aliases": ["Aurangabad"],
+      "coordinates": { "latitude": null, "longitude": null, "locationType": "representative_district_hq", "status": "unavailable" },
+      "floodVulnerability": { "level": "unknown", "status": "unavailable", "source": "FMISC/BSDMA verification pending" }
+    },
+    {
+      "id": "banka",
+      "nameEn": "Banka",
+      "nameHi": "बांका",
+      "aliases": ["Banka"],
+      "coordinates": { "latitude": null, "longitude": null, "locationType": "representative_district_hq", "status": "unavailable" },
+      "floodVulnerability": { "level": "unknown", "status": "unavailable", "source": "FMISC/BSDMA verification pending" }
+    },
+    {
+      "id": "begusarai",
+      "nameEn": "Begusarai",
+      "nameHi": "बेगूसराय",
+      "aliases": ["Begusarai"],
+      "coordinates": { "latitude": null, "longitude": null, "locationType": "representative_district_hq", "status": "unavailable" },
+      "floodVulnerability": { "level": "high", "status": "verified", "source": "FMISC Phase I North Bihar core flood-prone districts (fmiscwrdbihar.gov.in)" }
+    },
+    {
+      "id": "bhagalpur",
+      "nameEn": "Bhagalpur",
+      "nameHi": "भागलपुर",
+      "aliases": ["Bhagalpur"],
+      "coordinates": { "latitude": null, "longitude": null, "locationType": "representative_district_hq", "status": "unavailable" },
+      "floodVulnerability": { "level": "high", "status": "verified", "source": "FMISC Phase II riparian Ganga stem flood-prone districts (fmiscwrdbihar.gov.in)" }
+    },
+    {
+      "id": "bhojpur",
+      "nameEn": "Bhojpur",
+      "nameHi": "भोजपुर",
+      "aliases": ["Bhojpur", "Ara", "Arrah"],
+      "coordinates": { "latitude": null, "longitude": null, "locationType": "representative_district_hq", "status": "unavailable" },
+      "floodVulnerability": { "level": "unknown", "status": "unavailable", "source": "FMISC/BSDMA verification pending" }
+    },
+    {
+      "id": "buxar",
+      "nameEn": "Buxar",
+      "nameHi": "बक्सर",
+      "aliases": ["Buxar"],
+      "coordinates": { "latitude": null, "longitude": null, "locationType": "representative_district_hq", "status": "unavailable" },
+      "floodVulnerability": { "level": "unknown", "status": "unavailable", "source": "FMISC/BSDMA verification pending" }
+    },
+    {
+      "id": "darbhanga",
+      "nameEn": "Darbhanga",
+      "nameHi": "दरभंगा",
+      "aliases": ["Darbhanga"],
+      "coordinates": { "latitude": null, "longitude": null, "locationType": "representative_district_hq", "status": "unavailable" },
+      "floodVulnerability": { "level": "high", "status": "verified", "source": "FMISC Phase I North Bihar core flood-prone districts (fmiscwrdbihar.gov.in)" }
+    },
+    {
+      "id": "east-champaran",
+      "nameEn": "East Champaran",
+      "nameHi": "पूर्वी चंपारण",
+      "aliases": ["East Champaran", "Purba Champaran", "Purvi Champaran", "Motihari"],
+      "coordinates": { "latitude": null, "longitude": null, "locationType": "representative_district_hq", "status": "unavailable" },
+      "floodVulnerability": { "level": "high", "status": "verified", "source": "FMISC Phase I North Bihar core flood-prone districts (fmiscwrdbihar.gov.in)" }
+    },
+    {
+      "id": "gaya",
+      "nameEn": "Gaya",
+      "nameHi": "गया",
+      "aliases": ["Gaya"],
+      "coordinates": { "latitude": null, "longitude": null, "locationType": "representative_district_hq", "status": "unavailable" },
+      "floodVulnerability": { "level": "unknown", "status": "unavailable", "source": "FMISC/BSDMA verification pending" }
+    },
+    {
+      "id": "gopalganj",
+      "nameEn": "Gopalganj",
+      "nameHi": "गोपालगंज",
+      "aliases": ["Gopalganj"],
+      "coordinates": { "latitude": null, "longitude": null, "locationType": "representative_district_hq", "status": "unavailable" },
+      "floodVulnerability": { "level": "unknown", "status": "unavailable", "source": "FMISC/BSDMA verification pending" }
+    },
+    {
+      "id": "jamui",
+      "nameEn": "Jamui",
+      "nameHi": "जमुई",
+      "aliases": ["Jamui"],
+      "coordinates": { "latitude": null, "longitude": null, "locationType": "representative_district_hq", "status": "unavailable" },
+      "floodVulnerability": { "level": "unknown", "status": "unavailable", "source": "FMISC/BSDMA verification pending" }
+    },
+    {
+      "id": "jehanabad",
+      "nameEn": "Jehanabad",
+      "nameHi": "जहानाबाद",
+      "aliases": ["Jehanabad"],
+      "coordinates": { "latitude": null, "longitude": null, "locationType": "representative_district_hq", "status": "unavailable" },
+      "floodVulnerability": { "level": "unknown", "status": "unavailable", "source": "FMISC/BSDMA verification pending" }
+    },
+    {
+      "id": "kaimur",
+      "nameEn": "Kaimur",
+      "nameHi": "कैमूर",
+      "aliases": ["Kaimur", "Kaimur (Bhabua)", "Bhabua"],
+      "coordinates": { "latitude": null, "longitude": null, "locationType": "representative_district_hq", "status": "unavailable" },
+      "floodVulnerability": { "level": "unknown", "status": "unavailable", "source": "FMISC/BSDMA verification pending" }
+    },
+    {
+      "id": "katihar",
+      "nameEn": "Katihar",
+      "nameHi": "कटिहार",
+      "aliases": ["Katihar"],
+      "coordinates": { "latitude": null, "longitude": null, "locationType": "representative_district_hq", "status": "unavailable" },
+      "floodVulnerability": { "level": "unknown", "status": "unavailable", "source": "FMISC/BSDMA verification pending" }
+    },
+    {
+      "id": "khagaria",
+      "nameEn": "Khagaria",
+      "nameHi": "खगड़िया",
+      "aliases": ["Khagaria"],
+      "coordinates": { "latitude": null, "longitude": null, "locationType": "representative_district_hq", "status": "unavailable" },
+      "floodVulnerability": { "level": "high", "status": "verified", "source": "FMISC Phase I North Bihar core flood-prone districts (fmiscwrdbihar.gov.in)" }
+    },
+    {
+      "id": "kishanganj",
+      "nameEn": "Kishanganj",
+      "nameHi": "किशनगंज",
+      "aliases": ["Kishanganj"],
+      "coordinates": { "latitude": null, "longitude": null, "locationType": "representative_district_hq", "status": "unavailable" },
+      "floodVulnerability": { "level": "unknown", "status": "unavailable", "source": "FMISC/BSDMA verification pending" }
+    },
+    {
+      "id": "lakhisarai",
+      "nameEn": "Lakhisarai",
+      "nameHi": "लखीसराय",
+      "aliases": ["Lakhisarai"],
+      "coordinates": { "latitude": null, "longitude": null, "locationType": "representative_district_hq", "status": "unavailable" },
+      "floodVulnerability": { "level": "unknown", "status": "unavailable", "source": "FMISC/BSDMA verification pending" }
+    },
+    {
+      "id": "madhepura",
+      "nameEn": "Madhepura",
+      "nameHi": "मधेपुरा",
+      "aliases": ["Madhepura"],
+      "coordinates": { "latitude": null, "longitude": null, "locationType": "representative_district_hq", "status": "unavailable" },
+      "floodVulnerability": { "level": "unknown", "status": "unavailable", "source": "FMISC/BSDMA verification pending" }
+    },
+    {
+      "id": "madhubani",
+      "nameEn": "Madhubani",
+      "nameHi": "मधुबनी",
+      "aliases": ["Madhubani"],
+      "coordinates": { "latitude": null, "longitude": null, "locationType": "representative_district_hq", "status": "unavailable" },
+      "floodVulnerability": { "level": "high", "status": "verified", "source": "FMISC Phase I North Bihar core flood-prone districts (fmiscwrdbihar.gov.in)" }
+    },
+    {
+      "id": "munger",
+      "nameEn": "Munger",
+      "nameHi": "मुंगेर",
+      "aliases": ["Munger", "Monghyr"],
+      "coordinates": { "latitude": null, "longitude": null, "locationType": "representative_district_hq", "status": "unavailable" },
+      "floodVulnerability": { "level": "high", "status": "verified", "source": "FMISC Phase II riparian Ganga stem flood-prone districts (fmiscwrdbihar.gov.in)" }
+    },
+    {
+      "id": "muzaffarpur",
+      "nameEn": "Muzaffarpur",
+      "nameHi": "मुजफ्फरपुर",
+      "aliases": ["Muzaffarpur"],
+      "coordinates": { "latitude": null, "longitude": null, "locationType": "representative_district_hq", "status": "unavailable" },
+      "floodVulnerability": { "level": "high", "status": "verified", "source": "FMISC Phase I North Bihar core flood-prone districts (fmiscwrdbihar.gov.in)" }
+    },
+    {
+      "id": "nalanda",
+      "nameEn": "Nalanda",
+      "nameHi": "नालंदा",
+      "aliases": ["Nalanda", "Bihar Sharif"],
+      "coordinates": { "latitude": null, "longitude": null, "locationType": "representative_district_hq", "status": "unavailable" },
+      "floodVulnerability": { "level": "unknown", "status": "unavailable", "source": "FMISC/BSDMA verification pending" }
+    },
+    {
+      "id": "nawada",
+      "nameEn": "Nawada",
+      "nameHi": "नवादा",
+      "aliases": ["Nawada"],
+      "coordinates": { "latitude": null, "longitude": null, "locationType": "representative_district_hq", "status": "unavailable" },
+      "floodVulnerability": { "level": "unknown", "status": "unavailable", "source": "FMISC/BSDMA verification pending" }
+    },
+    {
+      "id": "patna",
+      "nameEn": "Patna",
+      "nameHi": "पटना",
+      "aliases": ["Patna"],
+      "coordinates": { "latitude": null, "longitude": null, "locationType": "representative_district_hq", "status": "unavailable" },
+      "floodVulnerability": { "level": "high", "status": "verified", "source": "FMISC Phase II riparian Ganga stem flood-prone districts (fmiscwrdbihar.gov.in)" }
+    },
+    {
+      "id": "purnia",
+      "nameEn": "Purnia",
+      "nameHi": "पूर्णिया",
+      "aliases": ["Purnia", "Purnea"],
+      "coordinates": { "latitude": null, "longitude": null, "locationType": "representative_district_hq", "status": "unavailable" },
+      "floodVulnerability": { "level": "unknown", "status": "unavailable", "source": "FMISC/BSDMA verification pending" }
+    },
+    {
+      "id": "rohtas",
+      "nameEn": "Rohtas",
+      "nameHi": "रोहतास",
+      "aliases": ["Rohtas", "Sasaram"],
+      "coordinates": { "latitude": null, "longitude": null, "locationType": "representative_district_hq", "status": "unavailable" },
+      "floodVulnerability": { "level": "unknown", "status": "unavailable", "source": "FMISC/BSDMA verification pending" }
+    },
+    {
+      "id": "saharsa",
+      "nameEn": "Saharsa",
+      "nameHi": "सहरसा",
+      "aliases": ["Saharsa"],
+      "coordinates": { "latitude": null, "longitude": null, "locationType": "representative_district_hq", "status": "unavailable" },
+      "floodVulnerability": { "level": "high", "status": "verified", "source": "FMISC Phase I North Bihar core flood-prone districts (fmiscwrdbihar.gov.in)" }
+    },
+    {
+      "id": "samastipur",
+      "nameEn": "Samastipur",
+      "nameHi": "समस्तीपुर",
+      "aliases": ["Samastipur"],
+      "coordinates": { "latitude": null, "longitude": null, "locationType": "representative_district_hq", "status": "unavailable" },
+      "floodVulnerability": { "level": "high", "status": "verified", "source": "FMISC Phase I North Bihar core flood-prone districts (fmiscwrdbihar.gov.in)" }
+    },
+    {
+      "id": "saran",
+      "nameEn": "Saran",
+      "nameHi": "सारण",
+      "aliases": ["Saran", "Chhapra", "Chapra"],
+      "coordinates": { "latitude": null, "longitude": null, "locationType": "representative_district_hq", "status": "unavailable" },
+      "floodVulnerability": { "level": "unknown", "status": "unavailable", "source": "FMISC/BSDMA verification pending" }
+    },
+    {
+      "id": "sheikhpura",
+      "nameEn": "Sheikhpura",
+      "nameHi": "शेखपुरा",
+      "aliases": ["Sheikhpura"],
+      "coordinates": { "latitude": null, "longitude": null, "locationType": "representative_district_hq", "status": "unavailable" },
+      "floodVulnerability": { "level": "unknown", "status": "unavailable", "source": "FMISC/BSDMA verification pending" }
+    },
+    {
+      "id": "sheohar",
+      "nameEn": "Sheohar",
+      "nameHi": "शिवहर",
+      "aliases": ["Sheohar"],
+      "coordinates": { "latitude": null, "longitude": null, "locationType": "representative_district_hq", "status": "unavailable" },
+      "floodVulnerability": { "level": "high", "status": "verified", "source": "FMISC Phase I North Bihar core flood-prone districts (fmiscwrdbihar.gov.in)" }
+    },
+    {
+      "id": "sitamarhi",
+      "nameEn": "Sitamarhi",
+      "nameHi": "सीतामढ़ी",
+      "aliases": ["Sitamarhi"],
+      "coordinates": { "latitude": null, "longitude": null, "locationType": "representative_district_hq", "status": "unavailable" },
+      "floodVulnerability": { "level": "high", "status": "verified", "source": "FMISC Phase I North Bihar core flood-prone districts (fmiscwrdbihar.gov.in)" }
+    },
+    {
+      "id": "siwan",
+      "nameEn": "Siwan",
+      "nameHi": "सीवान",
+      "aliases": ["Siwan"],
+      "coordinates": { "latitude": null, "longitude": null, "locationType": "representative_district_hq", "status": "unavailable" },
+      "floodVulnerability": { "level": "unknown", "status": "unavailable", "source": "FMISC/BSDMA verification pending" }
+    },
+    {
+      "id": "supaul",
+      "nameEn": "Supaul",
+      "nameHi": "सुपौल",
+      "aliases": ["Supaul"],
+      "coordinates": { "latitude": null, "longitude": null, "locationType": "representative_district_hq", "status": "unavailable" },
+      "floodVulnerability": { "level": "high", "status": "verified", "source": "FMISC Phase I North Bihar core flood-prone districts (fmiscwrdbihar.gov.in)" }
+    },
+    {
+      "id": "vaishali",
+      "nameEn": "Vaishali",
+      "nameHi": "वैशाली",
+      "aliases": ["Vaishali", "Hajipur"],
+      "coordinates": { "latitude": null, "longitude": null, "locationType": "representative_district_hq", "status": "unavailable" },
+      "floodVulnerability": { "level": "unknown", "status": "unavailable", "source": "FMISC/BSDMA verification pending" }
+    },
+    {
+      "id": "west-champaran",
+      "nameEn": "West Champaran",
+      "nameHi": "पश्चिमी चंपारण",
+      "aliases": ["West Champaran", "Pashchim Champaran", "Paschim Champaran", "Bettiah"],
+      "coordinates": { "latitude": null, "longitude": null, "locationType": "representative_district_hq", "status": "unavailable" },
+      "floodVulnerability": { "level": "high", "status": "verified", "source": "FMISC Phase I North Bihar core flood-prone districts (fmiscwrdbihar.gov.in)" }
+    }
+  ]
+}

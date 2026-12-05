@@ -1,0 +1,175 @@
+{
+  "schemaVersion": "1.0.0",
+  "region": "Bihar, India",
+  "limitations": [
+    "Calendar windows are general regional references for Bihar and vary by variety duration, agro-climatic zone (North-West, North-East, South Bihar), monsoon onset, and flood recession.",
+    "Exact farm-level sowing dates should be confirmed with local KVK / Bihar Department of Agriculture advisories.",
+    "Specific fertiliser quantities are intentionally omitted because nutrient application must follow Soil Health Card or local KVK soil-test recommendations."
+  ],
+  "sources": [
+    {
+      "sourceName": "General ICAR / Bihar Krishi Vigyan Kendra (KVK) seasonal crop calendar reference",
+      "sourceUrl": null,
+      "region": "Bihar",
+      "seasonOrYear": "General reference (pending variety-specific BAU/RPCAU verification)",
+      "reliabilityStatus": "estimated"
+    }
+  ],
+  "calendars": [
+    {
+      "cropId": "paddy",
+      "season": "kharif",
+      "landPreparation": { "relativeDays": "-21 to -1", "guidance": "Summer ploughing, bund repair, and puddling before transplanting." },
+      "seedPurchasing": { "relativeDays": "-30 to -20", "guidance": "Procure certified seed suited to local upland/medium/lowland condition; prepare nursery ~21-25 days before transplanting." },
+      "sowingWindow": { "windowLabel": "June to July (nursery/transplanting)", "relativeDays": "Day 0 (transplanting)" },
+      "irrigationMilestones": [
+        { "stage": "Establishment & Active Tillering", "relativeDays": "15-35 DAT" },
+        { "stage": "Panicle Initiation & Flowering", "relativeDays": "55-80 DAT" }
+      ],
+      "cropMaintenance": { "relativeDays": "20-60 DAT", "guidance": "Weed management at 20-25 DAT and regular monitoring for pests/stem borer; apply nutrients only as per soil test." },
+      "harvestPreparation": { "relativeDays": "105-115 DAT", "guidance": "Drain standing water 10-15 days before harvest for uniform grain maturity." },
+      "estimatedHarvestingWindow": { "windowLabel": "October to November", "relativeDays": "120-150 days total duration" }
+    },
+    {
+      "cropId": "wheat",
+      "season": "rabi",
+      "landPreparation": { "relativeDays": "-14 to -1", "guidance": "Fine tilth preparation after Kharif harvest or zero-tillage sowing in residual moisture." },
+      "seedPurchasing": { "relativeDays": "-20 to -7", "guidance": "Procure certified timely-sown or late-sown variety seed suited to Bihar." },
+      "sowingWindow": { "windowLabel": "November to mid-December", "relativeDays": "Day 0" },
+      "irrigationMilestones": [
+        { "stage": "Crown Root Initiation (CRI)", "relativeDays": "21-25 DAS" },
+        { "stage": "Tillering / Jointing", "relativeDays": "45-65 DAS" },
+        { "stage": "Flowering / Milking", "relativeDays": "80-100 DAS" }
+      ],
+      "cropMaintenance": { "relativeDays": "25-60 DAS", "guidance": "Broadleaf/grassy weed control around 30-35 DAS; follow soil-test guidance for top-dressing." },
+      "harvestPreparation": { "relativeDays": "110-120 DAS", "guidance": "Stop irrigation ~15 days before harvest when grains turn hard." },
+      "estimatedHarvestingWindow": { "windowLabel": "March to April", "relativeDays": "120-140 DAS" }
+    },
+    {
+      "cropId": "maize",
+      "season": "kharif",
+      "landPreparation": { "relativeDays": "-14 to -1", "guidance": "Ploughing and ridge/furrow preparation to ensure rapid monsoon drainage." },
+      "seedPurchasing": { "relativeDays": "-20 to -5", "guidance": "Procure certified hybrid/composite maize seed." },
+      "sowingWindow": { "windowLabel": "June to July", "relativeDays": "Day 0" },
+      "irrigationMilestones": [
+        { "stage": "Knee-high & Tasseling (if dry spell)", "relativeDays": "30-60 DAS" }
+      ],
+      "cropMaintenance": { "relativeDays": "15-45 DAS", "guidance": "Interculture weeding at 20-25 DAS and earthing-up to prevent lodging; monitor for Fall Armyworm." },
+      "harvestPreparation": { "relativeDays": "85-95 DAS", "guidance": "Check husk drying and black layer formation on kernels." },
+      "estimatedHarvestingWindow": { "windowLabel": "September to October", "relativeDays": "95-110 DAS" }
+    },
+    {
+      "cropId": "maize",
+      "season": "rabi",
+      "landPreparation": { "relativeDays": "-14 to -1", "guidance": "Prepare well-drained beds/ridges after Kharif harvest." },
+      "seedPurchasing": { "relativeDays": "-20 to -5", "guidance": "Procure cold-tolerant Rabi hybrid maize seed." },
+      "sowingWindow": { "windowLabel": "October to November", "relativeDays": "Day 0" },
+      "irrigationMilestones": [
+        { "stage": "4-6 Leaf Stage", "relativeDays": "25-30 DAS" },
+        { "stage": "Knee-high Stage", "relativeDays": "50-55 DAS" },
+        { "stage": "Tasseling & Silking", "relativeDays": "75-90 DAS" },
+        { "stage": "Grain Filling", "relativeDays": "100-110 DAS" }
+      ],
+      "cropMaintenance": { "relativeDays": "25-70 DAS", "guidance": "Weed management and earthing-up; monitor for Fall Armyworm and aphids." },
+      "harvestPreparation": { "relativeDays": "115-125 DAS", "guidance": "Allow cob moisture to drop before shelling." },
+      "estimatedHarvestingWindow": { "windowLabel": "March to April", "relativeDays": "120-135 DAS" }
+    },
+    {
+      "cropId": "maize",
+      "season": "zaid",
+      "landPreparation": { "relativeDays": "-10 to -1", "guidance": "Prepare field with pre-sowing irrigation if soil is dry." },
+      "seedPurchasing": { "relativeDays": "-15 to -5", "guidance": "Procure short-duration summer maize hybrid." },
+      "sowingWindow": { "windowLabel": "February to March", "relativeDays": "Day 0" },
+      "irrigationMilestones": [
+        { "stage": "Early Vegetative", "relativeDays": "15-20 DAS" },
+        { "stage": "Knee-high & Pre-tasseling", "relativeDays": "35-50 DAS" },
+        { "stage": "Silking & Grain Filling", "relativeDays": "60-80 DAS" }
+      ],
+      "cropMaintenance": { "relativeDays": "20-50 DAS", "guidance": "Frequent moisture checks during summer heat." },
+      "harvestPreparation": { "relativeDays": "85-95 DAS", "guidance": "Harvest when husks turn dry and grains harden." },
+      "estimatedHarvestingWindow": { "windowLabel": "May to June", "relativeDays": "90-105 DAS" }
+    },
+    {
+      "cropId": "mustard",
+      "season": "rabi",
+      "landPreparation": { "relativeDays": "-14 to -1", "guidance": "Fine, firm seedbed with good surface drainage." },
+      "seedPurchasing": { "relativeDays": "-20 to -5", "guidance": "Procure certified Indian mustard (Rai) or Toria seed." },
+      "sowingWindow": { "windowLabel": "October to mid-November", "relativeDays": "Day 0" },
+      "irrigationMilestones": [
+        { "stage": "Pre-flowering / Branching", "relativeDays": "30-35 DAS" },
+        { "stage": "Siliqua (Pod) Development", "relativeDays": "60-70 DAS" }
+      ],
+      "cropMaintenance": { "relativeDays": "15-65 DAS", "guidance": "Thinning at 15-20 DAS to maintain spacing; monitor for painted bug and mustard aphids." },
+      "harvestPreparation": { "relativeDays": "95-105 DAS", "guidance": "Harvest when 75-80% pods turn yellowish to avoid shattering loss." },
+      "estimatedHarvestingWindow": { "windowLabel": "February to March", "relativeDays": "105-125 DAS" }
+    },
+    {
+      "cropId": "lentils",
+      "season": "rabi",
+      "landPreparation": { "relativeDays": "-10 to -1", "guidance": "Minimal tillage to conserve residual moisture (or paira/utera sowing in standing paddy)." },
+      "seedPurchasing": { "relativeDays": "-15 to -5", "guidance": "Procure wilt-tolerant lentil seed." },
+      "sowingWindow": { "windowLabel": "Mid-October to November", "relativeDays": "Day 0" },
+      "irrigationMilestones": [
+        { "stage": "Pod Initiation (only if soil is dry)", "relativeDays": "45-55 DAS" }
+      ],
+      "cropMaintenance": { "relativeDays": "25-50 DAS", "guidance": "One hand weeding at 25-30 DAS; avoid over-irrigation which causes wilt." },
+      "harvestPreparation": { "relativeDays": "95-105 DAS", "guidance": "Harvest when lower pods turn brown and dry." },
+      "estimatedHarvestingWindow": { "windowLabel": "February to March", "relativeDays": "105-120 DAS" }
+    },
+    {
+      "cropId": "chickpeas",
+      "season": "rabi",
+      "landPreparation": { "relativeDays": "-12 to -1", "guidance": "Cloddy-to-medium tilth with good drainage; avoid water stagnation." },
+      "seedPurchasing": { "relativeDays": "-20 to -5", "guidance": "Procure wilt-resistant Desi/Kabuli chickpea seed." },
+      "sowingWindow": { "windowLabel": "Mid-October to November", "relativeDays": "Day 0" },
+      "irrigationMilestones": [
+        { "stage": "Pre-flowering", "relativeDays": "40-45 DAS" },
+        { "stage": "Pod Development (if dry)", "relativeDays": "70-75 DAS" }
+      ],
+      "cropMaintenance": { "relativeDays": "25-75 DAS", "guidance": "Weeding at 25-30 DAS; monitor for pod borer (Helicoverpa) at flowering/pod stage." },
+      "harvestPreparation": { "relativeDays": "105-115 DAS", "guidance": "Harvest when leaves drop and pods turn straw-colored." },
+      "estimatedHarvestingWindow": { "windowLabel": "February to March", "relativeDays": "115-135 DAS" }
+    },
+    {
+      "cropId": "potato",
+      "season": "rabi",
+      "landPreparation": { "relativeDays": "-15 to -1", "guidance": "Deep ploughing, pulverisation, and ridge-and-furrow formation." },
+      "seedPurchasing": { "relativeDays": "-20 to -7", "guidance": "Procure disease-free certified seed tubers (25-40 g size)." },
+      "sowingWindow": { "windowLabel": "Mid-October to November", "relativeDays": "Day 0" },
+      "irrigationMilestones": [
+        { "stage": "Emergence & Stolon Formation", "relativeDays": "10-25 DAS" },
+        { "stage": "Tuber Initiation & Bulking", "relativeDays": "30-70 DAS (every 10-12 days light)" }
+      ],
+      "cropMaintenance": { "relativeDays": "25-65 DAS", "guidance": "Earthing-up at 25-30 DAS to cover developing tubers; monitor for late blight during cool humid weather." },
+      "harvestPreparation": { "relativeDays": "75-95 DAS", "guidance": "Cut haulms (dehaulming) 10-12 days before digging to harden tuber skin." },
+      "estimatedHarvestingWindow": { "windowLabel": "January to March", "relativeDays": "80-110 DAS" }
+    },
+    {
+      "cropId": "moong",
+      "season": "zaid",
+      "landPreparation": { "relativeDays": "-10 to -1", "guidance": "Pre-sowing irrigation after wheat harvest followed by light ploughing." },
+      "seedPurchasing": { "relativeDays": "-15 to -5", "guidance": "Procure YMV-tolerant short-duration summer moong seed." },
+      "sowingWindow": { "windowLabel": "March to mid-April", "relativeDays": "Day 0" },
+      "irrigationMilestones": [
+        { "stage": "Branching", "relativeDays": "20-25 DAS" },
+        { "stage": "Flowering & Pod Filling", "relativeDays": "35-50 DAS" }
+      ],
+      "cropMaintenance": { "relativeDays": "15-40 DAS", "guidance": "One weeding around 20 DAS; monitor for whitefly/yellow mosaic virus." },
+      "harvestPreparation": { "relativeDays": "55-65 DAS", "guidance": "Pick mature black/brown pods in 1-2 pickings before monsoon." },
+      "estimatedHarvestingWindow": { "windowLabel": "May to June", "relativeDays": "60-70 DAS" }
+    },
+    {
+      "cropId": "moong",
+      "season": "kharif",
+      "landPreparation": { "relativeDays": "-10 to -1", "guidance": "Prepare well-drained upland field with drainage channels." },
+      "seedPurchasing": { "relativeDays": "-15 to -5", "guidance": "Procure YMV-tolerant Kharif moong seed." },
+      "sowingWindow": { "windowLabel": "June to July", "relativeDays": "Day 0" },
+      "irrigationMilestones": [
+        { "stage": "Flowering (only if prolonged monsoon dry spell)", "relativeDays": "30-40 DAS" }
+      ],
+      "cropMaintenance": { "relativeDays": "20-45 DAS", "guidance": "Ensure no water stagnation during heavy rains; weed at 20-25 DAS." },
+      "harvestPreparation": { "relativeDays": "60-70 DAS", "guidance": "Pick mature pods promptly to avoid pre-harvest sprouting." },
+      "estimatedHarvestingWindow": { "windowLabel": "August to September", "relativeDays": "65-75 DAS" }
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+export const FARM_STORAGE_KEY = 'fasalbudget_farm';
+export const LANG_STORAGE_KEY = 'fasalbudget_lang';
+export const PLANS_STORAGE_KEY = 'fasalbudget_plans';
+
+const VALID_SEASONS = new Set(['kharif', 'rabi', 'zaid']);
+const VALID_SOILS = new Set(['sandy', 'clay', 'loamy', 'unknown']);
+const VALID_WATER = new Set(['less', 'enough', 'plenty', 'unknown']);
+const VALID_FLOOD = new Set(['yes', 'no', 'sometimes', 'unknown']);
+const VALID_DRAINAGE = new Set(['quick', 'moderate', 'slow', 'unknown']);
+const VALID_GOALS = new Set(['less-risk', 'balanced', 'profit', 'unknown']);
+
+/**
+ * Normalizes raw farmer questionnaire input without inventing missing
+ * agricultural conditions. Missing/unrecognized conditions map to 'unknown'
+ * (or null for numeric/district fields).
+ *
+ * @param {Record<string, unknown> | null | undefined} raw
+ * @returns {{
+ *   district: string | null,
+ *   landArea: number | null,
+ *   budget: number | null,
+ *   season: 'kharif' | 'rabi' | 'zaid' | 'unknown',
+ *   soil: 'sandy' | 'clay' | 'loamy' | 'unknown',
+ *   water: 'less' | 'enough' | 'plenty' | 'unknown',
+ *   flood: 'yes' | 'no' | 'sometimes' | 'unknown',
+ *   drainage: 'quick' | 'moderate' | 'slow' | 'unknown',
+ *   goal: 'less-risk' | 'balanced' | 'profit' | 'unknown',
+ *   updatedAt: string | null
+ * }}
+ */
+export function normalizeFarmData(raw) {
+  const input = raw && typeof raw === 'object' ? raw : {};
+
+  const districtRaw = typeof input.district === 'string' ? input.district.trim() : '';
+  const district = districtRaw.length > 0 ? districtRaw : null;
+
+  const landRaw = input.landArea ?? input.land ?? input.areaAcres;
+  const landNum = Number(landRaw);
+  const landArea = Number.isFinite(landNum) && landNum > 0 ? landNum : null;
+
+  const budgetRaw = input.budget ?? input.availableBudget;
+  const budgetNum = Number(budgetRaw);
+  const budget = Number.isFinite(budgetNum) && budgetNum >= 0 && budgetRaw !== '' && budgetRaw !== null && budgetRaw !== undefined
+    ? budgetNum
+    : null;
+
+  const normEnum = (val, allowed, fallback = 'unknown') => {
+    if (typeof val !== 'string') return fallback;
+    const cleaned = val.trim().toLowerCase();
+    return allowed.has(cleaned) ? cleaned : fallback;
+  };
+
+  return {
+    district,
+    landArea,
+    budget,
+    season: normEnum(input.season, VALID_SEASONS, 'unknown'),
+    soil: normEnum(input.soil, VALID_SOILS, 'unknown'),
+    water: normEnum(input.water, VALID_WATER, 'unknown'),
+    flood: normEnum(input.flood, VALID_FLOOD, 'unknown'),
+    drainage: normEnum(input.drainage, VALID_DRAINAGE, 'unknown'),
+    goal: normEnum(input.goal, VALID_GOALS, 'unknown'),
+    updatedAt: typeof input.updatedAt === 'string' ? input.updatedAt : null
+  };
+}
+
+/**
+ * Reads and normalizes the farmer questionnaire state from localStorage.
+ * Returns null if no saved farm data exists yet.
+ */
+export function getFarmData() {
+  try {
+    const raw = localStorage.getItem(FARM_STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    return normalizeFarmData(parsed);
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Saves normalized farmer questionnaire data to localStorage.
+ */
+export function saveFarmData(data) {
+  const normalized = normalizeFarmData({
+    ...data,
+    updatedAt: new Date().toISOString()
+  });
+  try {
+    localStorage.setItem(FARM_STORAGE_KEY, JSON.stringify(normalized));
+  } catch {
+    // Ignore storage quota / private mode errors gracefully
+  }
+  return normalized;
+}
+
+export function getSavedLanguage() {
+  try {
+    return localStorage.getItem(LANG_STORAGE_KEY) || 'en';
+  } catch {
+    return 'en';
+  }
+}
+
+export function saveLanguage(lang) {
+  try {
+    localStorage.setItem(LANG_STORAGE_KEY, lang);
+  } catch {
+    // Ignore storage errors
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "schemaVersion": "1.0.0",
+  "phase": "Phase 2 - Schema and Metadata Preparation (No model trained)",
+  "datasetStatus": "suitable_local_training_dataset_unavailable",
+  "datasetName": "FasalBudget Bihar Crop Suitability Feature Schema (Pending Verified Training Data)",
+  "originalSource": "None available locally in workspace; public NPK-based datasets (e.g., Kaggle Crop Recommendation Dataset) were evaluated and found incompatible with the farmer questionnaire.",
+  "licence": "N/A (schema only; no external training dataset bundled)",
+  "availableInputFeatures": {
+    "collectedFromFarmerQuestionnaire": [
+      {
+        "field": "season",
+        "type": "categorical",
+        "allowedValues": ["kharif", "rabi", "zaid"]
+      },
+      {
+        "field": "soil",
+        "type": "categorical",
+        "allowedValues": ["sandy", "clay", "loamy", "unknown"]
+      },
+      {
+        "field": "water",
+        "type": "categorical",
+        "allowedValues": ["less", "enough", "plenty", "unknown"]
+      },
+      {
+        "field": "flood",
+        "type": "categorical",
+        "allowedValues": ["yes", "no", "sometimes", "unknown"]
+      },
+      {
+        "field": "drainage",
+        "type": "categorical",
+        "allowedValues": ["quick", "moderate", "slow", "unknown"]
+      },
+      {
+        "field": "district",
+        "type": "categorical",
+        "allowedValues": "38 Bihar district IDs/names"
+      }
+    ],
+    "optionalEnvironmentalFeatures": [
+      {
+        "field": "temperatureC",
+        "type": "numeric",
+        "availability": "not_collected_in_phase2_questionnaire"
+      },
+      {
+        "field": "rainfallMm",
+        "type": "numeric",
+        "availability": "not_collected_in_phase2_questionnaire"
+      },
+      {
+        "field": "irrigationAvailability",
+        "type": "categorical",
+        "availability": "partially_represented_via_water_availability"
+      }
+    ]
+  },
+  "targetVariable": {
+    "name": "crop_suitability",
+    "type": "multiclass_or_ranked_suitability",
+    "candidateClasses": ["paddy", "wheat", "maize", "mustard", "lentils", "chickpeas", "potato", "moong"]
+  },
+  "geographicalRelevance": "Bihar, India (38 districts; Kharif, Rabi, and Zaid agro-climatic conditions).",
+  "limitations": [
+    "No verified Bihar field-level labelled crop suitability dataset is currently available in the workspace.",
+    "Standard public crop recommendation datasets require Nitrogen (N), Phosphorus (P), Potassium (K), and soil pH, which are NOT collected in FasalBudget's farmer questionnaire and must NOT be invented.",
+    "The reference agricultural table in data/crops.json is domain reference data, NOT a trained machine learning model.",
+    "Any future model trained on synthetic or rule-derived examples must be explicitly labelled as a prototype until validated against real Bihar KVK / ICAR / Department of Agriculture field outcomes."
+  ],
+  "missingInformation": [
+    "Historical Bihar block/district-level crop performance paired with soil texture, water access, flood incidence, and drainage.",
+    "Verified seasonal temperature and rainfall normals per district.",
+    "Explicit irrigation source/reliability indicator (canal, tubewell, rainfed) if separated from water availability."
+  ]
+}
