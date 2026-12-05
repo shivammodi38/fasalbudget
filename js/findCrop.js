@@ -1,5 +1,6 @@
-import { getFarmData, getSavedLanguage, saveLanguage } from './storage.js';
+import { getFarmData, getSavedLanguage, saveLanguage, saveSelectedCrop } from './storage.js';
 import { loadAllCrops, getAllMarketPrices, getDistrictByNameOrId, formatValueOrUnavailable } from './dataService.js';
+import { recommendCrops } from './recommendationEngine.js';
 
 const TRANSLATIONS = {
   en: {
@@ -11,10 +12,10 @@ const TRANSLATIONS = {
     m_nav_plan: 'Plan',
     m_nav_saved: 'Saved Plans',
     choose_lang: 'Choose your language',
-    page_heading: 'Bihar Crop Reference Profiles',
-    page_subheading: 'Reference agricultural and financial data for all 8 supported crops. Personalised suitability scoring is not enabled yet.',
+    page_heading: 'Crops recommended for your farm.',
+    page_subheading: 'Filtered by your season, soil, water, flood/drainage conditions, and 15% emergency budget reserve.',
     btn_combo: 'Show Me a Combination of Crops',
-    btn_choose: 'View Reference Plan',
+    btn_choose: 'Choose This Crop',
     btn_compare: 'Compare Crops'
   },
   hi: {
@@ -26,10 +27,10 @@ const TRANSLATIONS = {
     m_nav_plan: 'योजना',
     m_nav_saved: 'सहेजी योजनाएं',
     choose_lang: 'अपनी भाषा चुनें',
-    page_heading: 'बिहार फसल संदर्भ जानकारी',
-    page_subheading: 'सभी 8 फसलों के लिए संदर्भ कृषि और वित्तीय डेटा। व्यक्तिगत अनुशंसा इंजन अभी सक्रिय नहीं है।',
+    page_heading: 'आपके खेत के लिए उपयुक्त फसलें।',
+    page_subheading: 'आपके मौसम, मिट्टी, पानी, बाढ़/निकासी और 15% आपातकालीन बचत को ध्यान में रखकर चुनी गई।',
     btn_combo: 'फसलों का मिला-जुला विकल्प दिखाएं',
-    btn_choose: 'संदर्भ योजना देखें',
+    btn_choose: 'यह फसल चुनें',
     btn_compare: 'फसलों की तुलना करें'
   },
   bho: {
@@ -41,10 +42,10 @@ const TRANSLATIONS = {
     m_nav_plan: 'योजना',
     m_nav_saved: 'बचावल योजना',
     choose_lang: 'आपन भाषा चुनीं',
-    page_heading: 'बिहार फसल संदर्भ जानकारी',
-    page_subheading: 'सब 8 गो फसल खातिर कृषि आ लागत के संदर्भ जानकारी। अभी ई व्यक्तिगत AI सिफारिश ना ह।',
+    page_heading: 'रउआ खेत खातिर सही फसल।',
+    page_subheading: 'मौसम, माटी, पानी आ 15% आपातकालीन बचत के हिसाब से चुनल गइल।',
     btn_combo: 'मिला के खेती के उपाय देखीं',
-    btn_choose: 'संदर्भ योजना देखीं',
+    btn_choose: 'ई फसल चुनीं',
     btn_compare: 'फसल के मिलान करीं'
   },
   mai: {
@@ -56,10 +57,10 @@ const TRANSLATIONS = {
     m_nav_plan: 'योजना',
     m_nav_saved: 'सहेजल योजना',
     choose_lang: 'अपना भाषा चुनू',
-    page_heading: 'बिहार फसल संदर्भ विवरण',
-    page_subheading: 'सभ 8 फसलक लेल कृषि आ खर्चक संदर्भ डेटा। व्यक्तिगत AI अनुशंसा एखन लागू नहि अछि।',
+    page_heading: 'अहाँक खेत लेल उपयुक्त फसल।',
+    page_subheading: 'अहाँक मौसम, माटि, पानि आ 15% आपातकालीन बचतक अनुसार चुनल गेल।',
     btn_combo: 'मिलल-जुलल खेतीक विकल्प देखू',
-    btn_choose: 'संदर्भ योजना देखू',
+    btn_choose: 'ई फसल चुनू',
     btn_compare: 'फसलक तुलना करू'
   },
   mag: {
@@ -71,10 +72,10 @@ const TRANSLATIONS = {
     m_nav_plan: 'योजना',
     m_nav_saved: 'राखल योजना',
     choose_lang: 'अपन भाषा चुना',
-    page_heading: 'बिहार फसल संदर्भ जानकारी',
-    page_subheading: 'सब 8 फसल ला कृषि आ खर्चा के संदर्भ जानकारी। अभी ई व्यक्तिगत AI सिफारिश न हई।',
+    page_heading: 'तोहर खेत ला सही फसल।',
+    page_subheading: 'तोहर मौसम, माटी, पानी आ 15% आपातकालीन बचत के हिसाब से चुनल हई।',
     btn_combo: 'मिला के खेती के विकल्प देखा',
-    btn_choose: 'संदर्भ योजना देखा',
+    btn_choose: 'ई फसल चुना',
     btn_compare: 'फसल के तुलना करा'
   }
 };
@@ -91,42 +92,47 @@ function formatSeasonLabel(season) {
   return `${season.charAt(0).toUpperCase()}${season.slice(1)} Season`;
 }
 
-function getStatusBadgeText(crop) {
-  if (crop.officialMspReference?.applicable) {
-    return 'Verified MSP • Est. Cost';
-  }
-  return 'Illustrative Data';
-}
-
-function renderCropCard(crop, marketPrice, lang) {
+function renderRecommendationCard(rec, lang, index) {
+  const { crop, marketPrice } = rec;
   const name = crop.names?.[lang] || crop.names?.en || crop.id;
   const durationText = crop.durationDays
     ? `${crop.durationDays.min}–${crop.durationDays.max} days`
     : 'Duration unavailable';
   const waterText = formatValueOrUnavailable(crop.waterRequirementLabel, (v) => v, 'Water info unavailable');
   const costText = formatValueOrUnavailable(crop.estimatedCostPerAcre, (v) => `${formatInr(v)} / acre`, 'Unavailable');
-  const yieldObj = crop.yieldQuintalsPerAcre;
-  const yieldText = yieldObj && Number.isFinite(yieldObj.expected)
-    ? `${yieldObj.expected} qtl/acre (${yieldObj.min}–${yieldObj.max})`
-    : 'Unavailable';
+  const revText = formatValueOrUnavailable(rec.estimatedRevenuePerAcre, (v) => `${formatInr(v)} / acre (est.)`, 'Unavailable');
 
   const mspObj = marketPrice?.officialMsp || crop.officialMspReference;
   const mspText = mspObj?.applicable && Number.isFinite(mspObj.amountPerQuintal)
     ? `${formatInr(mspObj.amountPerQuintal)} / qtl (${mspObj.marketingSeason})`
     : 'Not applicable';
 
-  const localPriceVal = marketPrice?.estimatedSellingPricePerQuintal ?? crop.estimatedSellingPricePerQuintal;
-  const localPriceText = formatValueOrUnavailable(localPriceVal, (v) => `${formatInr(v)} / qtl (est.)`, 'Unavailable');
+  const acresText = rec.recommendedAcres !== null
+    ? `${rec.recommendedAcres} ${rec.recommendedAcres === 1 ? 'acre' : 'acres'} (${formatInr(rec.estimatedTotalCost)} total)`
+    : 'Set land & budget to calculate';
 
-  const seasonsText = Array.isArray(crop.supportedSeasons) && crop.supportedSeasons.length
-    ? crop.supportedSeasons.map((s) => s.charAt(0).toUpperCase() + s.slice(1)).join(', ')
-    : 'Unavailable';
-  const soilsText = Array.isArray(crop.compatibleSoils) && crop.compatibleSoils.length
-    ? crop.compatibleSoils.map((s) => s.charAt(0).toUpperCase() + s.slice(1)).join(', ')
-    : 'Unavailable';
+  const badgeHtml = rec.needsCare
+    ? `<span data-component-id="badge-warning" role="status" class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-harvest-container text-on-harvest-container font-label text-label-md shrink-0">
+        <span class="material-symbols-outlined text-base" aria-hidden="true">warning</span>
+        <span>Suitable with care</span>
+      </span>`
+    : `<span data-component-id="badge-success" role="status" class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-md shrink-0">
+        <span class="material-symbols-outlined text-base" aria-hidden="true">check_circle</span>
+        <span>Good match</span>
+      </span>`;
+
+  const reasonsHtml = (rec.reasons || [])
+    .map((r) => `<li class="flex items-start gap-2"><span class="material-symbols-outlined text-primary text-lg shrink-0" aria-hidden="true">check</span><span>${r}</span></li>`)
+    .join('');
+
+  const cautionsHtml = (rec.cautions || []).slice(0, 2)
+    .map((c) => `<li class="flex items-start gap-2"><span class="material-symbols-outlined text-on-harvest-container text-lg shrink-0" aria-hidden="true">info</span><span>${c}</span></li>`)
+    .join('');
+
+  const borderClass = index === 0 ? 'border-2 border-primary' : 'border border-outline-variant';
 
   return `
-    <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-card border border-outline-variant rounded-xl overflow-hidden flex flex-col h-full">
+    <article data-crop-card="${crop.id}" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-card ${borderClass} rounded-xl overflow-hidden flex flex-col h-full">
       <img src="${crop.image}" alt="${crop.imageAlt || name}" class="w-full h-48 object-cover bg-light-green">
       <div class="p-6 flex flex-col gap-4 flex-1">
         <div class="flex items-start justify-between gap-2">
@@ -134,44 +140,40 @@ function renderCropCard(crop, marketPrice, lang) {
             <h2 data-crop-id="${crop.id}" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface-card">${name}</h2>
             <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">${durationText} • ${waterText}</p>
           </div>
-          <span data-component-id="badge-reference" role="status" class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-light-green text-on-primary-container font-label text-label-md shrink-0">
-            <span class="material-symbols-outlined text-base" aria-hidden="true">info</span>
-            <span>${getStatusBadgeText(crop)}</span>
-          </span>
+          ${badgeHtml}
         </div>
 
         <div class="bg-surface rounded-lg p-4 border border-outline-variant flex flex-col gap-2">
           <div class="flex justify-between gap-2">
-            <span class="font-body text-body-md text-on-surface-variant">Est. expense (illustrative)</span>
+            <span class="font-body text-body-md text-on-surface-variant">Est. expense</span>
             <span class="font-title text-title-md text-on-surface tabular-nums">${costText}</span>
           </div>
           <div class="flex justify-between gap-2">
-            <span class="font-body text-body-md text-on-surface-variant">Est. yield</span>
-            <span class="font-title text-title-md text-primary tabular-nums">${yieldText}</span>
+            <span class="font-body text-body-md text-on-surface-variant">Est. revenue</span>
+            <span class="font-title text-title-md text-primary tabular-nums">${revText}</span>
+          </div>
+          <div class="flex justify-between gap-2">
+            <span class="font-body text-body-md text-on-surface-variant">Affordable plan</span>
+            <span class="font-body text-body-md font-semibold text-on-surface tabular-nums text-right">${acresText}</span>
           </div>
           <div class="flex justify-between gap-2">
             <span class="font-body text-body-md text-on-surface-variant">Official MSP</span>
-            <span class="font-body text-body-md font-semibold text-on-surface tabular-nums text-right">${mspText}</span>
-          </div>
-          <div class="flex justify-between gap-2">
-            <span class="font-body text-body-md text-on-surface-variant">Est. local price</span>
-            <span class="font-body text-body-md text-on-surface-variant tabular-nums">${localPriceText}</span>
+            <span class="font-body text-body-md text-on-surface-variant tabular-nums text-right">${mspText}</span>
           </div>
         </div>
 
         <div class="flex flex-col gap-1.5">
-          <p class="font-label text-label-lg text-on-surface">Reference notes</p>
+          <p class="font-label text-label-lg text-on-surface">Why this crop?</p>
           <ul class="flex flex-col gap-1 font-body text-body-md text-on-surface-variant">
-            <li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-lg" aria-hidden="true">calendar_month</span>Seasons: ${seasonsText}</li>
-            <li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-lg" aria-hidden="true">landscape</span>Soils: ${soilsText}</li>
-            <li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-lg" aria-hidden="true">water_drop</span>Drainage: ${formatValueOrUnavailable(crop.drainageRequirement)}</li>
+            ${reasonsHtml}
+            ${cautionsHtml}
           </ul>
         </div>
 
         <footer class="pt-2 mt-auto flex flex-col gap-2.5">
-          <a href="/farming-plan.html?crop=${encodeURIComponent(crop.id)}" class="inline-flex items-center justify-center min-h-[52px] px-4 py-3 rounded bg-primary text-on-primary hover:bg-primary-dark font-label text-label-lg">
-            <span data-i18n="btn_choose" data-design-text-token="label-lg">View Reference Plan</span>
-          </a>
+          <button type="button" data-select-crop="${crop.id}" class="select-crop-btn inline-flex items-center justify-center min-h-[52px] px-4 py-3 rounded bg-primary text-on-primary hover:bg-primary-dark font-label text-label-lg">
+            <span data-i18n="btn_choose" data-design-text-token="label-lg">Choose This Crop</span>
+          </button>
           <button type="button" class="compare-btn inline-flex items-center justify-center min-h-[48px] px-4 py-2 rounded border-2 border-primary bg-surface-card text-primary hover:bg-primary-container font-label text-label-lg">
             <span data-i18n="btn_compare" data-design-text-token="label-lg">Compare Crops</span>
           </button>
@@ -181,7 +183,8 @@ function renderCropCard(crop, marketPrice, lang) {
   `;
 }
 
-function renderComparisonRow(crop, marketPrice, lang) {
+function renderComparisonRow(rec, lang) {
+  const { crop, marketPrice } = rec;
   const nameEn = crop.names?.en || crop.id;
   const nameLocal = crop.names?.[lang] || crop.names?.hi || nameEn;
   const displayName = nameLocal !== nameEn ? `${nameEn} (${nameLocal})` : nameEn;
@@ -207,6 +210,31 @@ function renderComparisonRow(crop, marketPrice, lang) {
   `;
 }
 
+function renderExcludedSummary(excludedCrops, lang) {
+  if (!excludedCrops || excludedCrops.length === 0) return '';
+  const items = excludedCrops.map(({ crop, exclusions }) => {
+    const name = crop.names?.[lang] || crop.names?.en || crop.id;
+    return `
+      <div class="bg-surface-card border border-outline-variant rounded-lg p-4 flex items-center gap-4">
+        <img src="${crop.image}" alt="${crop.imageAlt || name}" class="w-16 h-16 rounded object-cover shrink-0 bg-light-green">
+        <div>
+          <p class="font-title text-title-md text-on-surface">${name}</p>
+          <p class="font-body text-body-md text-on-error-container">${exclusions[0]}</p>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  return `
+    <section class="flex flex-col gap-3" aria-label="Excluded crops">
+      <h2 class="font-title text-title-lg text-on-surface">Excluded Crops (Constraint Check)</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        ${items}
+      </div>
+    </section>
+  `;
+}
+
 async function initFindCropPage() {
   let activeLang = getSavedLanguage();
   const farmData = getFarmData();
@@ -215,11 +243,12 @@ async function initFindCropPage() {
   const cardsGridEl = document.getElementById('crops-reference-grid');
   const compareTbodyEl = document.getElementById('compare-tbody');
   const missingBannerEl = document.getElementById('missing-farm-banner');
+  const engineNotesEl = document.getElementById('engine-notes-banner');
+  const excludedContainerEl = document.getElementById('excluded-crops-section');
 
-  // Render farmer summary from fasalbudget_farm (handling missing inputs gracefully)
   if (summaryPillEl) {
     if (!farmData) {
-      summaryPillEl.textContent = 'No farm profile saved yet • Showing Bihar crop reference data';
+      summaryPillEl.textContent = 'No farm profile saved yet • Showing general crop options';
       missingBannerEl?.removeAttribute('hidden');
     } else {
       const districtRecord = farmData.district ? await getDistrictByNameOrId(farmData.district) : null;
@@ -235,11 +264,11 @@ async function initFindCropPage() {
   let marketData = { prices: [] };
   try {
     [crops, marketData] = await Promise.all([loadAllCrops(), getAllMarketPrices()]);
-  } catch (err) {
+  } catch {
     if (cardsGridEl) {
       cardsGridEl.innerHTML = `
         <div class="col-span-full bg-error-container text-on-error-container rounded-xl p-6 border border-outline-variant">
-          <p class="font-title text-title-md">Unable to load crop reference dataset.</p>
+          <p class="font-title text-title-md">Unable to load crop dataset.</p>
           <p class="font-body text-body-md mt-1">Please reload the page or check local data files.</p>
         </div>
       `;
@@ -247,23 +276,82 @@ async function initFindCropPage() {
     return;
   }
 
-  const priceMap = new Map((marketData.prices || []).map((p) => [p.cropId, p]));
+  const recommendationResult = recommendCrops(farmData, crops, marketData.prices);
+
+  if (engineNotesEl) {
+    const { budgetSummary, unknownInputs, inference } = recommendationResult;
+    const reserveNote = budgetSummary.totalBudget !== null
+      ? `15% Emergency Reserve Protected: ${formatInr(budgetSummary.emergencyReserve)} kept safe • ${formatInr(budgetSummary.usableBudget)} usable for cultivation.`
+      : 'Set your budget in Farm Setup to calculate affordable acreage with a 15% emergency reserve.';
+    const unknownNote = unknownInputs.length > 0
+      ? ` Unknown conditions (${unknownInputs.join(', ')}) were not guessed — review cautions on each card.`
+      : '';
+    const modelNote = inference.available
+      ? ' Powered by local CART Decision Tree (synthetic compatibility prototype) + agricultural constraint rules.'
+      : ' Agricultural constraint rules active (ML model unavailable).';
+    engineNotesEl.textContent = `${reserveNote}${unknownNote}${modelNote}`;
+    engineNotesEl.removeAttribute('hidden');
+  }
 
   function renderAll(lang) {
+    const { topRecommendations, allCompatible, excludedCrops } = recommendationResult;
+    const dict = TRANSLATIONS[lang] || TRANSLATIONS.en;
+
     if (cardsGridEl) {
-      cardsGridEl.innerHTML = crops.map((c) => renderCropCard(c, priceMap.get(c.id), lang)).join('');
+      if (topRecommendations.length === 0) {
+        cardsGridEl.innerHTML = `
+          <div class="col-span-full bg-harvest-container text-on-harvest-container rounded-xl p-6 border border-outline-variant">
+            <p class="font-title text-title-lg">No supported crop fits all current constraints.</p>
+            <p class="font-body text-body-md mt-1">Check your season, flood/drainage setting, or budget in <a href="/farm-setup.html" class="underline font-semibold">Farm Setup</a>.</p>
+          </div>
+        `;
+      } else {
+        cardsGridEl.innerHTML = topRecommendations
+          .map((rec, idx) => renderRecommendationCard(rec, lang, idx))
+          .join('');
+      }
+
+      // Restore localized button labels inside freshly rendered cards
+      cardsGridEl.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+
       cardsGridEl.querySelectorAll('.compare-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
           document.getElementById('compare-section')?.scrollIntoView({ behavior: 'smooth' });
         });
       });
+
+      cardsGridEl.querySelectorAll('.select-crop-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const cropId = btn.getAttribute('data-select-crop');
+          const rec = allCompatible.find((r) => r.crop.id === cropId);
+          if (rec) {
+            saveSelectedCrop({
+              cropId: rec.crop.id,
+              recommendedAcres: rec.recommendedAcres,
+              estimatedCostPerAcre: rec.crop.estimatedCostPerAcre,
+              estimatedTotalCost: rec.estimatedTotalCost,
+              suitabilityTier: rec.suitabilityTier,
+              reasons: rec.reasons,
+              cautions: rec.cautions
+            });
+          }
+          window.location.href = `/farming-plan.html?crop=${encodeURIComponent(cropId)}`;
+        });
+      });
     }
+
     if (compareTbodyEl) {
-      compareTbodyEl.innerHTML = crops.map((c) => renderComparisonRow(c, priceMap.get(c.id), lang)).join('');
+      compareTbodyEl.innerHTML = allCompatible.map((rec) => renderComparisonRow(rec, lang)).join('');
+    }
+
+    if (excludedContainerEl) {
+      excludedContainerEl.innerHTML = renderExcludedSummary(excludedCrops, lang);
     }
   }
 
-  // Combo toggle (kept for Stitch UI parity, clearly marked as Phase 3 placeholder)
   const comboBtn = document.getElementById('combo-toggle-btn');
   const comboPanel = document.getElementById('combo-panel');
   comboBtn?.addEventListener('click', () => {
@@ -271,7 +359,6 @@ async function initFindCropPage() {
     else comboPanel.setAttribute('hidden', '');
   });
 
-  // Language switcher
   const toggleBtn = document.getElementById('lang-toggle-btn');
   const langPanel = document.getElementById('lang-panel');
   const currentLangLabel = document.getElementById('current-lang-label');

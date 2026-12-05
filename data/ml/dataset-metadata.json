@@ -1,9 +1,17 @@
 {
   "schemaVersion": "1.0.0",
-  "phase": "Phase 2 - Schema and Metadata Preparation (No model trained)",
-  "datasetStatus": "suitable_local_training_dataset_unavailable",
-  "datasetName": "FasalBudget Bihar Crop Suitability Feature Schema (Pending Verified Training Data)",
-  "originalSource": "None available locally in workspace; public NPK-based datasets (e.g., Kaggle Crop Recommendation Dataset) were evaluated and found incompatible with the farmer questionnaire.",
+  "phase": "Phase 3 - Synthetic Prototype Dataset & Decision Tree Model",
+  "datasetStatus": "synthetic_prototype_only_real_field_data_unavailable",
+  "datasetName": "FasalBudget Bihar Synthetic Crop Compatibility Prototype (1,536 samples)",
+  "originalSource": "Deterministically generated from data/crops.json agronomic compatibility assumptions via scripts/train-crop-model.mjs; public NPK-based datasets remain incompatible with the farmer questionnaire.",
+  "exportedArtifacts": {
+    "syntheticTrainingData": "data/ml/synthetic-training-data.json",
+    "trainedModel": "data/ml/crop-decision-tree.json",
+    "modelType": "CART Decision Tree Classifier (Gini, maxDepth=6, minSamplesSplit=8)",
+    "trainingSamples": 1228,
+    "validationSamples": 308,
+    "syntheticHoldoutAccuracy": 0.7792
+  },
   "licence": "N/A (schema only; no external training dataset bundled)",
   "availableInputFeatures": {
     "collectedFromFarmerQuestionnaire": [

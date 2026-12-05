@@ -157,7 +157,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <!-- Plan Header & Save Offline Action -->
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-light-green border border-outline-variant rounded-xl p-6">
         <div class="flex flex-col gap-1">
-          <span data-design-text-token="label-md" class="font-label text-label-md text-on-primary-container">Nalanda District • Rabi Season • Mustard + Lentils</span>
+          <span id="plan-summary-subtitle" data-design-text-token="label-md" class="font-label text-label-md text-on-primary-container">Nalanda District • Rabi Season • Mustard + Lentils</span>
           <h1 data-i18n="plan_heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">
             Your farming plan is ready.
           </h1>
@@ -554,4 +554,5 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </script>
 
 
+  <script type="module" src="/js/farmingPlanSelection.js"></script>
 </body></html>

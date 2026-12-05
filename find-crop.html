@@ -162,11 +162,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span id="farm-summary-pill" data-design-text-token="label-md" class="font-label text-label-md">Loading farm summary…</span>
           </div>
           <h1 data-i18n="page_heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">
-            Bihar Crop Reference Profiles
+            Crops recommended for your farm.
           </h1>
           <p data-i18n="page_subheading" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant">
-            Reference agricultural and financial data for all 8 supported crops. Personalised suitability scoring is not enabled yet.
+            Filtered by your season, soil, water, flood/drainage conditions, and 15% emergency budget reserve.
           </p>
+          <p id="engine-notes-banner" hidden class="px-4 py-2.5 rounded-lg bg-light-green text-on-primary-container font-body text-body-md border border-outline-variant"></p>
           <div id="missing-farm-banner" hidden class="mt-1 px-4 py-3 rounded-lg bg-harvest-container text-on-harvest-container font-body text-body-md flex items-center justify-between gap-3">
             <span>No farm profile found in this browser yet. Fill out the questionnaire to link your farm details.</span>
             <a href="/farm-setup.html" class="font-label text-label-lg underline shrink-0">Go to Farm Setup</a>
@@ -241,6 +242,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </table>
         </div>
       </section>
+
+      <!-- Excluded Crops (Constraint Check) -->
+      <div id="excluded-crops-section"></div>
 
     </main>
 

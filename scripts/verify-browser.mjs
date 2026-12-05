@@ -25,7 +25,7 @@ try {
   const pageErrors = [];
   page.on('pageerror', (err) => pageErrors.push(err.message));
 
-  // 1. Check all 5 pages load with HTTP 200 and no horizontal overflow on desktop & mobile
+  // 1. All 5 pages load + no mobile horizontal overflow
   const pages = ['/index.html', '/farm-setup.html', '/find-crop.html', '/farming-plan.html', '/my-plans.html'];
   for (const p of pages) {
     const resp = await page.goto(`${BASE_URL}${p}`, { waitUntil: 'domcontentloaded' });
@@ -39,7 +39,7 @@ try {
     await page.setViewportSize({ width: 1280, height: 800 });
   }
 
-  // 2. Test questionnaire persistence on farm-setup.html -> find-crop.html
+  // 2. Rabi questionnaire -> personalised top 3 recommendations
   await page.goto(`${BASE_URL}/farm-setup.html`, { waitUntil: 'networkidle' });
   await page.click('button[data-district="Patna"]');
   await page.click('#next-btn'); // Q2
@@ -57,43 +57,80 @@ try {
   ]);
   await page.waitForSelector('#crops-reference-grid article');
 
-  const storedFarm = await page.evaluate(() => JSON.parse(localStorage.getItem('fasalbudget_farm') || 'null'));
-  if (storedFarm && storedFarm.district === 'Patna' && storedFarm.landArea === 4 && storedFarm.budget === 40000) {
-    pass('Questionnaire persistence (fasalbudget_farm)', JSON.stringify({ district: storedFarm.district, landArea: storedFarm.landArea, budget: storedFarm.budget, season: storedFarm.season }));
+  const rabiCards = await page.locator('#crops-reference-grid article').evaluateAll((els) => els.map((e) => e.getAttribute('data-crop-card')));
+  const rabiRows = await page.locator('#compare-tbody tr').count();
+  const notesText = await page.textContent('#engine-notes-banner');
+  if (rabiCards.length === 3 && !rabiCards.includes('paddy') && !rabiCards.includes('moong')) {
+    pass('Rabi top 3 compatible crops (excludes paddy & moong)', rabiCards.join(', '));
   } else {
-    fail('Questionnaire persistence (fasalbudget_farm)', JSON.stringify(storedFarm));
+    fail('Rabi top 3 compatible crops', `cards=${rabiCards.join(', ')}`);
+  }
+  if (rabiRows >= 3) {
+    pass('Crop comparison table populated', `${rabiRows} compatible rows`);
+  } else {
+    fail('Crop comparison table populated', `rows=${rabiRows}`);
+  }
+  if (notesText && notesText.includes('₹6,000')) {
+    pass('15% emergency reserve displayed', '₹6,000 of ₹40,000');
+  } else {
+    fail('15% emergency reserve displayed', notesText);
   }
 
-  // 3. Verify find-crop.html renders farmer summary, 8 crop cards, 8 comparison rows, and no fake AI scores
-  const summaryText = await page.textContent('#farm-summary-pill');
-  if (summaryText && summaryText.includes('Patna') && summaryText.includes('4 Acres') && summaryText.includes('40,000')) {
-    pass('Find-crop farmer summary pill', summaryText.trim());
+  // 3. Kharif flooded farm -> recommendations change appropriately
+  await page.evaluate(() => {
+    localStorage.setItem('fasalbudget_farm', JSON.stringify({
+      district: 'Darbhanga', landArea: 2, budget: 60000,
+      season: 'kharif', soil: 'clay', water: 'plenty', flood: 'yes', drainage: 'slow', goal: 'balanced'
+    }));
+  });
+  await page.reload({ waitUntil: 'networkidle' });
+  await page.waitForSelector('#crops-reference-grid article');
+  const kharifCards = await page.locator('#crops-reference-grid article').evaluateAll((els) => els.map((e) => e.getAttribute('data-crop-card')));
+  if (kharifCards.includes('paddy') && !kharifCards.includes('wheat') && !kharifCards.includes('mustard')) {
+    pass('Kharif flooded farm changes recommendations', kharifCards.join(', '));
   } else {
-    fail('Find-crop farmer summary pill', summaryText);
+    fail('Kharif flooded farm changes recommendations', `cards=${kharifCards.join(', ')}`);
   }
 
-  const cardCount = await page.locator('#crops-reference-grid article').count();
-  const rowCount = await page.locator('#compare-tbody tr').count();
-  if (cardCount === 8 && rowCount === 8) {
-    pass('Find-crop dataset rendering', `${cardCount} crop cards, ${rowCount} comparison rows`);
+  // 4. Unknown agricultural inputs handled honestly
+  await page.evaluate(() => {
+    localStorage.setItem('fasalbudget_farm', JSON.stringify({
+      district: 'Gaya', landArea: 3, budget: 50000,
+      season: 'rabi', soil: 'unknown', water: 'unknown', flood: 'unknown', drainage: 'unknown', goal: 'balanced'
+    }));
+  });
+  await page.reload({ waitUntil: 'networkidle' });
+  await page.waitForSelector('#crops-reference-grid article');
+  const unknownBanner = await page.textContent('#engine-notes-banner');
+  if (unknownBanner && unknownBanner.toLowerCase().includes('unknown conditions')) {
+    pass('Unknown agricultural inputs disclosed honestly');
   } else {
-    fail('Find-crop dataset rendering', `cards=${cardCount}, rows=${rowCount}`);
+    fail('Unknown agricultural inputs disclosed honestly', unknownBanner);
   }
 
-  const bodyText = await page.textContent('body');
-  if (!bodyText.includes('Good choice') && !bodyText.includes('top 3 matching')) {
-    pass('No fake AI suitability claims on find-crop.html');
+  // 5. Select a crop -> persists in fasalbudget_selected_crop & updates farming-plan.html
+  const firstCropId = await page.locator('#crops-reference-grid article').first().getAttribute('data-crop-card');
+  await Promise.all([
+    page.waitForURL('**/farming-plan.html?crop=*'),
+    page.locator('.select-crop-btn').first().click()
+  ]);
+  await page.waitForLoadState('networkidle');
+  const selectedStored = await page.evaluate(() => JSON.parse(localStorage.getItem('fasalbudget_selected_crop') || 'null'));
+  const planSubtitle = await page.textContent('#plan-summary-subtitle');
+  if (selectedStored && selectedStored.cropId === firstCropId && planSubtitle && planSubtitle.includes('Gaya District')) {
+    pass('Crop selection persists to farming-plan.html', `${firstCropId} -> ${planSubtitle.trim()}`);
   } else {
-    fail('Fake AI suitability claim detected on find-crop.html');
+    fail('Crop selection persists to farming-plan.html', `stored=${JSON.stringify(selectedStored)}, subtitle=${planSubtitle}`);
   }
 
-  // 4. Language persistence check (switch to Hindi on find-crop.html and reload)
+  // 6. Hindi language persistence across reload
+  await page.goto(`${BASE_URL}/find-crop.html`, { waitUntil: 'networkidle' });
   await page.click('#lang-toggle-btn');
   await page.click('button.lang-option[data-lang="hi"]');
   await page.reload({ waitUntil: 'networkidle' });
   const headingHi = await page.textContent('h1[data-i18n="page_heading"]');
   const langStored = await page.evaluate(() => localStorage.getItem('fasalbudget_lang'));
-  if (langStored === 'hi' && headingHi && headingHi.includes('बिहार')) {
+  if (langStored === 'hi' && headingHi && headingHi.includes('फसल')) {
     pass('Hindi language persistence', headingHi.trim());
   } else {
     fail('Hindi language persistence', `lang=${langStored}, heading=${headingHi}`);

@@ -128,7 +128,13 @@ try {
   }
 
   // 6. ML metadata check
-  assert(mlMeta.datasetStatus === 'suitable_local_training_dataset_unavailable', 'ML metadata must honestly report training dataset status');
+  assert(
+    mlMeta.datasetStatus === 'suitable_local_training_dataset_unavailable' ||
+    mlMeta.datasetStatus === 'synthetic_prototype_only_real_field_data_unavailable',
+    'ML metadata must honestly report training dataset status'
+  );
+  const mlModel = readJson('data/ml/crop-decision-tree.json');
+  assert(mlModel.isSyntheticPrototype === true && Boolean(mlModel.tree), 'ML model must be present and clearly labelled isSyntheticPrototype: true');
 } catch (err) {
   errors.push(`Fatal validation error: ${err.message}`);
 }

@@ -1,0 +1,667 @@
+{
+  "schemaVersion": "1.0.0",
+  "modelType": "CART Decision Tree Classifier",
+  "isSyntheticPrototype": true,
+  "disclaimer": "Prototype Decision Tree trained exclusively on synthetic compatibility samples. Agricultural constraint filtering overrides model predictions when conditions conflict.",
+  "trainedAt": "2026-12-05T07:26:55.164Z",
+  "trainingSampleCount": 1228,
+  "validationSampleCount": 308,
+  "totalSyntheticSamples": 1536,
+  "syntheticHoldoutAccuracy": 0.7792,
+  "hyperparameters": {
+    "criterion": "gini",
+    "maxDepth": 6,
+    "minSamplesSplit": 8
+  },
+  "features": [
+    "season",
+    "soil",
+    "water",
+    "flood",
+    "drainage"
+  ],
+  "classes": [
+    "paddy",
+    "wheat",
+    "maize",
+    "mustard",
+    "lentils",
+    "chickpeas",
+    "potato",
+    "moong"
+  ],
+  "tree": {
+    "type": "node",
+    "feature": "season",
+    "value": "kharif",
+    "sampleCount": 1228,
+    "left": {
+      "type": "node",
+      "feature": "water",
+      "value": "less",
+      "sampleCount": 413,
+      "left": {
+        "type": "node",
+        "feature": "flood",
+        "value": "yes",
+        "sampleCount": 98,
+        "left": {
+          "type": "node",
+          "feature": "soil",
+          "value": "sandy",
+          "sampleCount": 23,
+          "left": {
+            "type": "leaf",
+            "predictedClass": "moong",
+            "sampleCount": 5,
+            "probabilities": {
+              "moong": 0.8,
+              "paddy": 0.2
+            }
+          },
+          "right": {
+            "type": "node",
+            "feature": "drainage",
+            "value": "quick",
+            "sampleCount": 18,
+            "left": {
+              "type": "leaf",
+              "predictedClass": "moong",
+              "sampleCount": 4,
+              "probabilities": {
+                "moong": 0.75,
+                "paddy": 0.25
+              }
+            },
+            "right": {
+              "type": "leaf",
+              "predictedClass": "paddy",
+              "sampleCount": 14,
+              "probabilities": {
+                "paddy": 1
+              }
+            }
+          }
+        },
+        "right": {
+          "type": "node",
+          "feature": "soil",
+          "value": "clay",
+          "sampleCount": 75,
+          "left": {
+            "type": "node",
+            "feature": "flood",
+            "value": "sometimes",
+            "sampleCount": 18,
+            "left": {
+              "type": "leaf",
+              "predictedClass": "paddy",
+              "sampleCount": 5,
+              "probabilities": {
+                "paddy": 1
+              }
+            },
+            "right": {
+              "type": "node",
+              "feature": "drainage",
+              "value": "slow",
+              "sampleCount": 13,
+              "left": {
+                "type": "leaf",
+                "predictedClass": "paddy",
+                "sampleCount": 3,
+                "probabilities": {
+                  "paddy": 1
+                }
+              },
+              "right": {
+                "type": "leaf",
+                "predictedClass": "moong",
+                "sampleCount": 10,
+                "probabilities": {
+                  "moong": 1
+                }
+              }
+            }
+          },
+          "right": {
+            "type": "node",
+            "feature": "drainage",
+            "value": "slow",
+            "sampleCount": 57,
+            "left": {
+              "type": "node",
+              "feature": "flood",
+              "value": "sometimes",
+              "sampleCount": 15,
+              "left": {
+                "type": "leaf",
+                "predictedClass": "paddy",
+                "sampleCount": 5,
+                "probabilities": {
+                  "paddy": 0.6,
+                  "moong": 0.4
+                }
+              },
+              "right": {
+                "type": "leaf",
+                "predictedClass": "moong",
+                "sampleCount": 10,
+                "probabilities": {
+                  "moong": 1
+                }
+              }
+            },
+            "right": {
+              "type": "leaf",
+              "predictedClass": "moong",
+              "sampleCount": 42,
+              "probabilities": {
+                "moong": 1
+              }
+            }
+          }
+        }
+      },
+      "right": {
+        "type": "node",
+        "feature": "soil",
+        "value": "sandy",
+        "sampleCount": 315,
+        "left": {
+          "type": "node",
+          "feature": "drainage",
+          "value": "slow",
+          "sampleCount": 74,
+          "left": {
+            "type": "node",
+            "feature": "water",
+            "value": "enough",
+            "sampleCount": 21,
+            "left": {
+              "type": "node",
+              "feature": "flood",
+              "value": "unknown",
+              "sampleCount": 8,
+              "left": {
+                "type": "leaf",
+                "predictedClass": "maize",
+                "sampleCount": 2,
+                "probabilities": {
+                  "maize": 1
+                }
+              },
+              "right": {
+                "type": "leaf",
+                "predictedClass": "paddy",
+                "sampleCount": 6,
+                "probabilities": {
+                  "paddy": 0.6667,
+                  "maize": 0.1667,
+                  "moong": 0.1667
+                }
+              }
+            },
+            "right": {
+              "type": "leaf",
+              "predictedClass": "paddy",
+              "sampleCount": 13,
+              "probabilities": {
+                "paddy": 1
+              }
+            }
+          },
+          "right": {
+            "type": "node",
+            "feature": "flood",
+            "value": "yes",
+            "sampleCount": 53,
+            "left": {
+              "type": "node",
+              "feature": "water",
+              "value": "enough",
+              "sampleCount": 13,
+              "left": {
+                "type": "leaf",
+                "predictedClass": "maize",
+                "sampleCount": 6,
+                "probabilities": {
+                  "maize": 0.5,
+                  "paddy": 0.5
+                }
+              },
+              "right": {
+                "type": "leaf",
+                "predictedClass": "paddy",
+                "sampleCount": 7,
+                "probabilities": {
+                  "paddy": 1
+                }
+              }
+            },
+            "right": {
+              "type": "node",
+              "feature": "water",
+              "value": "unknown",
+              "sampleCount": 40,
+              "left": {
+                "type": "leaf",
+                "predictedClass": "moong",
+                "sampleCount": 12,
+                "probabilities": {
+                  "moong": 0.75,
+                  "maize": 0.25
+                }
+              },
+              "right": {
+                "type": "leaf",
+                "predictedClass": "maize",
+                "sampleCount": 28,
+                "probabilities": {
+                  "maize": 0.8929,
+                  "paddy": 0.1071
+                }
+              }
+            }
+          }
+        },
+        "right": {
+          "type": "node",
+          "feature": "flood",
+          "value": "unknown",
+          "sampleCount": 241,
+          "left": {
+            "type": "node",
+            "feature": "water",
+            "value": "unknown",
+            "sampleCount": 64,
+            "left": {
+              "type": "node",
+              "feature": "soil",
+              "value": "clay",
+              "sampleCount": 21,
+              "left": {
+                "type": "leaf",
+                "predictedClass": "paddy",
+                "sampleCount": 6,
+                "probabilities": {
+                  "paddy": 1
+                }
+              },
+              "right": {
+                "type": "leaf",
+                "predictedClass": "moong",
+                "sampleCount": 15,
+                "probabilities": {
+                  "moong": 0.7333,
+                  "paddy": 0.2,
+                  "maize": 0.0667
+                }
+              }
+            },
+            "right": {
+              "type": "node",
+              "feature": "drainage",
+              "value": "quick",
+              "sampleCount": 43,
+              "left": {
+                "type": "leaf",
+                "predictedClass": "maize",
+                "sampleCount": 12,
+                "probabilities": {
+                  "maize": 0.75,
+                  "paddy": 0.25
+                }
+              },
+              "right": {
+                "type": "leaf",
+                "predictedClass": "paddy",
+                "sampleCount": 31,
+                "probabilities": {
+                  "paddy": 0.8065,
+                  "maize": 0.1935
+                }
+              }
+            }
+          },
+          "right": {
+            "type": "node",
+            "feature": "flood",
+            "value": "no",
+            "sampleCount": 177,
+            "left": {
+              "type": "node",
+              "feature": "soil",
+              "value": "clay",
+              "sampleCount": 58,
+              "left": {
+                "type": "leaf",
+                "predictedClass": "paddy",
+                "sampleCount": 20,
+                "probabilities": {
+                  "paddy": 0.95,
+                  "maize": 0.05
+                }
+              },
+              "right": {
+                "type": "leaf",
+                "predictedClass": "paddy",
+                "sampleCount": 38,
+                "probabilities": {
+                  "paddy": 0.4474,
+                  "maize": 0.2895,
+                  "moong": 0.2632
+                }
+              }
+            },
+            "right": {
+              "type": "node",
+              "feature": "drainage",
+              "value": "quick",
+              "sampleCount": 119,
+              "left": {
+                "type": "leaf",
+                "predictedClass": "paddy",
+                "sampleCount": 28,
+                "probabilities": {
+                  "paddy": 0.9286,
+                  "moong": 0.0357,
+                  "maize": 0.0357
+                }
+              },
+              "right": {
+                "type": "leaf",
+                "predictedClass": "paddy",
+                "sampleCount": 91,
+                "probabilities": {
+                  "paddy": 1
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "right": {
+      "type": "node",
+      "feature": "season",
+      "value": "rabi",
+      "sampleCount": 815,
+      "left": {
+        "type": "node",
+        "feature": "drainage",
+        "value": "slow",
+        "sampleCount": 408,
+        "left": {
+          "type": "node",
+          "feature": "soil",
+          "value": "sandy",
+          "sampleCount": 112,
+          "left": {
+            "type": "node",
+            "feature": "water",
+            "value": "less",
+            "sampleCount": 27,
+            "left": {
+              "type": "leaf",
+              "predictedClass": "mustard",
+              "sampleCount": 6,
+              "probabilities": {
+                "mustard": 1
+              }
+            },
+            "right": {
+              "type": "node",
+              "feature": "water",
+              "value": "unknown",
+              "sampleCount": 21,
+              "left": {
+                "type": "leaf",
+                "predictedClass": "potato",
+                "sampleCount": 7,
+                "probabilities": {
+                  "potato": 0.4286,
+                  "mustard": 0.4286,
+                  "maize": 0.1429
+                }
+              },
+              "right": {
+                "type": "leaf",
+                "predictedClass": "potato",
+                "sampleCount": 14,
+                "probabilities": {
+                  "potato": 0.5,
+                  "maize": 0.5
+                }
+              }
+            }
+          },
+          "right": {
+            "type": "leaf",
+            "predictedClass": "lentils",
+            "sampleCount": 85,
+            "probabilities": {
+              "lentils": 1
+            }
+          }
+        },
+        "right": {
+          "type": "node",
+          "feature": "soil",
+          "value": "clay",
+          "sampleCount": 296,
+          "left": {
+            "type": "node",
+            "feature": "water",
+            "value": "plenty",
+            "sampleCount": 77,
+            "left": {
+              "type": "leaf",
+              "predictedClass": "wheat",
+              "sampleCount": 19,
+              "probabilities": {
+                "wheat": 1
+              }
+            },
+            "right": {
+              "type": "node",
+              "feature": "water",
+              "value": "enough",
+              "sampleCount": 58,
+              "left": {
+                "type": "leaf",
+                "predictedClass": "wheat",
+                "sampleCount": 17,
+                "probabilities": {
+                  "wheat": 0.7059,
+                  "chickpeas": 0.2353,
+                  "lentils": 0.0588
+                }
+              },
+              "right": {
+                "type": "leaf",
+                "predictedClass": "chickpeas",
+                "sampleCount": 41,
+                "probabilities": {
+                  "chickpeas": 0.561,
+                  "lentils": 0.4146,
+                  "wheat": 0.0244
+                }
+              }
+            }
+          },
+          "right": {
+            "type": "node",
+            "feature": "water",
+            "value": "less",
+            "sampleCount": 219,
+            "left": {
+              "type": "node",
+              "feature": "soil",
+              "value": "sandy",
+              "sampleCount": 47,
+              "left": {
+                "type": "leaf",
+                "predictedClass": "mustard",
+                "sampleCount": 15,
+                "probabilities": {
+                  "mustard": 1
+                }
+              },
+              "right": {
+                "type": "leaf",
+                "predictedClass": "mustard",
+                "sampleCount": 32,
+                "probabilities": {
+                  "mustard": 0.4063,
+                  "chickpeas": 0.375,
+                  "lentils": 0.2188
+                }
+              }
+            },
+            "right": {
+              "type": "node",
+              "feature": "water",
+              "value": "unknown",
+              "sampleCount": 172,
+              "left": {
+                "type": "leaf",
+                "predictedClass": "mustard",
+                "sampleCount": 57,
+                "probabilities": {
+                  "lentils": 0.1754,
+                  "maize": 0.1754,
+                  "chickpeas": 0.2632,
+                  "mustard": 0.2982,
+                  "potato": 0.0877
+                }
+              },
+              "right": {
+                "type": "leaf",
+                "predictedClass": "potato",
+                "sampleCount": 115,
+                "probabilities": {
+                  "potato": 0.5304,
+                  "maize": 0.4261,
+                  "wheat": 0.0435
+                }
+              }
+            }
+          }
+        }
+      },
+      "right": {
+        "type": "node",
+        "feature": "water",
+        "value": "less",
+        "sampleCount": 407,
+        "left": {
+          "type": "leaf",
+          "predictedClass": "moong",
+          "sampleCount": 99,
+          "probabilities": {
+            "moong": 1
+          }
+        },
+        "right": {
+          "type": "node",
+          "feature": "water",
+          "value": "unknown",
+          "sampleCount": 308,
+          "left": {
+            "type": "node",
+            "feature": "soil",
+            "value": "clay",
+            "sampleCount": 105,
+            "left": {
+              "type": "node",
+              "feature": "drainage",
+              "value": "unknown",
+              "sampleCount": 27,
+              "left": {
+                "type": "leaf",
+                "predictedClass": "maize",
+                "sampleCount": 7,
+                "probabilities": {
+                  "maize": 0.7143,
+                  "moong": 0.2857
+                }
+              },
+              "right": {
+                "type": "leaf",
+                "predictedClass": "moong",
+                "sampleCount": 20,
+                "probabilities": {
+                  "maize": 0.45,
+                  "moong": 0.55
+                }
+              }
+            },
+            "right": {
+              "type": "node",
+              "feature": "soil",
+              "value": "loamy",
+              "sampleCount": 78,
+              "left": {
+                "type": "leaf",
+                "predictedClass": "moong",
+                "sampleCount": 24,
+                "probabilities": {
+                  "moong": 0.875,
+                  "maize": 0.125
+                }
+              },
+              "right": {
+                "type": "leaf",
+                "predictedClass": "moong",
+                "sampleCount": 54,
+                "probabilities": {
+                  "moong": 0.7037,
+                  "maize": 0.2963
+                }
+              }
+            }
+          },
+          "right": {
+            "type": "node",
+            "feature": "water",
+            "value": "enough",
+            "sampleCount": 203,
+            "left": {
+              "type": "node",
+              "feature": "soil",
+              "value": "unknown",
+              "sampleCount": 100,
+              "left": {
+                "type": "leaf",
+                "predictedClass": "maize",
+                "sampleCount": 24,
+                "probabilities": {
+                  "maize": 0.875,
+                  "moong": 0.125
+                }
+              },
+              "right": {
+                "type": "leaf",
+                "predictedClass": "maize",
+                "sampleCount": 76,
+                "probabilities": {
+                  "maize": 0.9605,
+                  "moong": 0.0395
+                }
+              }
+            },
+            "right": {
+              "type": "leaf",
+              "predictedClass": "maize",
+              "sampleCount": 103,
+              "probabilities": {
+                "maize": 1
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

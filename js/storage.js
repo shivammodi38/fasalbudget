@@ -1,6 +1,7 @@
 export const FARM_STORAGE_KEY = 'fasalbudget_farm';
 export const LANG_STORAGE_KEY = 'fasalbudget_lang';
 export const PLANS_STORAGE_KEY = 'fasalbudget_plans';
+export const SELECTED_CROP_STORAGE_KEY = 'fasalbudget_selected_crop';
 
 const VALID_SEASONS = new Set(['kharif', 'rabi', 'zaid']);
 const VALID_SOILS = new Set(['sandy', 'clay', 'loamy', 'unknown']);
@@ -108,5 +109,36 @@ export function saveLanguage(lang) {
     localStorage.setItem(LANG_STORAGE_KEY, lang);
   } catch {
     // Ignore storage errors
+  }
+}
+
+export function saveSelectedCrop(selection) {
+  if (!selection || typeof selection !== 'object' || !selection.cropId) return null;
+  const payload = {
+    cropId: String(selection.cropId),
+    recommendedAcres: selection.recommendedAcres ?? null,
+    estimatedCostPerAcre: selection.estimatedCostPerAcre ?? null,
+    estimatedTotalCost: selection.estimatedTotalCost ?? null,
+    suitabilityTier: selection.suitabilityTier || null,
+    reasons: Array.isArray(selection.reasons) ? selection.reasons : [],
+    cautions: Array.isArray(selection.cautions) ? selection.cautions : [],
+    selectedAt: new Date().toISOString()
+  };
+  try {
+    localStorage.setItem(SELECTED_CROP_STORAGE_KEY, JSON.stringify(payload));
+  } catch {
+    // Ignore storage errors
+  }
+  return payload;
+}
+
+export function getSelectedCrop() {
+  try {
+    const raw = localStorage.getItem(SELECTED_CROP_STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === 'object' && parsed.cropId ? parsed : null;
+  } catch {
+    return null;
   }
 }
