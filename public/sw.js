@@ -1,15 +1,16 @@
-const CACHE_NAME = 'fasalbudget-offline-v1';
+const CACHE_NAME = 'fasalbudget-offline-v2';
 
 const APP_SHELL = [
-  '/',
-  '/index.html',
-  '/farm-setup.html',
-  '/find-crop.html',
-  '/farming-plan.html',
-  '/my-plans.html',
-  '/manifest.webmanifest',
-  '/images/crops/chickpeas.svg',
-  '/images/crops/moong.svg'
+  './',
+  './index.html',
+  './farm-setup.html',
+  './find-crop.html',
+  './farming-plan.html',
+  './my-plans.html',
+  './manifest.webmanifest',
+  './images/hero-farm.svg',
+  './images/crops/chickpeas.svg',
+  './images/crops/moong.svg'
 ];
 
 self.addEventListener('install', (event) => {
@@ -32,15 +33,12 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(req.url);
 
-  // Never cache or fake live Open-Meteo weather/geocoding requests in SW;
-  // weatherService.js handles localStorage caching and explicit offline notices.
   if (url.hostname.includes('open-meteo.com')) {
     return;
   }
 
-  // Same-origin app shell & Vite bundles: network-first for HTML, cache-first for /assets/
   if (url.origin === self.location.origin) {
-    if (url.pathname.startsWith('/assets/') || url.pathname.startsWith('/images/')) {
+    if (url.pathname.includes('/assets/') || url.pathname.includes('/images/')) {
       event.respondWith(
         caches.match(req).then((cached) => {
           if (cached) return cached;
@@ -65,12 +63,11 @@ self.addEventListener('fetch', (event) => {
           }
           return resp;
         })
-        .catch(() => caches.match(req).then((cached) => cached || caches.match('/index.html')))
+        .catch(() => caches.match(req).then((cached) => cached || caches.match('./index.html')))
     );
     return;
   }
 
-  // Best-effort runtime cache for external CDN assets (Tailwind/Fonts/Images)
   event.respondWith(
     caches.match(req).then((cached) => {
       const networkFetch = fetch(req)

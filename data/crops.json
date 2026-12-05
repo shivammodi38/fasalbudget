@@ -532,7 +532,7 @@
         "mai": "चना / बूट",
         "mag": "चना"
       },
-      "image": "/images/crops/chickpeas.svg",
+      "image": "./images/crops/chickpeas.svg",
       "imageAlt": "Chickpeas crop illustration",
       "supportedSeasons": ["rabi"],
       "compatibleSoils": ["loamy", "clay"],
@@ -732,7 +732,7 @@
         "mai": "मूँग",
         "mag": "मूँग"
       },
-      "image": "/images/crops/moong.svg",
+      "image": "./images/crops/moong.svg",
       "imageAlt": "Moong green gram crop illustration",
       "supportedSeasons": ["zaid", "kharif"],
       "compatibleSoils": ["loamy", "sandy"],

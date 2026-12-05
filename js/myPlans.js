@@ -183,7 +183,7 @@ function initMyPlansPage() {
             <p class="font-headline text-headline-md text-on-surface">${dict.empty_title}</p>
             <p class="font-body text-body-md text-on-surface-variant mt-1">${dict.empty_desc}</p>
           </div>
-          <a href="/farm-setup.html" class="inline-flex items-center justify-center min-h-12 px-6 py-3 rounded bg-primary text-on-primary hover:bg-primary-dark font-label text-label-lg">${dict.btn_start_plan}</a>
+          <a href="./farm-setup.html" class="inline-flex items-center justify-center min-h-12 px-6 py-3 rounded bg-primary text-on-primary hover:bg-primary-dark font-label text-label-lg">${dict.btn_start_plan}</a>
         </div>
       `;
       return;
