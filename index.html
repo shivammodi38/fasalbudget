@@ -2,97 +2,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>FasalBudget — Plan Smart. Grow Better.</title>
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
-globalThis.tailwind = globalThis.tailwind || {};
-globalThis.tailwind.config = {
-  darkMode: 'class',
-  theme: {
-    extend: {
-      colors: {
-        'primary': '#28633B',
-        'on-primary': '#FFFFFF',
-        'primary-dark': '#18482B',
-        'on-primary-dark': '#FFFFFF',
-        'primary-container': '#E7F0DF',
-        'on-primary-container': '#14512B',
-        'light-green': '#E7F0DF',
-        'warm-cream': '#FAF8EE',
-        'harvest-yellow': '#E8B84B',
-        'on-harvest-yellow': '#261A00',
-        'harvest-container': '#FFEFD4',
-        'on-harvest-container': '#402D00',
-        'warning-red': '#C94F45',
-        'error': '#A8372F',
-        'on-error': '#FFFFFF',
-        'error-container': '#FFEDEA',
-        'on-error-container': '#670407',
-        'surface': '#FAF8EE',
-        'on-surface': '#202820',
-        'surface-card': '#FFFFFF',
-        'on-surface-card': '#202820',
-        'surface-muted': '#E7F0DF',
-        'on-surface-muted': '#202820',
-        'on-surface-variant': '#414940',
-        'outline': '#8A9388',
-        'outline-variant': '#C0C9BD',
-      },
-      borderRadius: {
-        'sm': '6px',
-        'DEFAULT': '12px',
-        'md': '12px',
-        'lg': '16px',
-        'xl': '24px',
-        'full': '9999px',
-      },
-      spacing: {
-        'gutter-xs': '4px',
-        'gutter-sm': '8px',
-        'gutter-md': '16px',
-        'gutter-lg': '24px',
-        'gutter-xl': '32px',
-        'section': '48px',
-        'page-margin': '24px',
-      },
-      fontFamily: {
-        'display': ['"Noto Sans"', 'sans-serif'],
-        'headline': ['"Noto Sans"', 'sans-serif'],
-        'title': ['"Noto Sans"', 'sans-serif'],
-        'body': ['"Noto Sans"', 'sans-serif'],
-        'label': ['"Noto Sans"', 'sans-serif'],
-      },
-      fontSize: {
-        'display-lg': ['44px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '700' }],
-        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
-        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
-        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
-        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
-        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
-        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
-        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
-        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
-        'label-lg': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '700' }],
-        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
-        'devanagari-headline': ['28px', { lineHeight: '38px', letterSpacing: '0px', fontWeight: '700' }],
-        'devanagari-body': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
-      },
-      transitionDuration: {
-        'state-change': '120ms',
-        'surface-enter': '200ms',
-      },
-      transitionDelay: {
-        'state-change': '0ms',
-        'surface-enter': '0ms',
-      },
-      transitionTimingFunction: {
-        'state-change': 'ease-out',
-        'surface-enter': 'ease-out',
-      },
-    },
-  },
-};
-if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
-</script>
+  <link rel="stylesheet" href="/src/styles/main.css">
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&amp;family=Noto+Sans+Devanagari:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   <style>
@@ -103,6 +13,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     body { font-family: "Noto Sans", "Noto Sans Devanagari", sans-serif; }
     [hidden] { display: none !important; }
   </style>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#1B5E20">
 </head>
 <body class="bg-surface text-on-surface font-body antialiased overflow-x-hidden">
   <div class="min-h-[1024px] flex flex-col pb-24 md:pb-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
@@ -534,4 +446,5 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </script>
 
 
+  <script type="module" src="/js/pwa.js"></script>
 </body></html>

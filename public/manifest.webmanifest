@@ -1,0 +1,17 @@
+{
+  "name": "FasalBudget — Smart Crop & Budget Planner",
+  "short_name": "FasalBudget",
+  "description": "Offline-ready crop suitability, budget planning, and seasonal scenario tool for Bihar farmers.",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#FAF8F2",
+  "theme_color": "#1B5E20",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "/images/crops/moong.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

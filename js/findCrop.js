@@ -134,7 +134,7 @@ function renderRecommendationCard(rec, lang, index) {
 
   return `
     <article data-crop-card="${crop.id}" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-card ${borderClass} rounded-xl overflow-hidden flex flex-col h-full">
-      <img src="${crop.image}" alt="${crop.imageAlt || name}" class="w-full h-48 object-cover bg-light-green">
+      <img src="${crop.image}" alt="${crop.imageAlt || name}" onerror="this.onerror=null;this.src='/images/crops/moong.svg';" class="w-full h-48 object-cover bg-light-green">
       <div class="p-6 flex flex-col gap-4 flex-1">
         <div class="flex items-start justify-between gap-2">
           <div>
@@ -217,7 +217,7 @@ function renderExcludedSummary(excludedCrops, lang) {
     const name = crop.names?.[lang] || crop.names?.en || crop.id;
     return `
       <div class="bg-surface-card border border-outline-variant rounded-lg p-4 flex items-center gap-4">
-        <img src="${crop.image}" alt="${crop.imageAlt || name}" class="w-16 h-16 rounded object-cover shrink-0 bg-light-green">
+        <img src="${crop.image}" alt="${crop.imageAlt || name}" onerror="this.onerror=null;this.src='/images/crops/moong.svg';" class="w-16 h-16 rounded object-cover shrink-0 bg-light-green">
         <div>
           <p class="font-title text-title-md text-on-surface">${name}</p>
           <p class="font-body text-body-md text-on-error-container">${exclusions[0]}</p>

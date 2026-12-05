@@ -2,97 +2,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>My Plans (Saved Offline) — FasalBudget</title>
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
-globalThis.tailwind = globalThis.tailwind || {};
-globalThis.tailwind.config = {
-  darkMode: 'class',
-  theme: {
-    extend: {
-      colors: {
-        'primary': '#28633B',
-        'on-primary': '#FFFFFF',
-        'primary-dark': '#18482B',
-        'on-primary-dark': '#FFFFFF',
-        'primary-container': '#E7F0DF',
-        'on-primary-container': '#14512B',
-        'light-green': '#E7F0DF',
-        'warm-cream': '#FAF8EE',
-        'harvest-yellow': '#E8B84B',
-        'on-harvest-yellow': '#261A00',
-        'harvest-container': '#FFEFD4',
-        'on-harvest-container': '#402D00',
-        'warning-red': '#C94F45',
-        'error': '#A8372F',
-        'on-error': '#FFFFFF',
-        'error-container': '#FFEDEA',
-        'on-error-container': '#670407',
-        'surface': '#FAF8EE',
-        'on-surface': '#202820',
-        'surface-card': '#FFFFFF',
-        'on-surface-card': '#202820',
-        'surface-muted': '#E7F0DF',
-        'on-surface-muted': '#202820',
-        'on-surface-variant': '#414940',
-        'outline': '#8A9388',
-        'outline-variant': '#C0C9BD',
-      },
-      borderRadius: {
-        'sm': '6px',
-        'DEFAULT': '12px',
-        'md': '12px',
-        'lg': '16px',
-        'xl': '24px',
-        'full': '9999px',
-      },
-      spacing: {
-        'gutter-xs': '4px',
-        'gutter-sm': '8px',
-        'gutter-md': '16px',
-        'gutter-lg': '24px',
-        'gutter-xl': '32px',
-        'section': '48px',
-        'page-margin': '24px',
-      },
-      fontFamily: {
-        'display': ['"Noto Sans"', 'sans-serif'],
-        'headline': ['"Noto Sans"', 'sans-serif'],
-        'title': ['"Noto Sans"', 'sans-serif'],
-        'body': ['"Noto Sans"', 'sans-serif'],
-        'label': ['"Noto Sans"', 'sans-serif'],
-      },
-      fontSize: {
-        'display-lg': ['44px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '700' }],
-        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
-        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
-        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
-        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
-        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
-        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
-        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
-        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
-        'label-lg': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '700' }],
-        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
-        'devanagari-headline': ['28px', { lineHeight: '38px', letterSpacing: '0px', fontWeight: '700' }],
-        'devanagari-body': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
-      },
-      transitionDuration: {
-        'state-change': '120ms',
-        'surface-enter': '200ms',
-      },
-      transitionDelay: {
-        'state-change': '0ms',
-        'surface-enter': '0ms',
-      },
-      transitionTimingFunction: {
-        'state-change': 'ease-out',
-        'surface-enter': 'ease-out',
-      },
-    },
-  },
-};
-if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
-</script>
+  <link rel="stylesheet" href="/src/styles/main.css">
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&amp;family=Noto+Sans+Devanagari:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   <style>
@@ -103,6 +13,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     body { font-family: "Noto Sans", "Noto Sans Devanagari", sans-serif; }
     [hidden] { display: none !important; }
   </style>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#1B5E20">
 </head>
 <body class="bg-surface text-on-surface font-body antialiased overflow-x-hidden">
   <div class="min-h-[1024px] flex flex-col pb-24 md:pb-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
@@ -171,70 +83,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </a>
       </div>
 
-      <!-- Saved Plans Grid -->
+      <!-- Saved Plans Grid (populated from fasalbudget_plans) -->
       <section id="plans-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
-        <article class="bg-surface-card border-2 border-primary rounded-xl p-6 flex flex-col gap-4 h-full">
-          <div class="flex items-start justify-between gap-3">
-            <div>
-              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-md mb-2">
-                <span class="w-2.5 h-2.5 rounded-full bg-primary"></span>
-                Saved Offline
-              </span>
-              <h2 class="font-headline text-headline-md text-on-surface">Rabi Plan — Nalanda (3 acres)</h2>
-              <p class="font-body text-body-md text-on-surface-variant">Mustard (1.5 ac) + Lentils (1 ac)</p>
-            </div>
-            <span class="material-symbols-outlined text-primary text-3xl" aria-hidden="true">eco</span>
-          </div>
-
-          <div class="grid grid-cols-2 gap-3 bg-surface rounded-lg p-4 border border-outline-variant">
-            <div>
-              <p class="font-label text-label-md text-on-surface-variant">Total Budget</p>
-              <p class="font-title text-title-lg text-on-surface tabular-nums">₹50,000</p>
-            </div>
-            <div>
-              <p class="font-label text-label-md text-on-surface-variant">Emergency Reserve</p>
-              <p class="font-title text-title-lg text-primary tabular-nums">₹7,500</p>
-            </div>
-          </div>
-
-          <footer class="mt-auto pt-2 flex gap-3">
-            <a href="/farming-plan.html" class="flex-1 inline-flex items-center justify-center min-h-12 px-4 py-2.5 rounded bg-primary text-on-primary hover:bg-primary-dark font-label text-label-lg">
-              <span data-i18n="btn_open">Open Plan</span>
-            </a>
-          </footer>
-        </article>
-
-        <article class="bg-surface-card border border-outline-variant rounded-xl p-6 flex flex-col gap-4 h-full">
-          <div class="flex items-start justify-between gap-3">
-            <div>
-              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-md mb-2">
-                <span class="w-2.5 h-2.5 rounded-full bg-primary"></span>
-                Saved Offline
-              </span>
-              <h2 class="font-headline text-headline-md text-on-surface">Kharif Plan — Patna (2 acres)</h2>
-              <p class="font-body text-body-md text-on-surface-variant">Paddy (2 ac) • Flood-safe drainage</p>
-            </div>
-            <span class="material-symbols-outlined text-primary text-3xl" aria-hidden="true">water_drop</span>
-          </div>
-
-          <div class="grid grid-cols-2 gap-3 bg-surface rounded-lg p-4 border border-outline-variant">
-            <div>
-              <p class="font-label text-label-md text-on-surface-variant">Total Budget</p>
-              <p class="font-title text-title-lg text-on-surface tabular-nums">₹40,000</p>
-            </div>
-            <div>
-              <p class="font-label text-label-md text-on-surface-variant">Emergency Reserve</p>
-              <p class="font-title text-title-lg text-primary tabular-nums">₹6,000</p>
-            </div>
-          </div>
-
-          <footer class="mt-auto pt-2 flex gap-3">
-            <a href="/farming-plan.html" class="flex-1 inline-flex items-center justify-center min-h-12 px-4 py-2.5 rounded bg-primary text-on-primary hover:bg-primary-dark font-label text-label-lg">
-              <span data-i18n="btn_open">Open Plan</span>
-            </a>
-          </footer>
-        </article>
+        <p class="col-span-full font-body text-body-md text-on-surface-variant">Loading saved plans…</p>
       </section>
+
+      <!-- Compare Two Saved Plans -->
+      <section id="compare-plans-section" hidden class="bg-surface-card border-2 border-primary rounded-xl p-6 flex flex-col gap-4"></section>
     </main>
 
     <!-- Mobile Bottom Navigation -->
@@ -254,49 +109,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </nav>
   </div>
 
-  <script>
-    (function () {
-      const TRANSLATIONS = {
-        en: { tagline: "Plan Smart. Grow Better.", nav_home: "Home", nav_plan: "Make a Farm Plan", nav_my_plans: "My Plans", m_nav_home: "Home", m_nav_plan: "Plan", m_nav_saved: "Saved Plans", choose_lang: "Choose your language", offline_badge: "Available without internet • Saved on this device", saved_heading: "My Saved Farming Plans", btn_new_plan: "Make a New Plan", btn_open: "Open Plan" },
-        hi: { tagline: "सही योजना, बेहतर खेती।", nav_home: "होम", nav_plan: "खेती की योजना बनाएं", nav_my_plans: "मेरी योजनाएं", m_nav_home: "होम", m_nav_plan: "योजना", m_nav_saved: "सहेजी योजनाएं", choose_lang: "अपनी भाषा चुनें", offline_badge: "बिना इंटरनेट उपलब्ध • इस फोन में सहेजा गया", saved_heading: "मेरी सहेजी गई खेती की योजनाएं", btn_new_plan: "नई योजना बनाएं", btn_open: "योजना खोलें" },
-        bho: { tagline: "सही योजना, बढ़िया खेती।", nav_home: "घर", nav_plan: "खेती के योजना बनाईं", nav_my_plans: "हमर योजना", m_nav_home: "घर", m_nav_plan: "योजना", m_nav_saved: "बचावल योजना", choose_lang: "आपन भाषा चुनीं", offline_badge: "बिना नेट के चलेला • फोन में सेव बा", saved_heading: "हमर बचावल खेती के योजना", btn_new_plan: "नया योजना बनाईं", btn_open: "योजना खोलीं" },
-        mai: { tagline: "सही योजना, नीक खेती।", nav_home: "मुख्य पन्ना", nav_plan: "खेतीक योजना बनाउ", nav_my_plans: "हमर योजना", m_nav_home: "मुख्य", m_nav_plan: "योजना", m_nav_saved: "सहेजल योजना", choose_lang: "अपना भाषा चुनू", offline_badge: "बिना इंटरनेट उपलब्ध • फोन में सहेजल अछि", saved_heading: "हमर सहेजल खेतीक योजना", btn_new_plan: "नव योजना बनाउ", btn_open: "योजना खोलू" },
-        mag: { tagline: "सही योजना, बढ़िया खेती।", nav_home: "घर", nav_plan: "खेती के योजना बनावा", nav_my_plans: "हमर योजना", m_nav_home: "घर", m_nav_plan: "योजना", m_nav_saved: "राखल योजना", choose_lang: "अपन भाषा चुना", offline_badge: "बिना नेट के उपलब्ध • फोन में राखल हई", saved_heading: "हमर राखल खेती के योजना", btn_new_plan: "नया योजना बनावा", btn_open: "योजना खोला" }
-      };
-
-      const toggleBtn = document.getElementById("lang-toggle-btn");
-      const langPanel = document.getElementById("lang-panel");
-      const currentLangLabel = document.getElementById("current-lang-label");
-      const langNames = { en: "English", hi: "हिन्दी", bho: "भोजपुरी", mai: "मैथिली", mag: "मगही" };
-
-      function applyLanguage(lang) {
-        const dict = TRANSLATIONS[lang] || TRANSLATIONS.en;
-        currentLangLabel.textContent = langNames[lang] || "English";
-        document.querySelectorAll("[data-i18n]").forEach((el) => {
-          const key = el.getAttribute("data-i18n");
-          if (dict[key]) el.textContent = dict[key];
-        });
-        try { localStorage.setItem("fasalbudget_lang", lang); } catch (e) {}
-      }
-
-      toggleBtn.addEventListener("click", () => {
-        const isHidden = langPanel.hasAttribute("hidden");
-        if (isHidden) { langPanel.removeAttribute("hidden"); toggleBtn.setAttribute("aria-expanded", "true"); }
-        else { langPanel.setAttribute("hidden", ""); toggleBtn.setAttribute("aria-expanded", "false"); }
-      });
-      document.querySelectorAll(".lang-option").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          applyLanguage(btn.getAttribute("data-lang"));
-          langPanel.setAttribute("hidden", "");
-          toggleBtn.setAttribute("aria-expanded", "false");
-        });
-      });
-      try {
-        const savedLang = localStorage.getItem("fasalbudget_lang");
-        if (savedLang && TRANSLATIONS[savedLang]) applyLanguage(savedLang);
-      } catch (e) {}
-    })();
-  </script>
-
-
+  <script type="module" src="/js/myPlans.js"></script>
+  <script type="module" src="/js/pwa.js"></script>
 </body></html>

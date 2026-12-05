@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    font-family: "Noto Sans", "Noto Sans Devanagari", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+}
+
+@media print {
+  header,
+  nav,
+  button,
+  #lang-panel,
+  #connectivity-pill,
+  #sim-section-controls,
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  main {
+    max-width: 100% !important;
+    padding: 0 !important;
+    gap: 16px !important;
+  }
+
+  section,
+  article {
+    break-inside: avoid;
+    border-color: #cccccc !important;
+    box-shadow: none !important;
+  }
+
+  input {
+    border: none !important;
+    background: transparent !important;
+    padding: 0 !important;
+  }
+
+  .print-only-header {
+    display: block !important;
+  }
+}

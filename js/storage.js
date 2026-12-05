@@ -111,6 +111,12 @@ export function saveLanguage(lang) {
   } catch {
     // Ignore storage errors
   }
+  if (typeof document !== 'undefined') {
+    document.documentElement.lang = lang;
+  }
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(new CustomEvent('fasalbudget:langchange', { detail: { lang } }));
+  }
 }
 
 export function saveSelectedCrop(selection) {
@@ -177,8 +183,55 @@ export function savePlanToSavedList(plan) {
   try {
     const existing = JSON.parse(localStorage.getItem(PLANS_STORAGE_KEY) || '[]');
     const list = Array.isArray(existing) ? existing : [];
-    const filtered = list.filter((item) => item?.planId !== plan.planId);
+    const id = plan.planId || plan.id;
+    const filtered = list.filter((item) => (item?.planId || item?.id) !== id);
     const updated = [plan, ...filtered].slice(0, 20);
+    localStorage.setItem(PLANS_STORAGE_KEY, JSON.stringify(updated));
+    return updated;
+  } catch {
+    return [];
+  }
+}
+
+export function getSavedPlans() {
+  try {
+    const raw = localStorage.getItem(PLANS_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return parsed.filter((p) => p && typeof p === 'object' && (p.planId || p.id));
+  } catch {
+    return [];
+  }
+}
+
+export function duplicateSavedPlan(planId) {
+  const list = getSavedPlans();
+  const original = list.find((item) => String(item?.planId || item?.id) === String(planId));
+  if (!original) return list;
+  const newId = `plan_${Date.now()}_${Math.floor(Math.random() * 1000)}`;
+  const copy = {
+    ...JSON.parse(JSON.stringify(original)),
+    planId: newId,
+    id: newId,
+    title: `${original.title || 'Farming Plan'} (Copy)`,
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+    savedAt: new Date().toLocaleDateString('en-IN')
+  };
+  const updated = [copy, ...list].slice(0, 20);
+  try {
+    localStorage.setItem(PLANS_STORAGE_KEY, JSON.stringify(updated));
+  } catch {
+    // Ignore storage errors
+  }
+  return updated;
+}
+
+export function deleteSavedPlan(planId) {
+  try {
+    const list = getSavedPlans();
+    const updated = list.filter((item) => String(item?.planId || item?.id) !== String(planId));
     localStorage.setItem(PLANS_STORAGE_KEY, JSON.stringify(updated));
     return updated;
   } catch {

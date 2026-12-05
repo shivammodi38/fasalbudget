@@ -32,11 +32,11 @@ try {
     if (resp && resp.status() === 200) pass(`Load ${p}`, 'HTTP 200');
     else fail(`Load ${p}`, `HTTP ${resp ? resp.status() : 'no response'}`);
 
-    for (const width of [360, 390]) {
+    for (const width of [360, 390, 768, 1440]) {
       await page.setViewportSize({ width, height: 844 });
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
-      if (!overflow) pass(`Mobile no-overflow ${p} (${width}px)`);
-      else fail(`Mobile no-overflow ${p} (${width}px)`, 'Horizontal overflow detected');
+      if (!overflow) pass(`Responsive no-overflow ${p} (${width}px)`);
+      else fail(`Responsive no-overflow ${p} (${width}px)`, 'Horizontal overflow detected');
     }
     await page.setViewportSize({ width: 1280, height: 800 });
   }
@@ -168,15 +168,96 @@ try {
     fail('Save Plan Offline stores in fasalbudget_plans', `count=${savedPlansCount}`);
   }
 
-  // 6. Language persistence across farming-plan.html
+  // 5b. Saved Plans management on my-plans.html (Open, Duplicate, Compare 2 plans, Delete with confirm, Empty state, Corrupted storage)
+  await page.goto(`${BASE_URL}/my-plans.html`, { waitUntil: 'networkidle' });
+  await page.waitForSelector('#plans-grid article');
+
+  // Open Plan
+  await Promise.all([
+    page.waitForURL('**/farming-plan.html'),
+    page.locator('.open-plan-btn').first().click()
+  ]);
+  await page.waitForSelector('#scenarios-grid article');
+  const hasPrintBtn = await page.isVisible('#print-plan-btn');
+  if (hasPrintBtn) pass('Open Plan restores saved plan & Print My Plan button visible');
+  else fail('Print My Plan button missing');
+
+  // Duplicate & Compare 2 plans
+  await page.goto(`${BASE_URL}/my-plans.html`, { waitUntil: 'networkidle' });
+  await page.locator('.dup-plan-btn').first().click();
+  const afterDupCount = await page.locator('#plans-grid article').count();
+  if (afterDupCount >= 2) pass('Duplicate Plan creates unique copy', `count=${afterDupCount}`);
+  else fail('Duplicate Plan creates unique copy', `count=${afterDupCount}`);
+
+  const checkboxes = page.locator('.compare-plan-checkbox');
+  await checkboxes.nth(0).check();
+  await checkboxes.nth(1).check();
+  const compareVisible = await page.isVisible('#compare-plans-section table');
+  if (compareVisible) pass('Compare two saved plans renders comparison table');
+  else fail('Compare two saved plans renders comparison table');
+
+  // Delete all plans with inline confirmation -> empty state
+  while ((await page.locator('#plans-grid article').count()) > 0) {
+    await page.locator('.delete-plan-btn').first().click();
+    await page.locator('.confirm-delete-btn').first().click();
+  }
+  const emptyText = await page.textContent('#plans-grid');
+  if (emptyText && emptyText.includes('You have not saved any farming plans yet.')) {
+    pass('Delete Plan & Empty State verified');
+  } else {
+    fail('Empty State text mismatch', emptyText);
+  }
+
+  // Corrupted LocalStorage handling
+  await page.evaluate(() => localStorage.setItem('fasalbudget_plans', 'CORRUPTED{JSON'));
+  await page.reload({ waitUntil: 'networkidle' });
+  const recoveredText = await page.textContent('#plans-grid');
+  if (recoveredText && recoveredText.includes('You have not saved any farming plans yet.')) {
+    pass('Corrupted LocalStorage handled gracefully');
+  } else {
+    fail('Corrupted LocalStorage handling failed');
+  }
+
+  // 5c. Service Worker, Connectivity Indicator & Offline Mode verification
+  const swReady = await page.evaluate(async () => {
+    if (!('serviceWorker' in navigator)) return false;
+    const reg = await navigator.serviceWorker.ready;
+    return Boolean(reg && reg.active);
+  });
+  if (swReady) pass('Service Worker active for offline support');
+  else fail('Service Worker active for offline support');
+
+  // Warm cache on find-crop & farming-plan, then go offline
+  await page.goto(`${BASE_URL}/find-crop.html`, { waitUntil: 'networkidle' });
+  await page.goto(`${BASE_URL}/farming-plan.html`, { waitUntil: 'networkidle' });
+  await context.setOffline(true);
+  await page.goto(`${BASE_URL}/find-crop.html`, { waitUntil: 'domcontentloaded' });
+  await page.waitForSelector('#crops-reference-grid article');
+  const offlineCards = await page.locator('#crops-reference-grid article').count();
+  await page.goto(`${BASE_URL}/farming-plan.html`, { waitUntil: 'domcontentloaded' });
+  await page.waitForSelector('#scenarios-grid article');
+  const offlineScenarios = await page.locator('#scenarios-grid article').count();
+  if (offlineCards >= 1 && offlineScenarios === 3) {
+    pass('Offline mode: ML recommendations & financial calculators work offline', `cards=${offlineCards}, scenarios=${offlineScenarios}`);
+  } else {
+    fail('Offline mode failed', `cards=${offlineCards}, scenarios=${offlineScenarios}`);
+  }
+  await context.setOffline(false);
+
+  // 6. Language persistence across all 5 pages
+  await page.goto(`${BASE_URL}/farming-plan.html`, { waitUntil: 'networkidle' });
   await page.click('#lang-toggle-btn');
   await page.click('button.lang-option[data-lang="hi"]');
   await page.reload({ waitUntil: 'networkidle' });
   const hiHeading = await page.textContent('h1[data-i18n="plan_heading"]');
-  if (hiHeading && hiHeading.includes('खेती की योजना')) {
-    pass('Hindi language persistence on farming-plan.html', hiHeading.trim());
+  await page.goto(`${BASE_URL}/my-plans.html`, { waitUntil: 'networkidle' });
+  const myPlansHi = await page.textContent('h1[data-i18n="saved_heading"]');
+  await page.goto(`${BASE_URL}/index.html`, { waitUntil: 'networkidle' });
+  const homeLang = await page.evaluate(() => localStorage.getItem('fasalbudget_lang'));
+  if (hiHeading && hiHeading.includes('खेती की योजना') && myPlansHi && myPlansHi.includes('सहेजी गई') && homeLang === 'hi') {
+    pass('Hindi language persistence across pages', `${hiHeading.trim()} / ${myPlansHi.trim()}`);
   } else {
-    fail('Hindi language persistence on farming-plan.html', hiHeading);
+    fail('Hindi language persistence across pages', `${hiHeading} / ${myPlansHi} / ${homeLang}`);
   }
 
   if (pageErrors.length === 0) {

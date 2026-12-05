@@ -35,6 +35,7 @@ const TRANSLATIONS = {
     choose_lang: 'Choose your language',
     plan_heading: 'Your farming plan is ready.',
     btn_save: 'Save Plan Offline',
+    btn_print: 'Print My Plan',
     sec_money: 'Section A — Your money',
     sec_land: 'Section B — Your land',
     sec_buy: 'Section C — What you need to buy',
@@ -64,6 +65,7 @@ const TRANSLATIONS = {
     choose_lang: 'अपनी भाषा चुनें',
     plan_heading: 'आपकी खेती की योजना तैयार है।',
     btn_save: 'योजना ऑफलाइन सहेजें',
+    btn_print: 'योजना प्रिंट करें',
     sec_money: 'भाग क — आपका पैसा',
     sec_land: 'भाग ख — आपकी जमीन',
     sec_buy: 'भाग ग — आपको क्या खरीदना है',
@@ -658,6 +660,10 @@ async function initFarmingPlan() {
     await persistCurrentPlanRecord(true);
     const btnTxt = document.getElementById('save-btn-text');
     if (btnTxt) btnTxt.textContent = 'Saved for Offline Use';
+  });
+
+  document.getElementById('print-plan-btn')?.addEventListener('click', () => {
+    window.print();
   });
 
   // Section F: Live Weather & Environmental Vulnerability
