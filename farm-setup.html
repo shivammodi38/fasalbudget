@@ -1,0 +1,296 @@
+<!DOCTYPE html><html lang="en" class="overflow-x-hidden"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tell Us About Your Farm — FasalBudget</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&amp;family=Noto+Sans+Devanagari:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    body { font-family: "Noto Sans", "Noto Sans Devanagari", sans-serif; }
+    [hidden] { display: none !important; }
+  </style>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <meta name="theme-color" content="#1B5E20">
+  <script type="module" crossorigin src="./assets/farmSetup-Dk_DFW_G.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/pwa-CkhTyudz.js">
+  <link rel="stylesheet" crossorigin href="./assets/pwa-B_qfaefD.css">
+</head>
+<body class="bg-surface text-on-surface font-body antialiased overflow-x-hidden">
+  <div class="min-h-[1024px] flex flex-col pb-24 md:pb-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top Header Navigation (shared shell) -->
+    <header class="sticky top-0 z-30 bg-surface-card border-b border-outline-variant">
+      <div class="max-w-6xl mx-auto px-4 md:px-6 h-20 flex items-center justify-between gap-4">
+        <a href="./index.html" class="flex items-center gap-3 shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded">
+          <span class="w-11 h-11 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-2xl" aria-hidden="true">agriculture</span>
+          </span>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-lg" class="font-title text-title-lg text-primary leading-tight">FasalBudget</span>
+            <span data-i18n="tagline" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Plan Smart. Grow Better.</span>
+          </div>
+        </a>
+
+        <nav aria-label="Main navigation" class="hidden md:flex items-center gap-2">
+          <a href="./index.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded text-on-surface hover:bg-primary-container hover:text-on-primary-container font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">home</span>
+            <span data-i18n="nav_home" data-design-text-token="label-lg">Home</span>
+          </a>
+          <a href="./farm-setup.html" aria-current="page" class="inline-flex items-center gap-2 px-4 py-2.5 rounded bg-primary-container text-on-primary-container font-label text-label-lg">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">edit_note</span>
+            <span data-i18n="nav_plan" data-design-text-token="label-lg">Make a Farm Plan</span>
+          </a>
+          <a href="./my-plans.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded text-on-surface hover:bg-primary-container hover:text-on-primary-container font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">folder_open</span>
+            <span data-i18n="nav_my_plans" data-design-text-token="label-lg">My Plans</span>
+          </a>
+        </nav>
+
+        <div class="relative">
+          <button id="lang-toggle-btn" type="button" aria-expanded="false" aria-controls="lang-panel" class="inline-flex items-center gap-2 min-h-[48px] px-4 py-2 rounded border-2 border-primary bg-surface-card text-primary hover:bg-primary-container font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">translate</span>
+            <span id="current-lang-label" data-design-text-token="label-lg">English</span>
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">expand_more</span>
+          </button>
+
+          <div id="lang-panel" hidden role="region" aria-label="Choose language" class="absolute right-0 mt-2 w-64 bg-surface-card border-2 border-primary rounded-lg p-3 z-40 flex flex-col gap-1.5">
+            <p data-i18n="choose_lang" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant px-2 py-1">Choose your language</p>
+            <button type="button" data-lang="en" class="lang-option w-full text-left px-3 py-3 rounded flex items-center justify-between bg-primary-container text-on-primary-container font-label text-label-lg"><span>English</span><span class="text-label-md">Default</span></button>
+            <button type="button" data-lang="hi" class="lang-option w-full text-left px-3 py-3 rounded flex items-center justify-between hover:bg-primary-container text-on-surface font-label text-label-lg"><span>हिन्दी</span><span class="text-label-md text-on-surface-variant">Hindi</span></button>
+            <button type="button" data-lang="bho" class="lang-option w-full text-left px-3 py-3 rounded flex items-center justify-between hover:bg-primary-container text-on-surface font-label text-label-lg"><span>भोजपुरी</span><span class="text-label-md text-on-surface-variant">Bhojpuri</span></button>
+            <button type="button" data-lang="mai" class="lang-option w-full text-left px-3 py-3 rounded flex items-center justify-between hover:bg-primary-container text-on-surface font-label text-label-lg"><span>मैथिली</span><span class="text-label-md text-on-surface-variant">Maithili</span></button>
+            <button type="button" data-lang="mag" class="lang-option w-full text-left px-3 py-3 rounded flex items-center justify-between hover:bg-primary-container text-on-surface font-label text-label-lg"><span>मगही</span><span class="text-label-md text-on-surface-variant">Magahi</span></button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Guided Step-by-Step Form -->
+    <main class="flex-1 max-w-3xl w-full mx-auto px-4 md:px-6 py-8 md:py-10 flex flex-col gap-6">
+      <!-- Progress Indicator -->
+      <div class="flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-2">
+          <span id="step-counter" data-design-text-token="label-lg" class="font-label text-label-lg text-primary tabular-nums">Question 1 of 9</span>
+          <span id="selected-summary" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Nalanda • 3 acres • ₹50,000</span>
+        </div>
+        <div class="w-full h-3 rounded-full bg-light-green overflow-hidden border border-outline-variant">
+          <div id="progress-bar" class="h-full bg-primary transition-all duration-surface-enter" style="width: 11.11%;"></div>
+        </div>
+      </div>
+
+      <!-- Single Question Container -->
+      <section class="bg-surface-card border-2 border-outline-variant rounded-xl p-6 md:p-8 flex flex-col gap-6">
+        <!-- Q1: District (38 Bihar districts) -->
+        <div data-step="1" class="step-pane flex flex-col gap-5">
+          <h1 data-i18n="q1_title" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">Where is your farm?</h1>
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-2">
+            <span data-i18n="q1_hint" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant">Tap your district in Bihar or type its name</span>
+            <div class="relative flex items-center">
+              <span aria-hidden="true" class="material-symbols-outlined absolute left-4 text-on-surface-variant text-xl">search</span>
+              <input id="district-search" type="search" placeholder="Search district (e.g. Nalanda, Patna, Gaya)" class="w-full min-h-[56px] pl-12 pr-4 py-3 rounded bg-surface text-on-surface border-2 border-outline-variant focus:border-primary focus:ring-0 font-body text-body-lg">
+            </div>
+          </label>
+          <div id="district-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3 max-h-80 overflow-y-auto pr-1"></div>
+        </div>
+
+        <!-- Q2: Land Area -->
+        <div data-step="2" hidden class="step-pane flex flex-col gap-6">
+          <h1 data-i18n="q2_title" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">How much land do you have?</h1>
+          <p data-i18n="q2_hint" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant">Enter your land area in acres using the plus and minus buttons.</p>
+          <div class="flex items-center justify-center gap-4 py-4">
+            <button id="land-minus" type="button" aria-label="Decrease land area" class="w-16 h-16 rounded-lg bg-primary-container text-on-primary-container border-2 border-primary flex items-center justify-center hover:bg-primary hover:text-on-primary transition-colors">
+              <span class="material-symbols-outlined text-3xl" aria-hidden="true">remove</span>
+            </button>
+            <div class="flex flex-col items-center min-w-[140px]">
+              <input id="land-input" type="number" step="0.5" min="0.5" max="50" value="3" class="w-32 text-center min-h-[64px] rounded bg-surface text-on-surface border-2 border-outline-variant font-display text-headline-lg tabular-nums">
+              <span data-i18n="acres_unit" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant mt-1">Acres</span>
+            </div>
+            <button id="land-plus" type="button" aria-label="Increase land area" class="w-16 h-16 rounded-lg bg-primary-container text-on-primary-container border-2 border-primary flex items-center justify-center hover:bg-primary hover:text-on-primary transition-colors">
+              <span class="material-symbols-outlined text-3xl" aria-hidden="true">add</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Q3: Budget -->
+        <div data-step="3" hidden class="step-pane flex flex-col gap-6">
+          <h1 data-i18n="q3_title" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">How much money can you spend on farming?</h1>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            <button type="button" data-budget="10000" class="budget-chip min-h-[56px] px-4 py-3 rounded-lg border-2 border-outline-variant bg-surface text-on-surface font-title text-title-lg tabular-nums hover:border-primary">₹10,000</button>
+            <button type="button" data-budget="25000" class="budget-chip min-h-[56px] px-4 py-3 rounded-lg border-2 border-outline-variant bg-surface text-on-surface font-title text-title-lg tabular-nums hover:border-primary">₹25,000</button>
+            <button type="button" data-budget="50000" class="budget-chip min-h-[56px] px-4 py-3 rounded-lg border-2 border-primary bg-primary-container text-on-primary-container font-title text-title-lg tabular-nums">₹50,000</button>
+            <button type="button" data-budget="100000" class="budget-chip min-h-[56px] px-4 py-3 rounded-lg border-2 border-outline-variant bg-surface text-on-surface font-title text-title-lg tabular-nums hover:border-primary">₹1,00,000</button>
+            <button type="button" data-budget="other" class="budget-chip min-h-[56px] px-4 py-3 rounded-lg border-2 border-outline-variant bg-surface text-on-surface font-title text-title-md hover:border-primary sm:col-span-2">Other amount</button>
+          </div>
+          <label class="flex flex-col gap-2">
+            <span data-i18n="q3_input_label" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant">Amount in Rupees (₹)</span>
+            <input id="budget-input" type="number" inputmode="numeric" value="50000" min="1000" step="1000" class="w-full min-h-14 px-4 py-3 rounded bg-surface text-on-surface border-2 border-outline-variant focus:border-primary font-display text-headline-md tabular-nums">
+          </label>
+        </div>
+
+        <!-- Q4: Season -->
+        <div data-step="4" hidden class="step-pane flex flex-col gap-5">
+          <h1 data-i18n="q4_title" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">When are you planning to grow your crop?</h1>
+          <div class="grid grid-cols-1 gap-4">
+            <button type="button" data-group="season" data-val="kharif" class="choice-card p-5 rounded-lg border-2 border-outline-variant bg-surface text-left flex items-center gap-4 hover:border-primary">
+              <span class="w-14 h-14 rounded-lg bg-primary-container text-on-primary-container flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-3xl" aria-hidden="true">rainy</span></span>
+              <div><span class="block font-title text-title-lg text-on-surface">Kharif — Rainy season</span><span class="block font-body text-body-md text-on-surface-variant">June to October (Monsoon)</span></div>
+            </button>
+            <button type="button" data-group="season" data-val="rabi" class="choice-card p-5 rounded-lg border-2 border-primary bg-primary-container text-left flex items-center gap-4">
+              <span class="w-14 h-14 rounded-lg bg-primary text-on-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-3xl" aria-hidden="true">ac_unit</span></span>
+              <div><span class="block font-title text-title-lg text-on-primary-container">Rabi — Winter season</span><span class="block font-body text-body-md text-on-primary-container">November to March</span></div>
+            </button>
+            <button type="button" data-group="season" data-val="zaid" class="choice-card p-5 rounded-lg border-2 border-outline-variant bg-surface text-left flex items-center gap-4 hover:border-primary">
+              <span class="w-14 h-14 rounded-lg bg-harvest-container text-on-harvest-container flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-3xl" aria-hidden="true">wb_sunny</span></span>
+              <div><span class="block font-title text-title-lg text-on-surface">Zaid — Summer season</span><span class="block font-body text-body-md text-on-surface-variant">March to June</span></div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Q5: Soil Type -->
+        <div data-step="5" hidden class="step-pane flex flex-col gap-5">
+          <h1 data-i18n="q5_title" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">What kind of soil do you have?</h1>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <button type="button" data-group="soil" data-val="sandy" class="choice-card p-5 rounded-lg border-2 border-outline-variant bg-surface text-left flex items-center gap-4 hover:border-primary">
+              <span class="w-12 h-12 rounded-lg bg-harvest-container text-on-harvest-container flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-2xl" aria-hidden="true">grain</span></span>
+              <span class="font-title text-title-lg text-on-surface">Sandy soil</span>
+            </button>
+            <button type="button" data-group="soil" data-val="clay" class="choice-card p-5 rounded-lg border-2 border-outline-variant bg-surface text-left flex items-center gap-4 hover:border-primary">
+              <span class="w-12 h-12 rounded-lg bg-primary-container text-on-primary-container flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-2xl" aria-hidden="true">layers</span></span>
+              <span class="font-title text-title-lg text-on-surface">Clay soil</span>
+            </button>
+            <button type="button" data-group="soil" data-val="loamy" class="choice-card p-5 rounded-lg border-2 border-primary bg-primary-container text-left flex items-center gap-4">
+              <span class="w-12 h-12 rounded-lg bg-primary text-on-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-2xl" aria-hidden="true">landscape</span></span>
+              <span class="font-title text-title-lg text-on-primary-container">Loamy soil</span>
+            </button>
+            <button type="button" data-group="soil" data-val="unknown" class="choice-card p-5 rounded-lg border-2 border-outline-variant bg-surface text-left flex items-center gap-4 hover:border-primary">
+              <span class="w-12 h-12 rounded-lg bg-light-green text-on-surface-variant flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-2xl" aria-hidden="true">help</span></span>
+              <span class="font-title text-title-lg text-on-surface">I don&#39;t know</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Q6: Water Availability -->
+        <div data-step="6" hidden class="step-pane flex flex-col gap-5">
+          <h1 data-i18n="q6_title" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">How much water is available?</h1>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <button type="button" data-group="water" data-val="less" class="choice-card p-5 rounded-lg border-2 border-outline-variant bg-surface text-left flex items-center gap-4 hover:border-primary">
+              <span class="w-12 h-12 rounded-lg bg-harvest-container text-on-harvest-container flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-2xl" aria-hidden="true">water_drop</span></span>
+              <span class="font-title text-title-lg text-on-surface">Less water</span>
+            </button>
+            <button type="button" data-group="water" data-val="enough" class="choice-card p-5 rounded-lg border-2 border-primary bg-primary-container text-left flex items-center gap-4">
+              <span class="w-12 h-12 rounded-lg bg-primary text-on-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-2xl" aria-hidden="true">opacity</span></span>
+              <span class="font-title text-title-lg text-on-primary-container">Enough water</span>
+            </button>
+            <button type="button" data-group="water" data-val="plenty" class="choice-card p-5 rounded-lg border-2 border-outline-variant bg-surface text-left flex items-center gap-4 hover:border-primary">
+              <span class="w-12 h-12 rounded-lg bg-primary-container text-on-primary-container flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-2xl" aria-hidden="true">waves</span></span>
+              <span class="font-title text-title-lg text-on-surface">Plenty of water</span>
+            </button>
+            <button type="button" data-group="water" data-val="unknown" class="choice-card p-5 rounded-lg border-2 border-outline-variant bg-surface text-left flex items-center gap-4 hover:border-primary">
+              <span class="w-12 h-12 rounded-lg bg-light-green text-on-surface-variant flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-2xl" aria-hidden="true">help</span></span>
+              <span class="font-title text-title-lg text-on-surface">I don&#39;t know</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Q7: Flooding / Waterlogging -->
+        <div data-step="7" hidden class="step-pane flex flex-col gap-5">
+          <h1 data-i18n="q7_title" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">Does your field experience flooding or waterlogging?</h1>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <button type="button" data-group="flood" data-val="yes" class="choice-card p-5 rounded-lg border-2 border-outline-variant bg-surface text-left flex items-center gap-4 hover:border-primary">
+              <span class="w-12 h-12 rounded-lg bg-error-container text-on-error-container flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-2xl" aria-hidden="true">flood</span></span>
+              <span class="font-title text-title-lg text-on-surface">Yes</span>
+            </button>
+            <button type="button" data-group="flood" data-val="no" class="choice-card p-5 rounded-lg border-2 border-primary bg-primary-container text-left flex items-center gap-4">
+              <span class="w-12 h-12 rounded-lg bg-primary text-on-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-2xl" aria-hidden="true">check_circle</span></span>
+              <span class="font-title text-title-lg text-on-primary-container">No</span>
+            </button>
+            <button type="button" data-group="flood" data-val="sometimes" class="choice-card p-5 rounded-lg border-2 border-outline-variant bg-surface text-left flex items-center gap-4 hover:border-primary">
+              <span class="w-12 h-12 rounded-lg bg-harvest-container text-on-harvest-container flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-2xl" aria-hidden="true">warning</span></span>
+              <span class="font-title text-title-lg text-on-surface">Sometimes</span>
+            </button>
+            <button type="button" data-group="flood" data-val="unknown" class="choice-card p-5 rounded-lg border-2 border-outline-variant bg-surface text-left flex items-center gap-4 hover:border-primary">
+              <span class="w-12 h-12 rounded-lg bg-light-green text-on-surface-variant flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-2xl" aria-hidden="true">help</span></span>
+              <span class="font-title text-title-lg text-on-surface">I don&#39;t know</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Q8: Rainwater Drainage -->
+        <div data-step="8" hidden class="step-pane flex flex-col gap-5">
+          <h1 data-i18n="q8_title" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">How well does rainwater drain from your field?</h1>
+          <div class="grid grid-cols-1 gap-4">
+            <button type="button" data-group="drainage" data-val="quick" class="choice-card p-5 rounded-lg border-2 border-primary bg-primary-container text-left flex items-center gap-4">
+              <span class="w-12 h-12 rounded-lg bg-primary text-on-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-2xl" aria-hidden="true">bolt</span></span>
+              <span class="font-title text-title-lg text-on-primary-container">Water drains quickly</span>
+            </button>
+            <button type="button" data-group="drainage" data-val="moderate" class="choice-card p-5 rounded-lg border-2 border-outline-variant bg-surface text-left flex items-center gap-4 hover:border-primary">
+              <span class="w-12 h-12 rounded-lg bg-harvest-container text-on-harvest-container flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-2xl" aria-hidden="true">schedule</span></span>
+              <span class="font-title text-title-lg text-on-surface">Water stays for some time</span>
+            </button>
+            <button type="button" data-group="drainage" data-val="slow" class="choice-card p-5 rounded-lg border-2 border-outline-variant bg-surface text-left flex items-center gap-4 hover:border-primary">
+              <span class="w-12 h-12 rounded-lg bg-error-container text-on-error-container flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-2xl" aria-hidden="true">water</span></span>
+              <span class="font-title text-title-lg text-on-surface">Water stays for several days</span>
+            </button>
+            <button type="button" data-group="drainage" data-val="unknown" class="choice-card p-5 rounded-lg border-2 border-outline-variant bg-surface text-left flex items-center gap-4 hover:border-primary">
+              <span class="w-12 h-12 rounded-lg bg-light-green text-on-surface-variant flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-2xl" aria-hidden="true">help</span></span>
+              <span class="font-title text-title-lg text-on-surface">I don&#39;t know</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Q9: Main Farming Goal -->
+        <div data-step="9" hidden class="step-pane flex flex-col gap-5">
+          <h1 data-i18n="q9_title" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">What is your main farming goal?</h1>
+          <div class="grid grid-cols-1 gap-4">
+            <button type="button" data-group="goal" data-val="less-risk" class="choice-card p-5 rounded-lg border-2 border-outline-variant bg-surface text-left flex items-center gap-4 hover:border-primary">
+              <span class="w-14 h-14 rounded-lg bg-primary-container text-on-primary-container flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-3xl" aria-hidden="true">shield</span></span>
+              <div><span class="block font-title text-title-lg text-on-surface">Less risk</span><span class="block font-body text-body-md text-on-surface-variant">Safe crops with steady results</span></div>
+            </button>
+            <button type="button" data-group="goal" data-val="balanced" class="choice-card p-5 rounded-lg border-2 border-primary bg-primary-container text-left flex items-center gap-4">
+              <span class="w-14 h-14 rounded-lg bg-primary text-on-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-3xl" aria-hidden="true">balance</span></span>
+              <div><span class="block font-title text-title-lg text-on-primary-container">Balanced farming</span><span class="block font-body text-body-md text-on-primary-container">Good mix of safety and earnings</span></div>
+            </button>
+            <button type="button" data-group="goal" data-val="profit" class="choice-card p-5 rounded-lg border-2 border-outline-variant bg-surface text-left flex items-center gap-4 hover:border-primary">
+              <span class="w-14 h-14 rounded-lg bg-harvest-container text-on-harvest-container flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-3xl" aria-hidden="true">trending_up</span></span>
+              <div><span class="block font-title text-title-lg text-on-surface">Better potential profit</span><span class="block font-body text-body-md text-on-surface-variant">Higher earnings if weather is good</span></div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Back / Next Footer -->
+        <div class="pt-4 border-t border-outline-variant flex items-center justify-between gap-4">
+          <button id="prev-btn" type="button" disabled class="inline-flex items-center justify-center gap-2 min-h-14 px-6 py-3 rounded border-2 border-outline-variant bg-surface-card text-on-surface-variant disabled:bg-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">arrow_back</span>
+            <span data-i18n="btn_back" data-design-text-token="label-lg">Back</span>
+          </button>
+
+          <button id="next-btn" type="button" class="inline-flex items-center justify-center gap-2 min-h-14 px-8 py-3 rounded bg-primary text-on-primary hover:bg-primary-dark font-label text-label-lg">
+            <span id="next-label" data-i18n="btn_next" data-design-text-token="label-lg">Next</span>
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">arrow_forward</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav aria-label="Mobile navigation" class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-surface-card border-t-2 border-outline-variant grid grid-cols-3 h-20">
+      <a href="./index.html" class="flex flex-col items-center justify-center gap-1 text-on-surface-variant hover:text-primary font-label text-label-md">
+        <span class="material-symbols-outlined text-2xl" aria-hidden="true">home</span>
+        <span data-i18n="m_nav_home" data-design-text-token="label-md">Home</span>
+      </a>
+      <a href="./farm-setup.html" aria-current="page" class="flex flex-col items-center justify-center gap-1 text-primary bg-primary-container font-label text-label-md">
+        <span class="material-symbols-outlined text-2xl" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">edit_note</span>
+        <span data-i18n="m_nav_plan" data-design-text-token="label-md">Plan</span>
+      </a>
+      <a href="./my-plans.html" class="flex flex-col items-center justify-center gap-1 text-on-surface-variant hover:text-primary font-label text-label-md">
+        <span class="material-symbols-outlined text-2xl" aria-hidden="true">folder_open</span>
+        <span data-i18n="m_nav_saved" data-design-text-token="label-md">Saved Plans</span>
+      </a>
+    </nav>
+  </div>
+
+
+
+</body></html>

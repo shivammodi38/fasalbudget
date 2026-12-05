@@ -1,0 +1,114 @@
+<!DOCTYPE html><html lang="en" class="overflow-x-hidden"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Plans (Saved Offline) — FasalBudget</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&amp;family=Noto+Sans+Devanagari:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    body { font-family: "Noto Sans", "Noto Sans Devanagari", sans-serif; }
+    [hidden] { display: none !important; }
+  </style>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <meta name="theme-color" content="#1B5E20">
+  <script type="module" crossorigin src="./assets/myPlans-Cb2qzMsY.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/pwa-CkhTyudz.js">
+  <link rel="stylesheet" crossorigin href="./assets/pwa-B_qfaefD.css">
+</head>
+<body class="bg-surface text-on-surface font-body antialiased overflow-x-hidden">
+  <div class="min-h-[1024px] flex flex-col pb-24 md:pb-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top Header Navigation (shared shell) -->
+    <header class="sticky top-0 z-30 bg-surface-card border-b border-outline-variant">
+      <div class="max-w-6xl mx-auto px-4 md:px-6 h-20 flex items-center justify-between gap-4">
+        <a href="./index.html" class="flex items-center gap-3 shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded">
+          <span class="w-11 h-11 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-2xl" aria-hidden="true">agriculture</span>
+          </span>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-lg" class="font-title text-title-lg text-primary leading-tight">FasalBudget</span>
+            <span data-i18n="tagline" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Plan Smart. Grow Better.</span>
+          </div>
+        </a>
+
+        <nav aria-label="Main navigation" class="hidden md:flex items-center gap-2">
+          <a href="./index.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded text-on-surface hover:bg-primary-container hover:text-on-primary-container font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">home</span>
+            <span data-i18n="nav_home" data-design-text-token="label-lg">Home</span>
+          </a>
+          <a href="./farm-setup.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded text-on-surface hover:bg-primary-container hover:text-on-primary-container font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">edit_note</span>
+            <span data-i18n="nav_plan" data-design-text-token="label-lg">Make a Farm Plan</span>
+          </a>
+          <a href="./my-plans.html" aria-current="page" class="inline-flex items-center gap-2 px-4 py-2.5 rounded bg-primary-container text-on-primary-container font-label text-label-lg">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">folder_open</span>
+            <span data-i18n="nav_my_plans" data-design-text-token="label-lg">My Plans</span>
+          </a>
+        </nav>
+
+        <div class="relative">
+          <button id="lang-toggle-btn" type="button" aria-expanded="false" aria-controls="lang-panel" class="inline-flex items-center gap-2 min-h-[48px] px-4 py-2 rounded border-2 border-primary bg-surface-card text-primary hover:bg-primary-container font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">translate</span>
+            <span id="current-lang-label" data-design-text-token="label-lg">English</span>
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">expand_more</span>
+          </button>
+
+          <div id="lang-panel" hidden role="region" aria-label="Choose language" class="absolute right-0 mt-2 w-64 bg-surface-card border-2 border-primary rounded-lg p-3 z-40 flex flex-col gap-1.5">
+            <p data-i18n="choose_lang" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant px-2 py-1">Choose your language</p>
+            <button type="button" data-lang="en" class="lang-option w-full text-left px-3 py-3 rounded flex items-center justify-between bg-primary-container text-on-primary-container font-label text-label-lg"><span>English</span><span class="text-label-md">Default</span></button>
+            <button type="button" data-lang="hi" class="lang-option w-full text-left px-3 py-3 rounded flex items-center justify-between hover:bg-primary-container text-on-surface font-label text-label-lg"><span>हिन्दी</span><span class="text-label-md text-on-surface-variant">Hindi</span></button>
+            <button type="button" data-lang="bho" class="lang-option w-full text-left px-3 py-3 rounded flex items-center justify-between hover:bg-primary-container text-on-surface font-label text-label-lg"><span>भोजपुरी</span><span class="text-label-md text-on-surface-variant">Bhojpuri</span></button>
+            <button type="button" data-lang="mai" class="lang-option w-full text-left px-3 py-3 rounded flex items-center justify-between hover:bg-primary-container text-on-surface font-label text-label-lg"><span>मैथिली</span><span class="text-label-md text-on-surface-variant">Maithili</span></button>
+            <button type="button" data-lang="mag" class="lang-option w-full text-left px-3 py-3 rounded flex items-center justify-between hover:bg-primary-container text-on-surface font-label text-label-lg"><span>मगही</span><span class="text-label-md text-on-surface-variant">Magahi</span></button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 md:px-6 py-8 md:py-10 flex flex-col gap-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="flex flex-col gap-2">
+          <span class="inline-flex items-center gap-2 self-start px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-md">
+            <span class="material-symbols-outlined text-base" aria-hidden="true">offline_pin</span>
+            <span data-i18n="offline_badge">Available without internet • Saved on this device</span>
+          </span>
+          <h1 data-i18n="saved_heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">
+            My Saved Farming Plans
+          </h1>
+        </div>
+
+        <a href="./farm-setup.html" class="inline-flex items-center justify-center gap-2 min-h-14 px-6 py-3 rounded bg-primary text-on-primary hover:bg-primary-dark font-label text-label-lg shrink-0">
+          <span class="material-symbols-outlined text-xl" aria-hidden="true">add</span>
+          <span data-i18n="btn_new_plan" data-design-text-token="label-lg">Make a New Plan</span>
+        </a>
+      </div>
+
+      <!-- Saved Plans Grid (populated from fasalbudget_plans) -->
+      <section id="plans-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+        <p class="col-span-full font-body text-body-md text-on-surface-variant">Loading saved plans…</p>
+      </section>
+
+      <!-- Compare Two Saved Plans -->
+      <section id="compare-plans-section" hidden class="bg-surface-card border-2 border-primary rounded-xl p-6 flex flex-col gap-4"></section>
+    </main>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav aria-label="Mobile navigation" class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-surface-card border-t-2 border-outline-variant grid grid-cols-3 h-20">
+      <a href="./index.html" class="flex flex-col items-center justify-center gap-1 text-on-surface-variant hover:text-primary font-label text-label-md">
+        <span class="material-symbols-outlined text-2xl" aria-hidden="true">home</span>
+        <span data-i18n="m_nav_home" data-design-text-token="label-md">Home</span>
+      </a>
+      <a href="./farm-setup.html" class="flex flex-col items-center justify-center gap-1 text-on-surface-variant hover:text-primary font-label text-label-md">
+        <span class="material-symbols-outlined text-2xl" aria-hidden="true">edit_note</span>
+        <span data-i18n="m_nav_plan" data-design-text-token="label-md">Plan</span>
+      </a>
+      <a href="./my-plans.html" aria-current="page" class="flex flex-col items-center justify-center gap-1 text-primary bg-primary-container font-label text-label-md">
+        <span class="material-symbols-outlined text-2xl" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">folder_open</span>
+        <span data-i18n="m_nav_saved" data-design-text-token="label-md">Saved Plans</span>
+      </a>
+    </nav>
+  </div>
+
+</body></html>
