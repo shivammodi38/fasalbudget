@@ -1,4 +1,5 @@
 import cropDecisionTree from '../data/ml/crop-decision-tree.json' with { type: 'json' };
+import { calculateAffordableAcreage, DEFAULT_ACRE_INCREMENT } from './budgetEngine.js';
 
 const EMERGENCY_RESERVE_RATE = 0.15;
 
@@ -47,11 +48,6 @@ export function runDecisionTreeInference(farm, model = cropDecisionTree) {
       disclaimer: model.disclaimer
     }
   };
-}
-
-function floorToHalfAcre(acres) {
-  if (!Number.isFinite(acres) || acres <= 0) return 0;
-  return Math.floor(acres * 2) / 2;
 }
 
 /**
@@ -130,18 +126,24 @@ export function evaluateCropConstraints(crop, farm, usableBudget) {
     cautions.push('Soil type unknown — consider a Soil Health Card test at local KVK');
   }
 
-  // 6. Affordable acreage after protecting 15% emergency reserve
+  // 6. Affordable acreage after protecting 15% emergency reserve (0.01-acre precision)
   const costPerAcre = Number(crop.estimatedCostPerAcre || 0);
   const landArea = Number.isFinite(farm.landArea) && farm.landArea > 0 ? farm.landArea : null;
   let recommendedAcres = null;
   let estimatedTotalCost = null;
 
   if (usableBudget !== null && costPerAcre > 0) {
-    const maxAffordable = floorToHalfAcre(usableBudget / costPerAcre);
-    recommendedAcres = landArea !== null ? Math.min(landArea, maxAffordable) : maxAffordable;
-    if (recommendedAcres < 0.5) {
+    const minViableAcres = landArea !== null && landArea < 0.1 ? landArea : 0.05;
+    const landResult = calculateAffordableAcreage({
+      availableLand: landArea ?? Infinity,
+      availableCultivationBudget: usableBudget,
+      costPerAcre,
+      acreIncrement: DEFAULT_ACRE_INCREMENT
+    });
+    recommendedAcres = landArea !== null ? landResult.affordableAcres : landResult.affordableCultivationArea;
+    if (recommendedAcres < minViableAcres) {
       exclusions.push(
-        `Minimum 0.5 acre costs ₹${Math.round(costPerAcre * 0.5).toLocaleString('en-IN')}, exceeding usable budget after 15% emergency reserve`
+        `Minimum ${minViableAcres} acre costs ₹${Math.round(costPerAcre * minViableAcres).toLocaleString('en-IN')}, exceeding usable budget after 15% emergency reserve`
       );
       recommendedAcres = 0;
       estimatedTotalCost = 0;
@@ -150,7 +152,7 @@ export function evaluateCropConstraints(crop, farm, usableBudget) {
       if (landArea !== null && recommendedAcres < landArea) {
         cautions.push(`Fits ${recommendedAcres} of ${landArea} acres while protecting your 15% emergency reserve`);
       } else {
-        reasons.push(`Fits within your cultivation budget while keeping 15% emergency reserve`);
+        reasons.push('Fits within your cultivation budget while keeping 15% emergency reserve');
       }
     }
   }

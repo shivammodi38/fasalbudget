@@ -180,41 +180,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </button>
       </div>
 
-      <!-- Multi-Crop Combination Callout (toggled) -->
+      <!-- Multi-Crop Combination Callout (toggled, populated by landOptimizer.js) -->
       <section id="combo-panel" hidden class="bg-light-green border-2 border-primary rounded-xl p-6 flex flex-col gap-5">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div class="flex flex-col gap-1">
-            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-primary-container">Multi-Crop Planning (Coming in Next Phase)</h2>
-            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Illustrative example only — personalised land allocation and budget optimisation will be enabled after the recommendation engine is connected.</p>
+            <h2 id="combo-panel-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-primary-container">Smart Multi-Crop Combination</h2>
+            <p id="combo-panel-subtitle" data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Calculating optimal land &amp; budget allocation…</p>
           </div>
-          <a href="/farming-plan.html" class="inline-flex items-center justify-center gap-2 min-h-[52px] px-6 py-3 rounded bg-primary text-on-primary hover:bg-primary-dark font-label text-label-lg shrink-0">
+          <button id="view-combo-plan-btn" type="button" class="inline-flex items-center justify-center gap-2 min-h-[52px] px-6 py-3 rounded bg-primary text-on-primary hover:bg-primary-dark font-label text-label-lg shrink-0">
             <span data-design-text-token="label-lg">View Plan for This Mix</span>
             <span class="material-symbols-outlined text-xl" aria-hidden="true">arrow_forward</span>
-          </a>
+          </button>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div class="bg-surface-card border border-outline-variant rounded-lg p-4 flex items-center gap-3">
-            <span class="w-4 h-12 rounded bg-harvest-yellow shrink-0"></span>
-            <div>
-              <p class="font-title text-title-md text-on-surface">Mustard — 1.5 acres</p>
-              <p class="font-body text-body-md text-on-surface-variant tabular-nums">Expense: ₹22,500</p>
-            </div>
-          </div>
-          <div class="bg-surface-card border border-outline-variant rounded-lg p-4 flex items-center gap-3">
-            <span class="w-4 h-12 rounded bg-primary shrink-0"></span>
-            <div>
-              <p class="font-title text-title-md text-on-surface">Lentils — 1.0 acre</p>
-              <p class="font-body text-body-md text-on-surface-variant tabular-nums">Expense: ₹12,000</p>
-            </div>
-          </div>
-          <div class="bg-surface-card border border-outline-variant rounded-lg p-4 flex items-center gap-3">
-            <span class="w-4 h-12 rounded bg-outline-variant shrink-0"></span>
-            <div>
-              <p class="font-title text-title-md text-on-surface">Kept Unplanted — 0.5 acre</p>
-              <p class="font-body text-body-md text-on-surface-variant">Protects your ₹7,500 emergency fund</p>
-            </div>
-          </div>
-        </div>
+        <div id="combo-allocations-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
       </section>
 
       <!-- Crop Reference Cards (populated from data/crops.json) -->

@@ -1,6 +1,7 @@
-import { getFarmData, getSavedLanguage, saveLanguage, saveSelectedCrop } from './storage.js';
+import { getFarmData, getSavedLanguage, saveLanguage, saveSelectedCrop, saveCurrentPlan } from './storage.js';
 import { loadAllCrops, getAllMarketPrices, getDistrictByNameOrId, formatValueOrUnavailable } from './dataService.js';
 import { recommendCrops } from './recommendationEngine.js';
+import { optimizeLandAllocation } from './landOptimizer.js';
 
 const TRANSLATIONS = {
   en: {
@@ -277,6 +278,11 @@ async function initFindCropPage() {
   }
 
   const recommendationResult = recommendCrops(farmData, crops, marketData.prices);
+  const optimizationResult = optimizeLandAllocation({
+    farm: recommendationResult.farm,
+    compatibleRecommendations: recommendationResult.allCompatible,
+    marketPrices: marketData.prices
+  });
 
   if (engineNotesEl) {
     const { budgetSummary, unknownInputs, inference } = recommendationResult;
@@ -337,6 +343,11 @@ async function initFindCropPage() {
               reasons: rec.reasons,
               cautions: rec.cautions
             });
+            saveCurrentPlan({
+              mode: 'single',
+              farm: recommendationResult.farm,
+              allocations: [{ cropId: rec.crop.id, acres: rec.recommendedAcres }]
+            });
           }
           window.location.href = `/farming-plan.html?crop=${encodeURIComponent(cropId)}`;
         });
@@ -354,9 +365,79 @@ async function initFindCropPage() {
 
   const comboBtn = document.getElementById('combo-toggle-btn');
   const comboPanel = document.getElementById('combo-panel');
+  const comboTitleEl = document.getElementById('combo-panel-title');
+  const comboSubEl = document.getElementById('combo-panel-subtitle');
+  const comboGridEl = document.getElementById('combo-allocations-grid');
+  const viewComboBtn = document.getElementById('view-combo-plan-btn');
+
+  function renderComboPanel(lang) {
+    if (!comboGridEl || !comboTitleEl || !comboSubEl) return;
+    const chosenPlan = optimizationResult.bestMultiPlan || optimizationResult.bestPlan;
+    if (!optimizationResult.feasible || !chosenPlan) {
+      comboTitleEl.textContent = 'Multi-Crop Combination Unavailable';
+      comboSubEl.textContent = optimizationResult.reason || 'Set your land area and budget in Farm Setup to compute a crop mix.';
+      comboGridEl.innerHTML = '';
+      if (viewComboBtn) viewComboBtn.setAttribute('hidden', '');
+      return;
+    }
+
+    const totalCult = chosenPlan.totalCultivatedAcres;
+    const totalLand = chosenPlan.totalLand;
+    const isMulti = chosenPlan.mode === 'multi';
+    comboTitleEl.textContent = isMulti
+      ? `Smart Two-Crop Mix (${totalCult} of ${totalLand} Acres)`
+      : `Single-Crop Best Fit (${totalCult} of ${totalLand} Acres)`;
+    comboSubEl.textContent = isMulti
+      ? `Keeps ${formatInr(chosenPlan.emergencyReserve)} safe for emergencies. Expected net profit: ${formatInr(chosenPlan.expectedProfit)} (illustrative).`
+      : `${optimizationResult.reason} Keeps ${formatInr(chosenPlan.emergencyReserve)} safe for emergencies.`;
+
+    const cards = chosenPlan.allocations.map((a, idx) => {
+      const name = a.crop.names?.[lang] || a.crop.names?.en || a.crop.id;
+      const barColor = idx === 0 ? 'bg-harvest-yellow' : 'bg-primary';
+      return `
+        <div class="bg-surface-card border border-outline-variant rounded-lg p-4 flex items-center gap-3">
+          <span class="w-4 h-12 rounded ${barColor} shrink-0"></span>
+          <div>
+            <p class="font-title text-title-md text-on-surface">${name} — ${a.acres} acres</p>
+            <p class="font-body text-body-md text-on-surface-variant tabular-nums">Expense: ${formatInr(a.totalCost)}</p>
+          </div>
+        </div>
+      `;
+    });
+
+    if (chosenPlan.remainingLand > 0) {
+      cards.push(`
+        <div class="bg-surface-card border border-outline-variant rounded-lg p-4 flex items-center gap-3">
+          <span class="w-4 h-12 rounded bg-outline-variant shrink-0"></span>
+          <div>
+            <p class="font-title text-title-md text-on-surface">Kept Unplanted — ${chosenPlan.remainingLand} acres</p>
+            <p class="font-body text-body-md text-on-surface-variant">Protects your ${formatInr(chosenPlan.emergencyReserve)} emergency fund</p>
+          </div>
+        </div>
+      `);
+    }
+
+    comboGridEl.innerHTML = cards.join('');
+    if (viewComboBtn) {
+      viewComboBtn.removeAttribute('hidden');
+      viewComboBtn.onclick = () => {
+        saveCurrentPlan({
+          mode: chosenPlan.mode,
+          farm: recommendationResult.farm,
+          allocations: chosenPlan.allocations.map((a) => ({ cropId: a.crop.id, acres: a.acres }))
+        });
+        window.location.href = '/farming-plan.html?mode=combo';
+      };
+    }
+  }
+
   comboBtn?.addEventListener('click', () => {
-    if (comboPanel.hasAttribute('hidden')) comboPanel.removeAttribute('hidden');
-    else comboPanel.setAttribute('hidden', '');
+    if (comboPanel.hasAttribute('hidden')) {
+      renderComboPanel(activeLang);
+      comboPanel.removeAttribute('hidden');
+    } else {
+      comboPanel.setAttribute('hidden', '');
+    }
   });
 
   const toggleBtn = document.getElementById('lang-toggle-btn');

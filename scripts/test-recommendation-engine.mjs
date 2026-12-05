@@ -36,8 +36,8 @@ const kharifRes = recommendCrops(kharifFloodFarm, crops, prices);
 const kharifIds = kharifRes.allCompatible.map((r) => r.crop.id);
 check('Kharif flooded field keeps paddy and excludes flood-sensitive maize/moong', kharifIds.includes('paddy') && !kharifIds.includes('maize') && !kharifIds.includes('moong'), `got ${kharifIds}`);
 
-// 3. Low budget excludes high-cost potato (₹35,000/acre -> 0.5 acre = ₹17,500; budget ₹18,000 -> usable ₹15,300 < ₹17,500)
-const lowBudgetFarm = { district: 'Patna', landArea: 2, budget: 18000, season: 'rabi', soil: 'sandy', water: 'enough', flood: 'no', drainage: 'quick', goal: 'balanced' };
+// 3. Very low budget excludes high-cost potato (0.05 acre = ₹1,750; budget ₹1,500 -> usable ₹1,275 < ₹1,750)
+const lowBudgetFarm = { district: 'Patna', landArea: 2, budget: 1500, season: 'rabi', soil: 'sandy', water: 'enough', flood: 'no', drainage: 'quick', goal: 'balanced' };
 const lowBudgetRes = recommendCrops(lowBudgetFarm, crops, prices);
 const lowBudgetIds = lowBudgetRes.allCompatible.map((r) => r.crop.id);
 check('Low budget excludes unaffordable potato', !lowBudgetIds.includes('potato'), `got ${lowBudgetIds}`);

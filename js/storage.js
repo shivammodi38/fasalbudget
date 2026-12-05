@@ -2,6 +2,7 @@ export const FARM_STORAGE_KEY = 'fasalbudget_farm';
 export const LANG_STORAGE_KEY = 'fasalbudget_lang';
 export const PLANS_STORAGE_KEY = 'fasalbudget_plans';
 export const SELECTED_CROP_STORAGE_KEY = 'fasalbudget_selected_crop';
+export const CURRENT_PLAN_STORAGE_KEY = 'fasalbudget_current_plan';
 
 const VALID_SEASONS = new Set(['kharif', 'rabi', 'zaid']);
 const VALID_SOILS = new Set(['sandy', 'clay', 'loamy', 'unknown']);
@@ -140,5 +141,47 @@ export function getSelectedCrop() {
     return parsed && typeof parsed === 'object' && parsed.cropId ? parsed : null;
   } catch {
     return null;
+  }
+}
+
+export function saveCurrentPlan(plan) {
+  if (!plan || typeof plan !== 'object') return null;
+  const now = new Date().toISOString();
+  const payload = {
+    ...plan,
+    planId: plan.planId || `plan_${Date.now()}`,
+    createdAt: plan.createdAt || now,
+    updatedAt: now
+  };
+  try {
+    localStorage.setItem(CURRENT_PLAN_STORAGE_KEY, JSON.stringify(payload));
+  } catch {
+    // Ignore storage errors
+  }
+  return payload;
+}
+
+export function getCurrentPlan() {
+  try {
+    const raw = localStorage.getItem(CURRENT_PLAN_STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === 'object' ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+
+export function savePlanToSavedList(plan) {
+  if (!plan || typeof plan !== 'object') return [];
+  try {
+    const existing = JSON.parse(localStorage.getItem(PLANS_STORAGE_KEY) || '[]');
+    const list = Array.isArray(existing) ? existing : [];
+    const filtered = list.filter((item) => item?.planId !== plan.planId);
+    const updated = [plan, ...filtered].slice(0, 20);
+    localStorage.setItem(PLANS_STORAGE_KEY, JSON.stringify(updated));
+    return updated;
+  } catch {
+    return [];
   }
 }
